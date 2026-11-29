@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:fsr-reviews": "node scripts/sync-fsr-reviews.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
