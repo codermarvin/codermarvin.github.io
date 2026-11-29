@@ -17,6 +17,8 @@
     <!-- mobile specific metas
    ================================================== -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
 
     <!-- CSS
    ================================================== -->
@@ -368,11 +370,28 @@
                     Install the Field Service Record. app on your devices.
                 </p>
 
+                <div id="fsr-download-stats" class="fsr-download-stats" data-aos="fade-up" hidden>
+                    <div class="fsr-download-stat">
+                        <div class="fsr-download-stat-value">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <span data-stat="avg-rating"></span>
+                        </div>
+                        <div class="fsr-download-stat-label">
+                            <span data-stat="rating-count"></span> Ratings
+                        </div>
+                    </div>
+                    <div class="fsr-download-stat">
+                        <div class="fsr-download-stat-value" data-stat="download-count"></div>
+                        <div class="fsr-download-stat-label">Total Downloads</div>
+                    </div>
+                </div>
+
                 <ul class="download-badges">
-                    <li><a href="https://apps.apple.com/app/id1567406091?fbclid=IwAR1kaJvQX62qRpmLimH7uyHP_Fg0H8d6RgGjwKO-d2geI36pgMtxVF08nRM"
-                            target="_blank" title="" class="badge-appstore" data-aos="fade-up">App Store</a></li>
-                    <li><a href="https://play.google.com/store/apps/details?id=com.marvinaquino.service_app&fbclid=IwAR2NPxCdOnGl1xaZ052OaIGWQE9WxDP0zCftAn4e2IFn_kTXk2SnZpujBy4"
-                            target="_blank" title="" class="badge-googleplay" data-aos="fade-up">Play Store</a></li>
+                    <li><a href="https://apps.apple.com/app/id1567406091" target="_blank" rel="noopener noreferrer"
+                            title="" class="badge-appstore" data-aos="fade-up">App Store</a></li>
+                    <li><a href="https://play.google.com/store/apps/details?id=com.marvinaquino.service_app"
+                            target="_blank" rel="noopener noreferrer" title="" class="badge-googleplay"
+                            data-aos="fade-up">Play Store</a></li>
                 </ul>
 
             </div>
@@ -427,7 +446,7 @@
                     <h4>Social</h4>
 
                     <p>
-                        <a href="https://www.instagram.com/fsrhelp/" target="_blank">
+                        <a href="https://www.instagram.com/fsrhelp/" target="_blank" rel="noopener noreferrer">
                             Instagram
                         </a>
                     </p>
@@ -445,7 +464,8 @@
                 <div class="col-twelve">
                     <div class="copyright">
                         <span>© 2023 Marvin Aquino</span>
-                        <span>Design by <a href="http://www.styleshout.com/">styleshout</a></span>
+                        <span>Design by <a href="https://www.styleshout.com/"
+                                rel="noopener noreferrer">styleshout</a></span>
                     </div>
 
                     <div id="go-top">

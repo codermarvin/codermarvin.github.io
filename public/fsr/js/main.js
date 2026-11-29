@@ -8,8 +8,7 @@
 	"use strict";
 
 	var cfg = {
-		scrollDuration: 800, // smoothscroll duration
-		mailChimpURL: 'https://facebook.us8.list-manage.com/subscribe/post?u=cdb7b577e41181934ed6a6a44&amp;id=e6957d85dc'  // mailchimp url
+		scrollDuration: 800 // smoothscroll duration
 	},
 
 		$WIN = $(window);
@@ -152,6 +151,144 @@
 			return alternated;
 		};
 
+		var formatCount = function (num) {
+			var floored = Math.floor(num);
+			try {
+				return new Intl.NumberFormat("en-US").format(floored);
+			} catch (e) {
+				return String(floored).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+			}
+		};
+
+		var renderCombinedStats = function (stats) {
+			var combined = stats && stats.combined;
+			if (!combined || typeof combined !== "object") return;
+
+			var downloads = Number(combined.downloads);
+			var ratingCount = Number(combined.ratingCount);
+			var averageRating = Number(combined.averageRating);
+
+			if (
+				!isFinite(downloads) || downloads <= 0 || downloads > 1000000000 ||
+				!isFinite(ratingCount) || ratingCount <= 0 || ratingCount > 100000000 ||
+				!isFinite(averageRating) || averageRating < 1 || averageRating > 5
+			) {
+				return;
+			}
+
+			var $container = $("#fsr-download-stats");
+			if (!$container.length) return;
+
+			var $avgEl = $container.find('[data-stat="avg-rating"]');
+			var $ratingCountEl = $container.find('[data-stat="rating-count"]');
+			var $downloadCountEl = $container.find('[data-stat="download-count"]');
+
+			var setFinalValues = function () {
+				$avgEl.text(averageRating.toFixed(1));
+				$ratingCountEl.text(formatCount(ratingCount));
+				$downloadCountEl.text(formatCount(downloads));
+			};
+
+			var prefersReducedMotion =
+				window.matchMedia &&
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+			var hasAnimated = false;
+			var startCountUp = function () {
+				if (hasAnimated) return;
+				hasAnimated = true;
+
+				if (prefersReducedMotion || typeof window.requestAnimationFrame !== "function") {
+					setFinalValues();
+					return;
+				}
+
+				var duration = 1200;
+				var startTime = null;
+
+				var step = function (timestamp) {
+					if (startTime === null) startTime = timestamp;
+					var elapsed = timestamp - startTime;
+					var progress = Math.min(elapsed / duration, 1);
+					var eased = 1 - Math.pow(1 - progress, 3);
+
+					$avgEl.text((averageRating * eased).toFixed(1));
+					$ratingCountEl.text(formatCount(Math.round(ratingCount * eased)));
+					$downloadCountEl.text(formatCount(Math.round(downloads * eased)));
+
+					if (progress < 1) {
+						window.requestAnimationFrame(step);
+					} else {
+						setFinalValues();
+					}
+				};
+
+				window.requestAnimationFrame(step);
+			};
+
+			if (prefersReducedMotion) {
+				setFinalValues();
+			} else {
+				$avgEl.text("0.0");
+				$ratingCountEl.text("0");
+				$downloadCountEl.text("0");
+			}
+
+			$container.removeAttr("hidden");
+			$container.removeClass("aos-animate");
+
+			if (window.AOS) {
+				if (typeof window.AOS.refreshHard === "function") {
+					window.AOS.refreshHard();
+				} else if (typeof window.AOS.refresh === "function") {
+					window.AOS.refresh();
+				}
+			}
+
+			if (prefersReducedMotion) return;
+
+			var watchVisibilityFallback = function () {
+				if ("IntersectionObserver" in window) {
+					var observer = new IntersectionObserver(
+						function (entries) {
+							for (var i = 0; i < entries.length; i++) {
+								if (entries[i].isIntersecting) {
+									observer.disconnect();
+									startCountUp();
+									break;
+								}
+							}
+						},
+						{ threshold: 0.25 }
+					);
+					observer.observe($container[0]);
+				} else {
+					$container.waypoint({
+						handler: function () {
+							startCountUp();
+							this.destroy();
+						},
+						offset: "85%"
+					});
+				}
+			};
+
+			if ($container.hasClass("aos-init") && !$container.hasClass("aos-animate") && "MutationObserver" in window) {
+				var classObserver = new MutationObserver(function () {
+					if ($container.hasClass("aos-animate")) {
+						classObserver.disconnect();
+						window.setTimeout(startCountUp, 300);
+					}
+				});
+				classObserver.observe($container[0], {
+					attributes: true,
+					attributeFilter: ["class"]
+				});
+			} else {
+				watchVisibilityFallback();
+			}
+		};
+
 		var initCarousel = function () {
 			$carousel.owlCarousel({
 				loop: true,
@@ -170,6 +307,9 @@
 			cache: false
 		})
 			.done(function (data) {
+				if (data && data.stats) {
+					renderCombinedStats(data.stats);
+				}
 				if (data && Array.isArray(data.reviews) && data.reviews.length > 0) {
 					var selected = pickAndAlternate(data.reviews, 4);
 					if ($carousel.hasClass("owl-loaded")) {
@@ -221,8 +361,13 @@
 	var ssSmoothScroll = function () {
 
 		$('.smoothscroll').on('click', function (e) {
-			var target = this.hash,
-				$target = $(target);
+			var target = this.hash;
+			if (!/^#[A-Za-z][A-Za-z0-9_-]*$/.test(target)) return;
+
+			var targetEl = document.getElementById(target.slice(1));
+			if (!targetEl) return;
+
+			var $target = $(targetEl);
 
 			e.preventDefault();
 			e.stopPropagation();
@@ -275,40 +420,6 @@
 	};
 
 
-	/* AjaxChimp
-	  * ------------------------------------------------------ */
-	var ssAjaxChimp = function () {
-
-		$('#mc-form').ajaxChimp({
-			language: 'es',
-			url: cfg.mailChimpURL
-		});
-
-		// Mailchimp translation
-		//
-		//  Defaults:
-		//	 'submit': 'Submitting...',
-		//  0: 'We have sent you a confirmation email',
-		//  1: 'Please enter a value',
-		//  2: 'An email address must contain a single @',
-		//  3: 'The domain portion of the email address is invalid (the portion after the @: )',
-		//  4: 'The username portion of the email address is invalid (the portion before the @: )',
-		//  5: 'This email address looks fake or invalid. Please enter a real email address'
-
-		$.ajaxChimp.translations.es = {
-			'submit': 'Submitting...',
-			0: '<i class="fa fa-check"></i> We have sent you a confirmation email',
-			1: '<i class="fa fa-warning"></i> You must enter a valid e-mail address.',
-			2: '<i class="fa fa-warning"></i> E-mail address is not valid.',
-			3: '<i class="fa fa-warning"></i> E-mail address is not valid.',
-			4: '<i class="fa fa-warning"></i> E-mail address is not valid.',
-			5: '<i class="fa fa-warning"></i> E-mail address is not valid.'
-		}
-
-	};
-
-
-
 	/* Back to Top
 	  * ------------------------------------------------------ */
 	var ssBackToTop = function () {
@@ -344,10 +455,6 @@
 		ssAlertBoxes();
 		ssAOS();
 		ssBackToTop();
-
-		// to use the mailchimp form, uncomment the 
-		// function call ssAjaxChimp() below:
-		// ssAjaxChimp(); 
 
 	})();
 
