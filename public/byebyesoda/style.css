@@ -1597,11 +1597,38 @@ body {
   }
 
   .phone-mockup-wrapper {
-    max-width: 290px;
+    max-width: 280px;
   }
 
   .floating-chip {
-    display: none;
+    padding: 8px 12px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .floating-chip.top-right {
+    top: 10%;
+    right: -20px;
+  }
+
+  .floating-chip.bottom-left {
+    bottom: 12%;
+    left: -20px;
+  }
+
+  .chip-artwork {
+    width: 30px;
+    height: 30px;
+  }
+
+  .chip-val {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .chip-lbl {
+    font-size: 0.68rem;
+    line-height: 1.2;
   }
 
   .calc-card {
@@ -1796,6 +1823,14 @@ body {
 @media (max-width: 360px) {
   .hero-title {
     font-size: 1.95rem;
+  }
+
+  .floating-chip.top-right {
+    right: -10px;
+  }
+
+  .floating-chip.bottom-left {
+    left: -10px;
   }
 
   .brand-text {
