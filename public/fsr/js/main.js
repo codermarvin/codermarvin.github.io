@@ -128,7 +128,7 @@
 			return copy;
 		};
 
-		var pickAndAlternate = function (reviews, countPerStore) {
+		var pickAndAlternate = function (reviews, totalSlides, stats) {
 			var applePool = [];
 			var googlePool = [];
 			for (var i = 0; i < reviews.length; i++) {
@@ -139,16 +139,35 @@
 				}
 			}
 
-			var pickedApple = shuffleArray(applePool).slice(0, countPerStore);
-			var pickedGoogle = shuffleArray(googlePool).slice(0, countPerStore);
-			var alternated = [];
-			var maxLen = Math.max(pickedApple.length, pickedGoogle.length);
+			var totalPool = applePool.length + googlePool.length;
+			var targetTotal = Math.min(totalSlides, totalPool);
+			if (targetTotal <= 0) return [];
 
-			for (var k = 0; k < maxLen; k++) {
-				if (k < pickedApple.length) alternated.push(pickedApple[k]);
-				if (k < pickedGoogle.length) alternated.push(pickedGoogle[k]);
+			var appleRatingCount = stats && stats.apple ? Number(stats.apple.ratingCount) : 0;
+			var googleRatingCount = stats && stats.google ? Number(stats.google.ratingCount) : 0;
+			var appleShare =
+				isFinite(appleRatingCount) && isFinite(googleRatingCount) &&
+					appleRatingCount > 0 && googleRatingCount > 0
+					? appleRatingCount / (appleRatingCount + googleRatingCount)
+					: applePool.length / totalPool;
+
+			var appleCount = 0;
+			var googleCount = 0;
+			if (applePool.length === 0) {
+				googleCount = targetTotal;
+			} else if (googlePool.length === 0) {
+				appleCount = targetTotal;
+			} else {
+				appleCount = Math.min(applePool.length, Math.max(1, Math.round(appleShare * targetTotal)));
+				googleCount = Math.min(googlePool.length, targetTotal - appleCount);
+				if (appleCount + googleCount < targetTotal) {
+					appleCount = Math.min(applePool.length, targetTotal - googleCount);
+				}
 			}
-			return alternated;
+
+			var pickedApple = shuffleArray(applePool).slice(0, appleCount);
+			var pickedGoogle = shuffleArray(googlePool).slice(0, googleCount);
+			return shuffleArray(pickedApple.concat(pickedGoogle));
 		};
 
 		var formatCount = function (num) {
@@ -301,28 +320,112 @@
 			});
 		};
 
-		$.ajax({
+		var parseLiveAppleReviews = function (rssData) {
+			var rawEntries = rssData && rssData.feed && rssData.feed.entry;
+			if (!rawEntries) return [];
+			var entries = $.isArray(rawEntries) ? rawEntries : [rawEntries];
+			var excludePattern = /\b(delete|archive|refund|bug|crash|not working)\b/i;
+			var placeholderAuthor = /^(app store user|google play user|a google user|anonymous)$/i;
+			var live = [];
+
+			for (var i = 0; i < entries.length; i++) {
+				var entry = entries[i];
+				var ratingLabel = entry && entry["im:rating"] && entry["im:rating"].label;
+				if (Number(ratingLabel) !== 5) continue;
+
+				var author = $.trim((entry.author && entry.author.name && entry.author.name.label) || "").replace(/\s+/g, " ");
+				var text = $.trim((entry.content && entry.content.label) || "").replace(/\s+/g, " ");
+				if (!author || placeholderAuthor.test(author) || text.length < 5 || text.length > 500 || excludePattern.test(text)) {
+					continue;
+				}
+
+				live.push({
+					id: "apple-" + ((entry.id && entry.id.label) || ("live-" + i)),
+					store: "apple",
+					storeLabel: "App Store",
+					author: author,
+					rating: 5,
+					text: text,
+					date: (entry.updated && entry.updated.label) || new Date().toISOString()
+				});
+			}
+			return live;
+		};
+
+		var mergeReviews = function (baseReviews, liveAppleReviews) {
+			var seen = {};
+			var merged = [];
+			var all = (liveAppleReviews || []).concat(baseReviews || []);
+
+			for (var i = 0; i < all.length; i++) {
+				var item = all[i];
+				if (!item || !item.text) continue;
+				var key = String(item.text).replace(/\s+/g, " ").trim().toLowerCase();
+				if (seen[key]) continue;
+				seen[key] = true;
+				merged.push(item);
+			}
+			return merged;
+		};
+
+		initCarousel();
+
+		var latestStats = null;
+		var baseReviews = [];
+		var liveAppleReviews = [];
+
+		var applyReviews = function (reviews, stats) {
+			if (!reviews || reviews.length === 0) return;
+			var selected = pickAndAlternate(reviews, 8, stats);
+			if ($carousel.hasClass("owl-loaded")) {
+				$carousel.trigger("destroy.owl.carousel");
+			}
+			var slidesHtml = $.map(selected, renderSlide).join("");
+			$carousel.html(slidesHtml);
+			initCarousel();
+		};
+
+		var reviewsReq = $.ajax({
 			url: "data/reviews.json",
 			dataType: "json",
-			cache: false
-		})
-			.done(function (data) {
-				if (data && data.stats) {
-					renderCombinedStats(data.stats);
-				}
-				if (data && Array.isArray(data.reviews) && data.reviews.length > 0) {
-					var selected = pickAndAlternate(data.reviews, 4);
-					if ($carousel.hasClass("owl-loaded")) {
-						$carousel.trigger("destroy.owl.carousel");
-					}
-					var slidesHtml = $.map(selected, renderSlide).join("");
-					$carousel.html(slidesHtml);
-				}
-				initCarousel();
-			})
-			.fail(function () {
-				initCarousel();
-			});
+			cache: false,
+			timeout: 5000
+		}).then(
+			function (data) { return data; },
+			function () { return null; }
+		);
+
+		var liveAppleReq = $.ajax({
+			url: "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1567406091/sortby=mostrecent/json",
+			dataType: "json",
+			cache: false,
+			timeout: 4000
+		}).then(
+			function (rssData) { return parseLiveAppleReviews(rssData); },
+			function () { return []; }
+		);
+
+		reviewsReq.done(function (data) {
+			latestStats = data && data.stats ? data.stats : null;
+			if (latestStats) {
+				renderCombinedStats(latestStats);
+			}
+			baseReviews = data && Array.isArray(data.reviews) ? data.reviews : [];
+			var merged = mergeReviews(baseReviews, liveAppleReviews);
+			if (merged.length > 0) {
+				applyReviews(merged, latestStats);
+			}
+		});
+
+		liveAppleReq.done(function (liveItems) {
+			if (!liveItems || liveItems.length === 0) return;
+			liveAppleReviews = liveItems;
+			var beforeCount = baseReviews.length;
+			var merged = mergeReviews(baseReviews, liveAppleReviews);
+			if (merged.length > beforeCount) {
+				applyReviews(merged, latestStats);
+			}
+		});
 	};
 
 
