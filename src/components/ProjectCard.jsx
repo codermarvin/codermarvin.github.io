@@ -1,38 +1,91 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, Gift } from 'lucide-react';
 
 export default function ProjectCard({ project, index }) {
+  const [imgError, setImgError] = useState(false);
+  const showImage = Boolean(project.image) && !imgError;
+
+  const fitClass =
+    project.imageFit === 'contain'
+      ? 'h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105'
+      : project.imageFit === 'cover-top'
+        ? 'h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105'
+        : 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105';
+
   return (
     <motion.a
       href={project.link || '#'}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: index * 0.05 }}
-      className="group block rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/[0.07] hover:shadow-glow"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/70 hover:shadow-card-hover dark:border-slate-800 dark:bg-surface-dark-card dark:hover:border-brand/60"
     >
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-cyan-300">{project.type}</p>
-          <h3 className="mt-2 text-xl font-semibold text-white">{project.name}</h3>
-        </div>
-        <ExternalLink className="h-5 w-5 text-slate-500 transition-colors group-hover:text-cyan-300" />
+      {/* 16:10 Visual Preview Header */}
+      <div
+        className={`relative aspect-[16/10] w-full overflow-hidden ${project.imageBg || 'bg-gray-100 dark:bg-slate-800'}`}
+      >
+        {showImage ? (
+          <img
+            src={project.image}
+            alt={`${project.name} preview`}
+            loading="lazy"
+            onError={() => setImgError(true)}
+            className={fitClass}
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-ink-primary shadow-sm">
+              <Gift className="h-7 w-7" />
+            </div>
+            <div>
+              <p className="text-lg font-extrabold tracking-tight text-ink-primary">
+                {project.name}
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-text">
+                {project.type}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
-      <p className="mt-4 text-sm leading-7 text-slate-300">{project.description}</p>
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-lg font-bold tracking-tight text-ink-primary transition-colors group-hover:text-brand-text dark:text-white dark:group-hover:text-brand">
+                {project.name}
+              </h3>
+              <p className="mt-0.5 text-xs font-medium text-ink-muted dark:text-slate-400">
+                {project.type}
+              </p>
+            </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full border border-cyan-400/10 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200"
-          >
-            {tag}
-          </span>
-        ))}
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-surface-muted text-ink-primary transition-all duration-200 group-hover:border-brand group-hover:bg-brand dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:border-brand dark:group-hover:bg-brand dark:group-hover:text-ink-primary">
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
+          </div>
+
+          <p className="mt-3 text-sm leading-6 text-ink-muted dark:text-slate-400">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full bg-surface-muted px-2.5 py-1 text-[11px] font-semibold text-ink-secondary dark:bg-slate-800 dark:text-slate-300"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
       </div>
     </motion.a>
   );

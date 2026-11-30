@@ -9,6 +9,7 @@ html {
 body {
   margin: 0;
   font-family:
+    "Plus Jakarta Sans",
     Inter,
     ui-sans-serif,
     system-ui,
@@ -16,14 +17,14 @@ body {
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  background: #020617;
-  color: #e2e8f0;
+  background: #ffffff;
+  color: #111827;
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   body {
-    background: #f8fafc;
-    color: #0f172a;
+    background: #0b0f19;
+    color: #f8fafc;
   }
 }
 
@@ -32,18 +33,19 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.25);
-  color: white;
-}
-
-.glass {
-  @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  background: rgba(255, 199, 30, 0.45);
+  color: #111827;
 }
 
 .section-container {
   @apply mx-auto max-w-7xl px-6 md:px-10 lg:px-16;
 }
 
-.grid-bg {
-  background-size: 40px 40px;
+.portrait-blob {
+  border-radius: 38% 62% 54% 46% / 44% 40% 60% 56%;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(255, 199, 30, 0.65) 2.5px, transparent 2.5px);
+  background-size: 16px 16px;
 }
