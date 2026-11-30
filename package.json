@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "sync:fsr-reviews": "node scripts/sync-fsr-reviews.mjs"
+    "sync:fsr-reviews": "node scripts/sync-fsr-reviews.mjs",
+    "sync:byebyesoda-stats": "node scripts/sync-byebyesoda-stats.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

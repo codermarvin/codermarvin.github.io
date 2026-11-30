@@ -1190,7 +1190,49 @@ body {
   color: var(--text-muted);
   font-size: 1.12rem;
   max-width: 580px;
+  margin: 0 auto 24px;
+}
+
+.cta-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   margin: 0 auto 28px;
+}
+
+.cta-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 230px;
+  gap: 2px;
+}
+
+.cta-stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.cta-stat-star {
+  width: 26px;
+  height: 26px;
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.cta-stat-label {
+  font-size: 0.82rem;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 /* Beta Waitlist Form */
@@ -1761,7 +1803,30 @@ body {
 
   .cta-box p {
     font-size: 0.98rem;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
+  }
+
+  .cta-stats {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .cta-stat-item {
+    width: auto;
+  }
+
+  .cta-stat-value {
+    font-size: 2.1rem;
+  }
+
+  .cta-stat-star {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cta-stat-label {
+    font-size: 0.8rem;
   }
 
   .waitlist-form {

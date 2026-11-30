@@ -184,4 +184,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Dynamic App Store + Google Play combined stats
+  const ratingValueEl = document.getElementById('cta-rating-value');
+  const ratingCountEl = document.getElementById('cta-rating-count');
+  const downloadsValueEl = document.getElementById('cta-downloads-value');
+
+  if (ratingValueEl && ratingCountEl && downloadsValueEl) {
+    fetch('data/stats.json', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const combined = data?.stats?.combined;
+        if (!combined) return;
+
+        const ratingCount = Number(combined.ratingCount) || 0;
+        const averageRating = Number(combined.averageRating) || 0;
+        const downloads = Number(combined.downloads) || 0;
+
+        ratingValueEl.textContent =
+          ratingCount > 0 && averageRating >= 1 ? averageRating.toFixed(1) : 'New';
+        ratingCountEl.textContent = `${ratingCount.toLocaleString()} ${ratingCount === 1 ? 'Rating' : 'Ratings'
+          }`;
+        downloadsValueEl.textContent = downloads.toLocaleString();
+      })
+      .catch(() => {
+        // Keep fallback placeholders if stats.json cannot be loaded
+      });
+  }
 });
