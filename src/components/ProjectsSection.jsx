@@ -10,7 +10,7 @@ export default function ProjectsSection() {
         <SectionTitle
           eyebrow="MY PORTFOLIO"
           title="Featured Projects"
-          subtitle="Production-ready mobile applications spanning fintech, insurance, sports, rewards marketplaces, and localized utilities."
+          subtitle="Production-ready mobile applications spanning pet care, health & wellness, insurance, sports, rewards marketplaces, and localized utilities."
         />
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

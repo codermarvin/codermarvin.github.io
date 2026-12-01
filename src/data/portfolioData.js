@@ -52,7 +52,7 @@ export const FEATURED_SKILLS = [
   },
   {
     name: 'Clean Architecture',
-    category: 'BLoC & State Mgmt',
+    category: 'BLoC & State Management',
     level: 95,
     icon: 'layers',
     accentClass: 'bg-amber-50 text-amber-600 dark:bg-brand/15 dark:text-brand',
@@ -65,7 +65,7 @@ export const FEATURED_SKILLS = [
     accentClass: 'bg-orange-50 text-orange-600 dark:bg-orange-500/15 dark:text-orange-400',
   },
   {
-    name: 'AI-Assisted Dev',
+    name: 'AI-Assisted Development',
     category: 'Modern Workflows',
     level: 90,
     icon: 'sparkles',
@@ -101,13 +101,24 @@ export const ABOUT_HIGHLIGHTS = [
 
 export const PROJECTS = [
   {
+    name: 'Paws & Protect',
+    type: 'Pet-Care App',
+    description:
+      'Pet health and emergency companion app offering guided pet first-aid and CPR steps, symptom and condition guides, and a nearest vet finder with appointment prep tools.',
+    tags: ['Flutter', 'BLoC', 'Clean Architecture', 'Pet Care'],
+    link: 'https://www.paws-protect.co.uk/',
+    image: '/projects/paws-protect.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#A7A376]',
+  },
+  {
     name: 'Gigasure',
     type: 'Insurance Platform',
     description:
       'The next generation of insurance. Built a polished, high-performance Flutter experience with strong UX focus, third-party integrations, and production-level optimization.',
     tags: ['Flutter', 'Insurance', 'APIs', 'Mobile UX'],
     link: 'https://gigasure.com/',
-    image: '/projects/gigasure.jpg',
+    image: '/projects/gigasure-home.png',
     imageFit: 'cover',
     imageBg: 'bg-[#0C0A3E]',
   },
@@ -118,21 +129,21 @@ export const PROJECTS = [
       'Your all-in-one racing app. High-performance mobile experience crafted for endurance and racing enthusiasts.',
     tags: ['Flutter', 'Sports', 'Performance', 'UX'],
     link: 'https://getracer.com/',
-    image: '/projects/racer.jpg',
-    imageFit: 'cover-top',
+    image: '/projects/racer-home.png',
+    imageFit: 'cover',
     imageBg: 'bg-neutral-900',
   },
-  {
-    name: 'Regala Top - CL',
-    type: 'Virtual Gift App',
-    description:
-      'Everyone’s favorite virtual gift list app. A social gifting platform for sharing and tracking gift wishlists.',
-    tags: ['Flutter', 'Social', 'E-commerce', 'Mobile'],
-    link: 'https://regalatop.cl/',
-    image: null,
-    imageFit: 'fallback',
-    imageBg: 'bg-gradient-to-br from-[#FFF7DB] via-[#FFE89E] to-[#FFC71E]/40',
-  },
+  // {
+  //   name: 'Regala Top - CL',
+  //   type: 'Virtual Gift App',
+  //   description:
+  //     'Everyone’s favorite virtual gift list app. A social gifting platform for sharing and tracking gift wishlists.',
+  //   tags: ['Flutter', 'Social', 'E-commerce', 'Mobile'],
+  //   link: 'https://regalatop.cl/',
+  //   image: null,
+  //   imageFit: 'fallback',
+  //   imageBg: 'bg-gradient-to-br from-[#FFF7DB] via-[#FFE89E] to-[#FFC71E]/40',
+  // },
   {
     name: 'bXTRA',
     type: 'Cashback Marketplace App',
@@ -140,9 +151,9 @@ export const PROJECTS = [
       'Shopping and dining experience while enjoying exclusive Cashback rewards. Integrated rewards platform for retail and dining.',
     tags: ['Flutter', 'Rewards', 'Cashback', 'Payments'],
     link: 'https://bxtra.ph/',
-    image: '/projects/bxtra.png',
+    image: '/projects/bxtra-home.png',
     imageFit: 'cover',
-    imageBg: 'bg-[#031B5B]',
+    imageBg: 'bg-[#A8D5F7]',
   },
   {
     name: 'MyBasurero',
@@ -151,9 +162,20 @@ export const PROJECTS = [
       'Hassle-free, safe, and secure waste collection service. Streamlining waste management through digital solutions.',
     tags: ['Flutter', 'Utility', 'Logistics', 'Sustainability'],
     link: 'https://mybasurero.com.ph/',
-    image: '/projects/mybasurero.png',
-    imageFit: 'contain',
-    imageBg: 'bg-gradient-to-br from-emerald-50 via-white to-slate-100',
+    image: '/projects/mybasurero-home.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#1B4D2E]',
+  },
+  {
+    name: 'ByeBye Soda',
+    type: 'Habit & Health Tracker App',
+    description:
+      'Privacy-first mobile app that helps users quit or cut down on soda and sugary drinks by tracking soda-free streaks, avoided sugar, money saved, and wishlist goals on iOS and Android.',
+    tags: ['Flutter', 'Health & Wellness', 'Offline-First'],
+    link: 'https://codermarvin.github.io/byebyesoda/',
+    image: '/projects/byebyesoda.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#F3FAFD]',
   },
   {
     name: 'Field Service Record',
@@ -162,13 +184,21 @@ export const PROJECTS = [
       'Helps record, organize, and track ministry activities for Jehovah’s Witnesses. Supports 17 languages on Google Play and Apple App Store.',
     tags: ['Flutter', 'Firebase', 'Localization', 'AdMob'],
     link: 'https://codermarvin.github.io/fsr/',
-    image: 'https://codermarvin.github.io/fsr/images/app-screens-1200.png',
+    image: '/projects/fsr.png',
     imageFit: 'cover',
     imageBg: 'bg-[#1D2429]',
   },
 ];
 
 export const EXPERIENCE = [
+  {
+    years: '06/2026 – Present',
+    title: 'Flutter Developer',
+    company: 'KMC Solutions',
+    summary:
+      'Developing and maintaining cross-platform applications using Flutter, BLoC, and Clean Architecture, with a focus on performance, scalability, and code quality. Collaborating with cross-functional and international teams to deliver reliable, secure, and user-friendly applications.',
+    projects: ['Paws & Protect'],
+  },
   {
     years: '01/2026 – 07/2026',
     title: 'Flutter Developer',
@@ -207,7 +237,7 @@ export const EXPERIENCE = [
     company: 'Independent',
     summary:
       'Delivered custom mobile and web solutions for multiple clients, including multilingual Flutter apps, Firebase-backed platforms, and internal business systems.',
-    projects: ['Field Service Record', 'Project Monitoring System'],
+    projects: ['ByeBye Soda', 'Field Service Record', 'Project Monitoring System'],
   },
   {
     years: '10/2003 – 01/2014',
