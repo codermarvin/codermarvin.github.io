@@ -1,11 +1,11 @@
 {
   "appStoreId": "1567406091",
   "googlePlayId": "com.marvinaquino.service_app",
-  "updatedAt": "2026-12-02T12:55:22.512Z",
+  "updatedAt": "2026-12-03T15:40:47.971Z",
   "stats": {
     "combined": {
       "downloads": 43983,
-      "ratingCount": 1738,
+      "ratingCount": 1740,
       "averageRating": 4.8
     },
     "apple": {
@@ -15,11 +15,21 @@
     },
     "google": {
       "downloads": 39084,
-      "ratingCount": 1458,
+      "ratingCount": 1460,
       "averageRating": 4.82
     }
   },
   "reviews": [
+    {
+      "id": "google-14631bf3-6e78-40a9-bf8c-27c0cc1e779f",
+      "store": "google",
+      "storeLabel": "Google Play",
+      "author": "Dionne Taylor",
+      "rating": 5,
+      "title": "",
+      "text": "This app has really been helping me be stronger at accountability for tracking time, initial calls, follow-ups and Bs. I greatly enjoy this designed app.",
+      "date": "2026-12-01T17:58:36.000Z"
+    },
     {
       "id": "google-97a64536-bfe7-464a-b845-eacd15f67340",
       "store": "google",
