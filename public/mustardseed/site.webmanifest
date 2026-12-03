@@ -1,0 +1,15 @@
+{
+  "name": "Mustard Seed",
+  "short_name": "Mustard Seed",
+  "description": "Start small. Grow steadily. Stay rooted. A gamified Bible reading habit tracker.",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#2D5A3D",
+  "background_color": "#F8F6F0",
+  "display": "standalone"
+}

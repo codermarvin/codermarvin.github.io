@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Mustard Seed | Gamified Bible Reading Habit Tracker (Coming Soon)</title>
+  <meta name="description"
+    content="Start small. Grow steadily. Stay rooted. Mustard Seed turns every completed Bible reading into visible growth across 7 stages. Private, offline-first, and account-free.">
+  <meta name="theme-color" content="#2D5A3D">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mustard Seed: Gamified Bible Reading Habit Tracker">
+  <meta property="og:description"
+    content="Every completed Bible reading nourishes your mustard seed into a flourishing tree. Join the waitlist for early access.">
+  <meta property="og:image" content="images/garden.png">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Typography: Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient organic background halos -->
+  <div class="ambient-halo ambient-halo-top" aria-hidden="true"></div>
+  <div class="ambient-halo ambient-halo-mid" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="Mustard Seed Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="30" r="22" fill="#F3E8C8" />
+            <path
+              d="M12 46C18 40.5 25 38.5 32 38.5C39 38.5 46 40.5 52 46C52.6 46.6 52.2 47.5 51.4 47.5H12.6C11.8 47.5 11.4 46.6 12 46Z"
+              fill="#6B4E3D" />
+            <path d="M32 38.5V27" stroke="#2D5A3D" stroke-width="3" stroke-linecap="round" />
+            <path d="M32 29C32 21 38 15.5 45 16.5C44.5 23.5 39 29 32 29Z" fill="#2D5A3D" />
+            <path d="M32 31C32 24.5 27 20 21 20.8C21.5 26.8 26 31 32 31Z" fill="#4E7C5B" />
+            <circle cx="32" cy="40" r="5.5" fill="#E5B73B" fill-opacity="0.4" />
+            <circle cx="32" cy="40" r="3.6" fill="#D4A024" />
+          </svg>
+        </span>
+        <span class="brand-text">Mustard Seed</span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="main-nav-links">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <nav class="nav-links" id="main-nav-links" aria-label="Main Navigation">
+        <a href="#how-it-grows" class="nav-link">How It Grows</a>
+        <a href="#screens" class="nav-link">Screens</a>
+        <a href="#vision" class="nav-link">Vision</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>Coming Soon &middot; Gamified Bible Reading Habit Tracker</span>
+          </div>
+
+          <h1 class="hero-title">Start small. Grow steadily. Stay rooted.</h1>
+
+          <p class="hero-subtitle">
+            Every completed Bible reading nourishes your mustard seed into a flourishing tree. No accounts, no pressure,
+            and your lifetime progress is always preserved.
+          </p>
+
+          <!-- Hero Waitlist Form -->
+          <div class="waitlist-card">
+            <form id="waitlist-form" class="waitlist-form" method="post" data-waitlist-form="hero" novalidate>
+              <label for="waitlist-email-hero" class="sr-only">Email address for launch notification</label>
+              <div class="waitlist-input-row">
+                <input id="waitlist-email-hero" name="email" type="email" inputmode="email" autocomplete="email"
+                  maxlength="254" placeholder="Enter your email address" required
+                  aria-describedby="waitlist-privacy-hero waitlist-error-hero">
+                <button type="submit" class="btn-primary waitlist-submit">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
+                  </svg>
+                  <span>Plant Your Seed</span>
+                </button>
+              </div>
+              <p id="waitlist-error-hero" class="waitlist-error" role="status" aria-live="polite" hidden></p>
+              <p id="waitlist-privacy-hero" class="waitlist-privacy">
+                We'll only email you when Mustard Seed launches. No spam.
+              </p>
+            </form>
+            <noscript>
+              <p class="waitlist-noscript">Please enable JavaScript to submit the waitlist form.</p>
+            </noscript>
+            <div id="waitlist-success" class="waitlist-success" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          </div>
+
+          <!-- Quick App Facts -->
+          <ul class="hero-highlights" aria-label="Core app highlights">
+            <li>
+              <span class="highlight-pill">364 Days</span>
+              <span>One-Year Plan</span>
+            </li>
+            <li>
+              <span class="highlight-pill">66 Books</span>
+              <span>1,189 Chapters</span>
+            </li>
+            <li>
+              <span class="highlight-pill">100% Offline</span>
+              <span>No Account Needed</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Phone Mockup Composition -->
+        <div class="hero-visual" aria-label="Preview of the Mustard Seed app Garden and Onboarding screens">
+          <div class="hero-phone-stack">
+            <div class="phone-frame phone-frame-secondary" aria-hidden="true">
+              <div class="phone-island"></div>
+              <img src="images/onboarding.png" alt="" loading="eager">
+            </div>
+            <div class="phone-frame phone-frame-primary">
+              <div class="phone-island" aria-hidden="true"></div>
+              <img src="images/garden.png"
+                alt="Mustard Seed Garden screen showing Stage 1 Mustard Seed, streak counters, and Day 1 Genesis 1-3 reading card"
+                loading="eager">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 7-Stage Growth Journey -->
+    <section class="section growth-section" id="how-it-grows" aria-labelledby="growth-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Growth Journey</span>
+          <h2 id="growth-heading" class="section-title">Watch a tiny seed become a flourishing tree</h2>
+          <p class="section-subtitle">
+            Each daily reading streak moves your plant through 7 botanical stages. Select any stage below to preview how
+            consistent scripture habits grow over a year.
+          </p>
+        </div>
+
+        <div class="growth-layout">
+          <!-- Interactive Stage Picker -->
+          <div class="growth-timeline" role="tablist" aria-orientation="vertical" aria-label="7 botanical growth stages">
+            <button type="button" id="growth-tab-0" class="stage-step is-active" role="tab" aria-selected="true"
+              aria-controls="growth-stage-preview" data-stage-index="0">
+              <span class="stage-step-num">1</span>
+              <span class="stage-step-meta">
+                <span class="stage-step-name">Mustard Seed</span>
+                <span class="stage-step-desc">Small beginnings hold quiet promise.</span>
+              </span>
+              <span class="stage-step-days">0+ days</span>
+            </button>
+
+            <button type="button" id="growth-tab-1" class="stage-step" role="tab" aria-selected="false"
+              aria-controls="growth-stage-preview" data-stage-index="1">
+              <span class="stage-step-num">2</span>
+              <span class="stage-step-meta">
+                <span class="stage-step-name">Germinating Seed</span>
+                <span class="stage-step-desc">Roots are taking hold beneath the surface.</span>
+              </span>
+              <span class="stage-step-days">3+ days</span>
+            </button>
+
+            <button type="button" id="growth-tab-2" class="stage-step" role="tab" aria-selected="false"
+              aria-controls="growth-stage-preview" data-stage-index="2">
+              <span class="stage-step-num">3</span>
+              <span class="stage-step-meta">
+                <span class="stage-step-name">Sprout</span>
+                <span class="stage-step-desc">First tender leaves reach toward the light.</span>
+              </span>
+              <span class="stage-step-days">7+ days</span>
+            </button>
+
+            <button type="button" id="growth-tab-3" class="stage-step" role="tab" aria-selected="false"
+              aria-controls="growth-stage-preview" data-stage-index="3">
+              <span class="stage-step-num">4</span>
+              <span class="stage-step-meta">
+                <span class="stage-step-name">Young Plant</span>
+                <span class="stage-step-desc">Steady daily reading builds a strong stem.</span>
+              </span>
+              <span class="stage-step-days">30+ days</span>
+            </button>
+
+            <button type="button" id="growth-tab-4" class="stage-step" role="tab" aria-selected="false"
+              aria-controls="growth-stage-preview" data-stage-index="4">
+              <span class="stage-step-num">5</span>
+              <span class="stage-step-meta">
+                <span class="stage-step-name">Growing Plant</span>
+                <span class="stage-step-desc">Branches spread wide with consistent care.</span>
+              </span>
+              <span class="stage-step-days">90+ days</span>
+            </button>
+
+            <button type="button" id="growth-tab-5" class="stage-step" role="tab" aria-selected="false"
+              aria-controls="growth-stage-preview" data-stage-index="5">
+              <span class="stage-step-num">6</span>
+              <span class="stage-step-meta">
+                <span class="stage-step-name">Thriving Shrub</span>
+                <span class="stage-step-desc">Deep roots weather every season.</span>
+              </span>
+              <span class="stage-step-days">180+ days</span>
+            </button>
+
+            <button type="button" id="growth-tab-6" class="stage-step" role="tab" aria-selected="false"
+              aria-controls="growth-stage-preview" data-stage-index="6">
+              <span class="stage-step-num">7</span>
+              <span class="stage-step-meta">
+                <span class="stage-step-name">Flourishing Tree</span>
+                <span class="stage-step-desc">A full year of scripture, rooted and blooming.</span>
+              </span>
+              <span class="stage-step-days">364+ days</span>
+            </button>
+          </div>
+
+          <!-- Live Plant Stage Preview Card -->
+          <div id="growth-stage-preview" class="growth-preview-card" role="tabpanel" aria-labelledby="growth-tab-0"
+            aria-live="polite">
+            <div class="growth-preview-top">
+              <span id="stage-badge" class="pill-sage">Stage 1 of 7</span>
+              <span id="stage-streak-badge" class="pill-amber">0+ days streak</span>
+            </div>
+
+            <div class="growth-svg-stage">
+              <svg id="plant-growth-svg" viewBox="0 0 320 260" fill="none" role="img"
+                aria-label="Stage 1 of 7: Mustard Seed plant illustration">
+                <!-- Warm Golden Halo -->
+                <circle cx="160" cy="130" r="88" fill="#F3E8C8" />
+
+                <!-- Underground Root Layers (visible stage 2+) -->
+                <g class="svg-stage-layer" data-min-stage="1">
+                  <path d="M160 206C160 218 152 224 146 232" stroke="#9B7B65" stroke-width="2.5"
+                    stroke-linecap="round" />
+                  <path d="M160 206C162 217 169 224 175 230" stroke="#9B7B65" stroke-width="2.2"
+                    stroke-linecap="round" />
+                </g>
+                <g class="svg-stage-layer" data-min-stage="3">
+                  <path d="M153 216C144 221 136 229 130 237" stroke="#9B7B65" stroke-width="2"
+                    stroke-linecap="round" />
+                  <path d="M168 216C178 222 185 230 191 236" stroke="#9B7B65" stroke-width="2"
+                    stroke-linecap="round" />
+                  <path d="M160 212V240" stroke="#9B7B65" stroke-width="2.4" stroke-linecap="round" />
+                </g>
+
+                <!-- Stage 4: Young Plant -->
+                <g class="svg-stage-layer" data-stage-exact="3">
+                  <path d="M160 202V124" stroke="#2D5A3D" stroke-width="5" stroke-linecap="round" />
+                  <path d="M160 174C144 163 131 164 126 171C134 180 149 180 160 174Z" fill="#4E7C5B" />
+                  <path d="M160 162C176 151 189 152 194 159C186 168 171 168 160 162Z" fill="#3D6B4C" />
+                  <path d="M160 144C143 131 129 133 125 141C134 150 149 151 160 144Z" fill="#2D5A3D" />
+                  <path d="M160 132C174 117 188 118 191 126C184 136 170 138 160 132Z" fill="#4E7C5B" />
+                  <path d="M160 124C155 111 160 101 164 98C168 106 167 117 160 124Z" fill="#6F9A73" />
+                </g>
+
+                <!-- Stage 5: Growing Plant with Branches -->
+                <g class="svg-stage-layer" data-stage-exact="4">
+                  <path d="M160 204V108" stroke="#5E4536" stroke-width="6.5" stroke-linecap="round" />
+                  <path d="M160 170C143 158 130 149 120 138" stroke="#5E4536" stroke-width="4" stroke-linecap="round" />
+                  <path d="M160 156C177 144 192 135 202 123" stroke="#5E4536" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="122" cy="136" r="20" fill="#4E7C5B" />
+                  <circle cx="198" cy="124" r="22" fill="#3D6B4C" />
+                  <circle cx="160" cy="108" r="26" fill="#2D5A3D" />
+                  <circle cx="142" cy="122" r="18" fill="#5F8D6A" />
+                  <circle cx="178" cy="118" r="18" fill="#4E7C5B" />
+                  <circle cx="160" cy="94" r="5" fill="#E5B73B" />
+                </g>
+
+                <!-- Stage 6: Thriving Shrub -->
+                <g class="svg-stage-layer" data-stage-exact="5">
+                  <path d="M160 205V116" stroke="#5E4536" stroke-width="9" stroke-linecap="round" />
+                  <path d="M160 178C138 164 120 154 106 138" stroke="#5E4536" stroke-width="5" stroke-linecap="round" />
+                  <path d="M160 166C183 152 200 142 214 126" stroke="#5E4536" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="110" cy="136" r="26" fill="#3D6B4C" />
+                  <circle cx="210" cy="132" r="26" fill="#2D5A3D" />
+                  <circle cx="136" cy="112" r="28" fill="#4E7C5B" />
+                  <circle cx="184" cy="112" r="28" fill="#3D6B4C" />
+                  <circle cx="160" cy="96" r="32" fill="#2D5A3D" />
+                  <circle cx="160" cy="122" r="26" fill="#5F8D6A" />
+                  <!-- Golden Mustard Blossoms -->
+                  <circle cx="128" cy="108" r="5" fill="#E5B73B" />
+                  <circle cx="164" cy="84" r="5.5" fill="#D4A024" />
+                  <circle cx="194" cy="114" r="5" fill="#E5B73B" />
+                  <circle cx="144" cy="132" r="4.5" fill="#F2CB57" />
+                </g>
+
+                <!-- Stage 7: Flourishing Mustard Tree -->
+                <g class="svg-stage-layer" data-stage-exact="6">
+                  <path d="M160 206V110" stroke="#5E4536" stroke-width="12" stroke-linecap="round" />
+                  <path d="M156 176C132 162 114 148 98 130" stroke="#5E4536" stroke-width="6" stroke-linecap="round" />
+                  <path d="M164 166C188 152 206 138 222 120" stroke="#5E4536" stroke-width="6" stroke-linecap="round" />
+                  <path d="M160 136C146 122 136 108 130 92" stroke="#5E4536" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M160 136C174 122 184 108 190 92" stroke="#5E4536" stroke-width="4.5" stroke-linecap="round" />
+                  <!-- Lush Canopy -->
+                  <circle cx="102" cy="124" r="30" fill="#2D5A3D" />
+                  <circle cx="218" cy="122" r="30" fill="#2D5A3D" />
+                  <circle cx="128" cy="92" r="32" fill="#3D6B4C" />
+                  <circle cx="192" cy="92" r="32" fill="#3D6B4C" />
+                  <circle cx="160" cy="74" r="36" fill="#2D5A3D" />
+                  <circle cx="140" cy="114" r="28" fill="#4E7C5B" />
+                  <circle cx="182" cy="114" r="28" fill="#4E7C5B" />
+                  <circle cx="160" cy="96" r="30" fill="#5F8D6A" />
+                  <!-- Golden Mustard Blossoms & Warm Sunlight Dots -->
+                  <circle cx="100" cy="116" r="5.5" fill="#E5B73B" />
+                  <circle cx="132" cy="82" r="6" fill="#F2CB57" />
+                  <circle cx="162" cy="60" r="6.5" fill="#E5B73B" />
+                  <circle cx="194" cy="84" r="5.5" fill="#D4A024" />
+                  <circle cx="218" cy="116" r="5.5" fill="#E5B73B" />
+                  <circle cx="144" cy="112" r="5" fill="#F2CB57" />
+                  <circle cx="178" cy="108" r="5" fill="#E5B73B" />
+                  <circle cx="122" cy="134" r="4.5" fill="#D4A024" />
+                  <circle cx="198" cy="134" r="4.5" fill="#F2CB57" />
+                </g>
+
+                <!-- Earth Mound Foreground -->
+                <path
+                  d="M96 206C114 191 136 186 160 186C184 186 206 191 224 206C225.5 207.4 224.5 210 222.4 210H97.6C95.5 210 94.5 207.4 96 206Z"
+                  fill="#6B4E3D" />
+                <line x1="82" y1="210" x2="238" y2="210" stroke="#DDD6C7" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Stage 2: Germinating Tiny Shoot (emerges from behind seed) -->
+                <g class="svg-stage-layer" data-stage-exact="1">
+                  <path d="M160 190C160 179 164 173 171 169" stroke="#4E7C5B" stroke-width="3.2"
+                    stroke-linecap="round" />
+                  <path d="M169 170C173 163 181 162 183 167C180 173 173 174 169 170Z" fill="#5F8D6A" />
+                </g>
+
+                <!-- Stage 3: Tender Sprout (emerges from behind seed) -->
+                <g class="svg-stage-layer" data-stage-exact="2">
+                  <path d="M160 196V150" stroke="#2D5A3D" stroke-width="4" stroke-linecap="round" />
+                  <path d="M160 156C146 146 135 147 132 154C139 162 152 162 160 156Z" fill="#4E7C5B" />
+                  <path d="M160 152C173 139 187 140 190 147C183 157 170 158 160 152Z" fill="#2D5A3D" />
+                </g>
+
+                <!-- Stage 1-3: Golden Mustard Seed resting on Earth Mound -->
+                <g class="svg-stage-layer" data-stage-range="0-2">
+                  <circle cx="160" cy="197" r="15" fill="#E5B73B" fill-opacity="0.35" />
+                  <circle cx="160" cy="197" r="8" fill="#D4A024" />
+                  <circle cx="157.5" cy="194.5" r="2.2" fill="#FFF7DC" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="growth-preview-copy">
+              <h3 id="stage-title">Mustard Seed</h3>
+              <p id="stage-description">Small beginnings hold quiet promise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Screenshots Showcase -->
+    <section class="section screens-section" id="screens" aria-labelledby="screens-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Inside the App</span>
+          <h2 id="screens-heading" class="section-title">Calm, focused screens built for daily scripture</h2>
+          <p class="section-subtitle">
+            Designed to feel like an unhurried morning routine. Explore all five core views of Mustard Seed.
+          </p>
+        </div>
+
+        <!-- Screen Selector Pills -->
+        <div class="screen-tabs" role="tablist" aria-label="App screen views">
+          <button type="button" id="screen-tab-0" class="screen-tab is-active" role="tab" aria-selected="true"
+            aria-controls="screen-spotlight" data-screen-index="0">Onboarding</button>
+          <button type="button" id="screen-tab-1" class="screen-tab" role="tab" aria-selected="false"
+            aria-controls="screen-spotlight" data-screen-index="1">Daily Garden</button>
+          <button type="button" id="screen-tab-2" class="screen-tab" role="tab" aria-selected="false"
+            aria-controls="screen-spotlight" data-screen-index="2">Reading &amp; Notes</button>
+          <button type="button" id="screen-tab-3" class="screen-tab" role="tab" aria-selected="false"
+            aria-controls="screen-spotlight" data-screen-index="3">One-Year Plan</button>
+          <button type="button" id="screen-tab-4" class="screen-tab" role="tab" aria-selected="false"
+            aria-controls="screen-spotlight" data-screen-index="4">Growth &amp; Milestones</button>
+        </div>
+
+        <!-- Interactive Spotlight View -->
+        <div id="screen-spotlight" class="screen-spotlight" role="tabpanel" aria-labelledby="screen-tab-0"
+          aria-live="polite">
+          <div class="spotlight-device">
+            <div class="phone-frame phone-frame-spotlight">
+              <div class="phone-island" aria-hidden="true"></div>
+              <img id="spotlight-image" src="images/onboarding.png"
+                alt="Mustard Seed Onboarding screen showing Gentle Daily Reminder and Reading Schedule">
+            </div>
+          </div>
+          <div class="spotlight-details">
+            <span id="spotlight-badge" class="pill-sage">Screen 1 of 5</span>
+            <h3 id="spotlight-title">Onboarding &amp; Gentle Daily Reminders</h3>
+            <p id="spotlight-description">
+              Set an optional local reminder at your preferred time, review the offline one-year reading schedule, and
+              plant your seed in seconds with zero account creation.
+            </p>
+            <ul id="spotlight-points" class="spotlight-points">
+              <li>No sign-up or login wall</li>
+              <li>Optional local notification (skip or adjust anytime)</li>
+              <li>Full 364-day reading plan ready offline</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Responsive All-5 Gallery Strip -->
+        <div class="screens-gallery" aria-label="All 5 app screenshots">
+          <article class="screen-card is-selected" data-screen-index="0">
+            <button type="button" class="screen-card-btn" aria-pressed="true"
+              aria-label="View Onboarding & Gentle Daily Reminders screen">
+              <div class="mini-phone-frame">
+                <img src="images/onboarding.png" alt="Mustard Seed Onboarding screen" loading="lazy">
+              </div>
+              <div class="screen-card-caption">
+                <h4>Onboarding</h4>
+                <p>Gentle daily reminders &amp; instant setup without an account.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="screen-card" data-screen-index="1">
+            <button type="button" class="screen-card-btn" aria-pressed="false"
+              aria-label="View Daily Garden & Streak screen">
+              <div class="mini-phone-frame">
+                <img src="images/garden.png" alt="Mustard Seed Garden screen" loading="lazy">
+              </div>
+              <div class="screen-card-caption">
+                <h4>Daily Garden &amp; Streak</h4>
+                <p>Track your plant stage, current streak, chapters read, and today's reading.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="screen-card" data-screen-index="2">
+            <button type="button" class="screen-card-btn" aria-pressed="false"
+              aria-label="View Read or Listen and Local Reflections screen">
+              <div class="mini-phone-frame">
+                <img src="images/reading-day.png" alt="Mustard Seed Reading Day screen" loading="lazy">
+              </div>
+              <div class="screen-card-caption">
+                <h4>Read or Listen + Reflections</h4>
+                <p>Open text or audio, tune text size, and save private on-device reflections.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="screen-card" data-screen-index="3">
+            <button type="button" class="screen-card-btn" aria-pressed="false"
+              aria-label="View One-Year Reading Plan screen">
+              <div class="mini-phone-frame">
+                <img src="images/reading-plan.png" alt="Mustard Seed One-Year Reading Plan screen" loading="lazy">
+              </div>
+              <div class="screen-card-caption">
+                <h4>One-Year Reading Plan</h4>
+                <p>364 daily groups across 66 books &amp; 1,189 chapters with historical markers.</p>
+              </div>
+            </button>
+          </article>
+
+          <article class="screen-card" data-screen-index="4">
+            <button type="button" class="screen-card-btn" aria-pressed="false"
+              aria-label="View Growth and Milestones screen">
+              <div class="mini-phone-frame">
+                <img src="images/growth-milestones.png" alt="Mustard Seed Growth & Milestones screen" loading="lazy">
+              </div>
+              <div class="screen-card-caption">
+                <h4>Growth &amp; Milestones</h4>
+                <p>Sessions, chapters, streak records, and the full 7-stage growth timeline.</p>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section class="section features-section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built for Consistency</span>
+          <h2 id="features-heading" class="section-title">Everything you need to stay rooted</h2>
+          <p class="section-subtitle">
+            Thoughtfully crafted around steady progress, local privacy, and zero visual clutter.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-green" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <h3>Offline One-Year Reading Plan</h3>
+            <p>
+              Work through 364 daily chapter groups covering all 66 Bible books and 1,189 chapters, complete with
+              historical and chronological markers.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-amber" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22V8" />
+                <path d="M12 13C12 7.5 16.5 4 21 5c-.5 4.5-4 8-9 8Z" />
+                <path d="M12 16C12 11 8 8 3 9c.5 4 4 7 9 7Z" />
+              </svg>
+            </div>
+            <h3>Streak-Powered Growth</h3>
+            <p>
+              Watch your mustard seed progress across 7 distinct botanical stages as your streak builds, with your
+              lifetime chapters and milestones always preserved.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-sage" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+            </div>
+            <h3>Read &amp; Listen + Private Reflections</h3>
+            <p>
+              Open each day's chapters for reading or audio listening, adjust text size comfortably, and write personal
+              notes stored strictly on your device.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-earth" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </div>
+            <h3>Gentle Daily Reminders &amp; No Accounts</h3>
+            <p>
+              Set an optional local morning or evening nudge without creating an account, handing over personal data,
+              or feeling guilt when life gets busy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Vision: Filling the Earth -->
+    <section class="section vision-section" id="vision" aria-labelledby="vision-heading">
+      <div class="container">
+        <div class="vision-panel">
+          <div class="vision-copy">
+            <span class="section-eyebrow">What Comes Next</span>
+            <h2 id="vision-heading" class="section-title">Future Vision: Filling the Earth</h2>
+            <p class="vision-lead">
+              Mustard Seed begins as your quiet personal garden. After launch, we plan to help readers everywhere grow
+              together without losing simplicity or privacy.
+            </p>
+
+            <div class="vision-pillars">
+              <div class="vision-pillar">
+                <div class="pillar-num">01</div>
+                <div>
+                  <h3>Flexible &amp; Custom Reading Plans</h3>
+                  <p>Switch seamlessly between chronological, thematic, or custom reading schedules at your own pace.</p>
+                </div>
+              </div>
+
+              <div class="vision-pillar">
+                <div class="pillar-num">02</div>
+                <div>
+                  <h3>See Plans Around You &amp; Worldwide</h3>
+                  <p>Discover what reading plans neighbors in your region and readers across the globe are walking through.</p>
+                </div>
+              </div>
+
+              <div class="vision-pillar">
+                <div class="pillar-num">03</div>
+                <div>
+                  <h3>Filling the Earth</h3>
+                  <p>
+                    A living global garden where every growing plant represents someone reading scripture, turning
+                    millions of quiet daily habits into a shared canopy of growth.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom SVG World Map & Glowing Global Garden -->
+          <div class="vision-map-card" aria-label="Illustration of a living global garden across continents">
+            <svg viewBox="0 0 560 340" fill="none" class="world-garden-svg" role="img"
+              aria-label="Stylized world map dotted with glowing golden and green mustard plant nodes">
+              <!-- Soft Sky & Horizon Backdrop -->
+              <rect width="560" height="340" rx="24" fill="#FAF8F3" />
+              <circle cx="280" cy="170" r="145" fill="#F3E8C8" fill-opacity="0.48" />
+
+              <!-- Subtle Latitude / Longitude Arcs -->
+              <ellipse cx="280" cy="170" rx="220" ry="118" stroke="#E8E3D8" stroke-width="1.2" stroke-dasharray="4 5" />
+              <line x1="60" y1="170" x2="500" y2="170" stroke="#E8E3D8" stroke-width="1.2" stroke-dasharray="4 5" />
+              <line x1="280" y1="52" x2="280" y2="288" stroke="#E8E3D8" stroke-width="1.2" stroke-dasharray="4 5" />
+
+              <!-- Stylized Continents (Clean Botanical Shapes) -->
+              <!-- North America -->
+              <path
+                d="M95 92C112 78 148 76 168 90C180 99 175 122 158 134C144 144 134 158 122 156C106 153 84 128 86 108C87 100 90 96 95 92Z"
+                fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
+              <!-- South America -->
+              <path
+                d="M150 172C166 168 184 182 188 202C192 222 175 262 161 272C151 279 144 252 141 232C138 212 135 176 150 172Z"
+                fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
+              <!-- Europe -->
+              <path
+                d="M254 84C276 74 304 78 314 92C320 101 306 118 288 122C268 126 248 116 246 102C245 94 248 88 254 84Z"
+                fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
+              <!-- Africa -->
+              <path
+                d="M252 138C276 132 308 140 318 164C328 188 308 242 288 254C274 262 262 232 254 206C246 180 236 144 252 138Z"
+                fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
+              <!-- Asia -->
+              <path
+                d="M324 88C362 72 426 80 448 106C464 125 446 162 418 172C388 182 346 170 326 150C312 136 308 96 324 88Z"
+                fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
+              <!-- Oceania -->
+              <path
+                d="M406 208C426 198 456 204 464 222C470 236 452 252 432 252C412 252 396 226 406 208Z"
+                fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
+
+              <!-- Glowing Garden Connection Arcs -->
+              <path d="M132 118Q210 72 282 102" stroke="#D4A024" stroke-opacity="0.35" stroke-width="1.4" />
+              <path d="M282 102Q354 82 406 124" stroke="#2D5A3D" stroke-opacity="0.28" stroke-width="1.4" />
+              <path d="M164 212Q228 190 284 186" stroke="#2D5A3D" stroke-opacity="0.28" stroke-width="1.4" />
+              <path d="M284 186Q368 188 434 226" stroke="#D4A024" stroke-opacity="0.35" stroke-width="1.4" />
+
+              <!-- Living Plant Nodes -->
+              <g class="garden-node node-delay-1">
+                <circle cx="132" cy="118" r="14" fill="#E5B73B" fill-opacity="0.24" />
+                <circle cx="132" cy="118" r="6" fill="#2D5A3D" />
+                <circle cx="132" cy="118" r="2.5" fill="#E5B73B" />
+              </g>
+              <g class="garden-node node-delay-2">
+                <circle cx="164" cy="212" r="13" fill="#2D5A3D" fill-opacity="0.16" />
+                <circle cx="164" cy="212" r="5.5" fill="#D4A024" />
+              </g>
+              <g class="garden-node node-delay-3">
+                <circle cx="282" cy="102" r="15" fill="#E5B73B" fill-opacity="0.25" />
+                <circle cx="282" cy="102" r="6" fill="#2D5A3D" />
+                <circle cx="282" cy="102" r="2.5" fill="#FFF7DC" />
+              </g>
+              <g class="garden-node node-delay-4">
+                <circle cx="284" cy="186" r="14" fill="#2D5A3D" fill-opacity="0.18" />
+                <circle cx="284" cy="186" r="6" fill="#2D5A3D" />
+                <circle cx="284" cy="186" r="2.5" fill="#E5B73B" />
+              </g>
+              <g class="garden-node node-delay-5">
+                <circle cx="368" cy="128" r="13" fill="#E5B73B" fill-opacity="0.25" />
+                <circle cx="368" cy="128" r="5.5" fill="#D4A024" />
+              </g>
+              <g class="garden-node node-delay-2">
+                <circle cx="406" cy="124" r="15" fill="#2D5A3D" fill-opacity="0.18" />
+                <circle cx="406" cy="124" r="6" fill="#2D5A3D" />
+                <circle cx="406" cy="124" r="2.5" fill="#E5B73B" />
+              </g>
+              <g class="garden-node node-delay-3">
+                <circle cx="434" cy="226" r="13" fill="#E5B73B" fill-opacity="0.24" />
+                <circle cx="434" cy="226" r="5.5" fill="#D4A024" />
+              </g>
+            </svg>
+            <p class="vision-map-caption">
+              Every glowing seed represents a reader cultivating a daily scripture habit across the globe.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-eyebrow">Questions &amp; Answers</span>
+          <h2 id="faq-heading" class="section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
+              <span>When does Mustard Seed launch?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-1" class="faq-answer" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>
+                We are finishing final polish on iOS and Android right now. Join the waitlist above to receive a single
+                email as soon as early access and the public release open.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>Is Mustard Seed free to use?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-2" class="faq-answer" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>
+                Yes. The core daily Bible reading plan, 7-stage garden growth tracker, local reminders, and personal
+                on-device reflections are designed to be freely accessible without paywalls blocking your reading habit.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>Do I need to create an account?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-3" class="faq-answer" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>
+                No. Mustard Seed works completely offline with zero sign-up required. Your reading history, streaks, and
+                reflections stay private on your device.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>How does the 7-stage growth streak work?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-4" class="faq-answer" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>
+                Each completed daily reading session nourishes your plant and extends your streak across 7 milestones:
+                Mustard Seed (0+), Germinating Seed (3+), Sprout (7+), Young Plant (30+), Growing Plant (90+), Thriving
+                Shrub (180+), and Flourishing Tree (364+). Your lifetime chapters and longest streak are always preserved.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+              <span>What future features are planned after launch?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-5" class="faq-answer" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>
+                We are planning flexible and custom reading schedules, local and regional plan discovery, and "Filling the
+                Earth," a living global garden visualizing readers growing in scripture around the world.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Waitlist CTA -->
+    <section class="section bottom-cta-section" id="waitlist" aria-labelledby="bottom-cta-heading">
+      <div class="container">
+        <div class="bottom-cta-card">
+          <span class="pill-amber">Early Access Waitlist</span>
+          <h2 id="bottom-cta-heading" class="section-title">Plant your seed on day one</h2>
+          <p class="section-subtitle">
+            Leave your email to be notified the moment Mustard Seed opens for download.
+          </p>
+
+          <form id="waitlist-form-bottom" class="waitlist-form waitlist-form-centered" method="post"
+            data-waitlist-form="bottom" novalidate>
+            <label for="waitlist-email-bottom" class="sr-only">Email address for launch notification</label>
+            <div class="waitlist-input-row">
+              <input id="waitlist-email-bottom" name="email" type="email" inputmode="email" autocomplete="email"
+                maxlength="254" placeholder="Enter your email address" required
+                aria-describedby="waitlist-privacy-bottom waitlist-error-bottom">
+              <button type="submit" class="btn-primary waitlist-submit">
+                <span>Join the Waitlist</span>
+              </button>
+            </div>
+            <p id="waitlist-error-bottom" class="waitlist-error" role="status" aria-live="polite" hidden></p>
+            <p id="waitlist-privacy-bottom" class="waitlist-privacy">
+              One launch email. Zero spam. Unsubscribe anytime.
+            </p>
+          </form>
+          <noscript>
+            <p class="waitlist-noscript waitlist-noscript-centered">Please enable JavaScript to submit the waitlist form.</p>
+          </noscript>
+          <div id="waitlist-success-bottom" class="waitlist-success" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <span class="brand-text">Mustard Seed</span>
+        <span class="footer-tagline">Start small. Grow steadily. Stay rooted.</span>
+      </div>
+      <p class="footer-copy">
+        &copy; <span id="footer-year">2026</span> Mustard Seed. Built by
+        <a href="https://codermarvin.github.io/" rel="noopener noreferrer">Marvin Aquino</a>.
+      </p>
+    </div>
+  </footer>
+</body>
+
+</html>
