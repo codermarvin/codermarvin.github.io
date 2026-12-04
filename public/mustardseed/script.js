@@ -2,9 +2,11 @@
   'use strict';
 
   const GOOGLE_SCRIPT_URL =
-    'https://script.google.com/macros/s/AKfycbwEKalgf80Vu7ag71b5oyu8N7lLPjtb-qVUtyBPSgTRbKhYPrKcoRCzzMSvKWT-nnfAxA/exec';
+    'https://script.google.com/macros/s/AKfycbyuIfEy86MaUrIQ2bP2z2rKVHO4Y8gKEoupENHFFHnqtTQ7LT0ADgmQ8MEzuX8FjrwQRA/exec';
+  const WAITLIST_SOURCE = 'Mustard Seed Website';
   const WAITLIST_JOINED_KEY = 'mustardseed_waitlist_joined';
   const MAX_EMAIL_LENGTH = 254;
+  const MAX_WAITLIST_COUNT = 100000000;
   const LOCAL_PART_PATTERN = /^[A-Za-z0-9.!#$%&*/?^_`{|}~][A-Za-z0-9.!#$%&*+/=?^_`{|}~-]*$/;
   const DOMAIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
   const UNSAFE_EMAIL_CHARS = /[\x00-\x1f\x7f<>"'\\\s]/;
@@ -421,7 +423,170 @@
     });
   }
 
-  function initWaitlistForms() {
+  function parseWaitlistCount(payload) {
+    if (!payload || typeof payload !== 'object') return null;
+    const raw = payload.count ?? payload.total;
+    if (typeof raw !== 'number' && typeof raw !== 'string') return null;
+    const count = Number(raw);
+    if (!Number.isInteger(count) || count < 0 || count > MAX_WAITLIST_COUNT) {
+      return null;
+    }
+    return count;
+  }
+
+  function initWaitlistCounter() {
+    const counters = Array.from(document.querySelectorAll('[data-waitlist-counter]'))
+      .map((root) => ({
+        root,
+        valueEl: root.querySelector('[data-waitlist-count]'),
+        labelEl: root.querySelector('[data-waitlist-label]'),
+        hasAnimated: false,
+        rafId: null
+      }))
+      .filter((entry) => entry.valueEl && entry.labelEl);
+
+    if (!counters.length) {
+      return { increment: () => { } };
+    }
+
+    let currentCount = null;
+    let hasIncremented = false;
+
+    const getLabel = (count) =>
+      count === 1 ? 'seed planted on the waitlist' : 'seeds planted on the waitlist';
+
+    const prefersReducedMotion = () =>
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const triggerBump = (valueEl) => {
+      valueEl.classList.remove('is-bumping');
+      void valueEl.offsetWidth;
+      valueEl.classList.add('is-bumping');
+    };
+
+    const setEntryValue = (entry, count, { bump = false } = {}) => {
+      if (entry.rafId !== null && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(entry.rafId);
+        entry.rafId = null;
+      }
+      entry.valueEl.textContent = count.toLocaleString();
+      entry.labelEl.textContent = getLabel(count);
+      entry.root.hidden = false;
+      entry.root.classList.add('is-revealed');
+      if (bump && !prefersReducedMotion()) {
+        triggerBump(entry.valueEl);
+      }
+    };
+
+    const animateEntry = (entry, targetCount) => {
+      if (entry.hasAnimated) {
+        setEntryValue(entry, targetCount);
+        return;
+      }
+      entry.hasAnimated = true;
+
+      if (prefersReducedMotion() || typeof window.requestAnimationFrame !== 'function') {
+        setEntryValue(entry, targetCount);
+        return;
+      }
+
+      const duration = Math.min(1400, Math.max(850, targetCount * 45));
+      let startTime = null;
+      let lastRendered = -1;
+
+      entry.valueEl.textContent = '0';
+      entry.labelEl.textContent = getLabel(targetCount);
+      entry.root.hidden = false;
+      entry.root.classList.add('is-revealed');
+
+      const step = (timestamp) => {
+        if (startTime === null) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const displayValue = Math.round(targetCount * eased);
+
+        if (displayValue !== lastRendered) {
+          lastRendered = displayValue;
+          entry.valueEl.textContent = displayValue.toLocaleString();
+        }
+
+        if (progress < 1) {
+          entry.rafId = window.requestAnimationFrame(step);
+        } else {
+          entry.rafId = null;
+          setEntryValue(entry, targetCount, { bump: true });
+        }
+      };
+
+      entry.rafId = window.requestAnimationFrame(step);
+    };
+
+    const revealCount = (count) => {
+      if (!Number.isInteger(count) || count < 1) {
+        counters.forEach(({ root }) => {
+          root.hidden = true;
+        });
+        return;
+      }
+
+      const reduced = prefersReducedMotion();
+
+      counters.forEach((entry) => {
+        entry.labelEl.textContent = getLabel(count);
+        entry.valueEl.textContent = reduced ? count.toLocaleString() : '0';
+        entry.root.hidden = false;
+        entry.root.classList.add('is-revealed');
+
+        if (reduced || typeof window.IntersectionObserver !== 'function') {
+          animateEntry(entry, count);
+          return;
+        }
+
+        const observer = new window.IntersectionObserver(
+          (entries) => {
+            if (entries.some((item) => item.isIntersecting)) {
+              observer.disconnect();
+              animateEntry(entry, currentCount ?? count);
+            }
+          },
+          { threshold: 0.2 }
+        );
+        observer.observe(entry.root);
+      });
+    };
+
+    const countUrl = new URL(GOOGLE_SCRIPT_URL);
+    countUrl.searchParams.set('source', WAITLIST_SOURCE);
+
+    fetch(countUrl.toString(), { method: 'GET', cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const parsed = parseWaitlistCount(data);
+        if (parsed === null) return;
+        currentCount = parsed;
+        if (currentCount >= 1) {
+          revealCount(currentCount);
+        }
+      })
+      .catch(() => {
+        // Keep counters hidden until the Apps Script doGet endpoint returns a valid count.
+      });
+
+    return {
+      increment: () => {
+        if (hasIncremented || currentCount === null) return;
+        hasIncremented = true;
+        currentCount = Math.min(currentCount + 1, MAX_WAITLIST_COUNT);
+        counters.forEach((entry) => {
+          entry.hasAnimated = true;
+          setEntryValue(entry, currentCount, { bump: true });
+        });
+      }
+    };
+  }
+
+  function initWaitlistForms(waitlistCounter) {
     const formPairs = [
       {
         form: document.getElementById('waitlist-form'),
@@ -496,7 +661,7 @@
             },
             body: new URLSearchParams({
               email,
-              source: 'Mustard Seed Website',
+              source: WAITLIST_SOURCE,
               submittedAt: new Date().toISOString()
             })
           });
@@ -512,6 +677,9 @@
         }
 
         markWaitlistJoined();
+        if (waitlistCounter && typeof waitlistCounter.increment === 'function') {
+          waitlistCounter.increment();
+        }
         form.hidden = true;
         renderWaitlistSuccess(success, email);
         if (typeof success.focus === 'function') {
@@ -533,7 +701,8 @@
     initGrowthJourney();
     initScreenShowcase();
     initFaqAccordion();
-    initWaitlistForms();
+    const waitlistCounter = initWaitlistCounter();
+    initWaitlistForms(waitlistCounter);
     initFooterYear();
   });
 })();

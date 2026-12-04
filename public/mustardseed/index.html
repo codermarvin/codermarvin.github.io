@@ -105,7 +105,8 @@
                   aria-describedby="waitlist-privacy-hero waitlist-error-hero">
                 <button type="submit" class="btn-primary waitlist-submit">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
+                    <path
+                      d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
                   </svg>
                   <span>Plant Your Seed</span>
                 </button>
@@ -118,7 +119,15 @@
             <noscript>
               <p class="waitlist-noscript">Please enable JavaScript to submit the waitlist form.</p>
             </noscript>
-            <div id="waitlist-success" class="waitlist-success" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            <div id="waitlist-success" class="waitlist-success" role="status" aria-live="polite" tabindex="-1" hidden>
+            </div>
+            <div class="waitlist-counter" data-waitlist-counter hidden aria-live="polite">
+              <span class="waitlist-counter-dot" aria-hidden="true"></span>
+              <span class="waitlist-counter-text">
+                <strong class="waitlist-counter-value" data-waitlist-count>0</strong>
+                <span class="waitlist-counter-label" data-waitlist-label>seeds planted on the waitlist</span>
+              </span>
+            </div>
           </div>
 
           <!-- Quick App Facts -->
@@ -170,7 +179,8 @@
 
         <div class="growth-layout">
           <!-- Interactive Stage Picker -->
-          <div class="growth-timeline" role="tablist" aria-orientation="vertical" aria-label="7 botanical growth stages">
+          <div class="growth-timeline" role="tablist" aria-orientation="vertical"
+            aria-label="7 botanical growth stages">
             <button type="button" id="growth-tab-0" class="stage-step is-active" role="tab" aria-selected="true"
               aria-controls="growth-stage-preview" data-stage-index="0">
               <span class="stage-step-num">1</span>
@@ -264,10 +274,8 @@
                     stroke-linecap="round" />
                 </g>
                 <g class="svg-stage-layer" data-min-stage="3">
-                  <path d="M153 216C144 221 136 229 130 237" stroke="#9B7B65" stroke-width="2"
-                    stroke-linecap="round" />
-                  <path d="M168 216C178 222 185 230 191 236" stroke="#9B7B65" stroke-width="2"
-                    stroke-linecap="round" />
+                  <path d="M153 216C144 221 136 229 130 237" stroke="#9B7B65" stroke-width="2" stroke-linecap="round" />
+                  <path d="M168 216C178 222 185 230 191 236" stroke="#9B7B65" stroke-width="2" stroke-linecap="round" />
                   <path d="M160 212V240" stroke="#9B7B65" stroke-width="2.4" stroke-linecap="round" />
                 </g>
 
@@ -317,8 +325,10 @@
                   <path d="M160 206V110" stroke="#5E4536" stroke-width="12" stroke-linecap="round" />
                   <path d="M156 176C132 162 114 148 98 130" stroke="#5E4536" stroke-width="6" stroke-linecap="round" />
                   <path d="M164 166C188 152 206 138 222 120" stroke="#5E4536" stroke-width="6" stroke-linecap="round" />
-                  <path d="M160 136C146 122 136 108 130 92" stroke="#5E4536" stroke-width="4.5" stroke-linecap="round" />
-                  <path d="M160 136C174 122 184 108 190 92" stroke="#5E4536" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M160 136C146 122 136 108 130 92" stroke="#5E4536" stroke-width="4.5"
+                    stroke-linecap="round" />
+                  <path d="M160 136C174 122 184 108 190 92" stroke="#5E4536" stroke-width="4.5"
+                    stroke-linecap="round" />
                   <!-- Lush Canopy -->
                   <circle cx="102" cy="124" r="30" fill="#2D5A3D" />
                   <circle cx="218" cy="122" r="30" fill="#2D5A3D" />
@@ -546,7 +556,8 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                <path
+                  d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
               </svg>
             </div>
             <h3>Read &amp; Listen + Private Reflections</h3>
@@ -591,7 +602,8 @@
                 <div class="pillar-num">01</div>
                 <div>
                   <h3>Flexible &amp; Custom Reading Plans</h3>
-                  <p>Switch seamlessly between chronological, thematic, or custom reading schedules at your own pace.</p>
+                  <p>Switch seamlessly between chronological, thematic, or custom reading schedules at your own pace.
+                  </p>
                 </div>
               </div>
 
@@ -599,7 +611,8 @@
                 <div class="pillar-num">02</div>
                 <div>
                   <h3>See Plans Around You &amp; Worldwide</h3>
-                  <p>Discover what reading plans neighbors in your region and readers across the globe are walking through.</p>
+                  <p>Discover what reading plans neighbors in your region and readers across the globe are walking
+                    through.</p>
                 </div>
               </div>
 
@@ -651,9 +664,8 @@
                 d="M324 88C362 72 426 80 448 106C464 125 446 162 418 172C388 182 346 170 326 150C312 136 308 96 324 88Z"
                 fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
               <!-- Oceania -->
-              <path
-                d="M406 208C426 198 456 204 464 222C470 236 452 252 432 252C412 252 396 226 406 208Z"
-                fill="#E3EBDC" stroke="#CBD8C1" stroke-width="1.5" />
+              <path d="M406 208C426 198 456 204 464 222C470 236 452 252 432 252C412 252 396 226 406 208Z" fill="#E3EBDC"
+                stroke="#CBD8C1" stroke-width="1.5" />
 
               <!-- Glowing Garden Connection Arcs -->
               <path d="M132 118Q210 72 282 102" stroke="#D4A024" stroke-opacity="0.35" stroke-width="1.4" />
@@ -760,7 +772,8 @@
               <p>
                 Each completed daily reading session nourishes your plant and extends your streak across 7 milestones:
                 Mustard Seed (0+), Germinating Seed (3+), Sprout (7+), Young Plant (30+), Growing Plant (90+), Thriving
-                Shrub (180+), and Flourishing Tree (364+). Your lifetime chapters and longest streak are always preserved.
+                Shrub (180+), and Flourishing Tree (364+). Your lifetime chapters and longest streak are always
+                preserved.
               </p>
             </div>
           </div>
@@ -772,7 +785,8 @@
             </button>
             <div id="faq-panel-5" class="faq-answer" role="region" aria-labelledby="faq-btn-5" hidden>
               <p>
-                We are planning flexible and custom reading schedules, local and regional plan discovery, and "Filling the
+                We are planning flexible and custom reading schedules, local and regional plan discovery, and "Filling
+                the
                 Earth," a living global garden visualizing readers growing in scripture around the world.
               </p>
             </div>
@@ -808,9 +822,18 @@
             </p>
           </form>
           <noscript>
-            <p class="waitlist-noscript waitlist-noscript-centered">Please enable JavaScript to submit the waitlist form.</p>
+            <p class="waitlist-noscript waitlist-noscript-centered">Please enable JavaScript to submit the waitlist
+              form.</p>
           </noscript>
-          <div id="waitlist-success-bottom" class="waitlist-success" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <div id="waitlist-success-bottom" class="waitlist-success" role="status" aria-live="polite" tabindex="-1"
+            hidden></div>
+          <div class="waitlist-counter waitlist-counter-centered" data-waitlist-counter hidden aria-live="polite">
+            <span class="waitlist-counter-dot" aria-hidden="true"></span>
+            <span class="waitlist-counter-text">
+              <strong class="waitlist-counter-value" data-waitlist-count>0</strong>
+              <span class="waitlist-counter-label" data-waitlist-label>seeds planted on the waitlist</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
