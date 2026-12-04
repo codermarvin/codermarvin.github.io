@@ -642,6 +642,19 @@ async function main() {
     existingData?.stats
   );
 
+  const hasChanged =
+    !existingData ||
+    existingData.appStoreId !== APPLE_APP_ID ||
+    existingData.googlePlayId !== GOOGLE_PACKAGE_ID ||
+    JSON.stringify(existingData.stats) !== JSON.stringify(stats);
+
+  if (!hasChanged) {
+    console.log(
+      `No changes to ByeBye Soda stats (${stats.combined.downloads} downloads, ${stats.combined.ratingCount} ratings, ${stats.combined.averageRating} avg).`
+    );
+    return;
+  }
+
   const output = {
     appStoreId: APPLE_APP_ID,
     googlePlayId: GOOGLE_PACKAGE_ID,

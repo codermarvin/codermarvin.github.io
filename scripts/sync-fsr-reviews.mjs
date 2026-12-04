@@ -875,6 +875,20 @@ async function main() {
     existingData?.stats
   );
 
+  const hasChanged =
+    !existingData ||
+    existingData.appStoreId !== APPLE_APP_ID ||
+    existingData.googlePlayId !== GOOGLE_PACKAGE_ID ||
+    JSON.stringify(existingData.stats) !== JSON.stringify(stats) ||
+    JSON.stringify(existingData.reviews) !== JSON.stringify(reviews);
+
+  if (!hasChanged) {
+    console.log(
+      `No changes to FSR reviews or stats (${stats.combined.downloads} downloads, ${stats.combined.ratingCount} ratings, ${stats.combined.averageRating} avg, ${reviews.length} reviews).`
+    );
+    return;
+  }
+
   const output = {
     appStoreId: APPLE_APP_ID,
     googlePlayId: GOOGLE_PACKAGE_ID,
