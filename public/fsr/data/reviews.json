@@ -1,11 +1,11 @@
 {
   "appStoreId": "1567406091",
   "googlePlayId": "com.marvinaquino.service_app",
-  "updatedAt": "2026-12-04T15:47:21.976Z",
+  "updatedAt": "2026-12-05T13:10:08.366Z",
   "stats": {
     "combined": {
-      "downloads": 44007,
-      "ratingCount": 1740,
+      "downloads": 44038,
+      "ratingCount": 1741,
       "averageRating": 4.8
     },
     "apple": {
@@ -14,8 +14,8 @@
       "averageRating": 4.78
     },
     "google": {
-      "downloads": 39093,
-      "ratingCount": 1460,
+      "downloads": 39124,
+      "ratingCount": 1461,
       "averageRating": 4.82
     }
   },
