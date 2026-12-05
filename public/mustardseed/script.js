@@ -58,68 +58,107 @@
 
   const APP_SCREENS = [
     {
-      badge: 'Screen 1 of 5',
-      title: 'Onboarding & Gentle Daily Reminders',
-      image: 'images/onboarding.png',
-      alt: 'Mustard Seed Onboarding screen showing Gentle Daily Reminder and Reading Schedule',
+      badge: 'Screen 1 of 8',
+      title: 'Welcome to Mustard Seed',
+      image: 'images/app-preview-1.png',
+      alt: 'Mustard Seed Welcome screen showing the sprouting seed icon and flourishing mustard tree',
       description:
-        'Set an optional local reminder at your preferred time, review the offline one-year reading schedule, and plant your seed in seconds with zero account creation.',
+        'A calm, inviting entry into your daily scripture habit, inspired by the smallest seed growing into a flourishing tree.',
       points: [
-        'No sign-up or login wall',
-        'Optional local notification (skip or adjust anytime)',
-        'Full 364-day reading plan ready offline'
+        'Warm botanical artwork that reflects your growth',
+        'Instant launch with no sign-up or login wall',
+        'Built for quiet, unhurried daily Bible reading'
       ]
     },
     {
-      badge: 'Screen 2 of 5',
-      title: 'Daily Garden & Streak',
-      image: 'images/garden.png',
-      alt: 'Mustard Seed Garden screen showing Stage 1 Mustard Seed, streak counters, and Day 1 reading card',
+      badge: 'Screen 2 of 8',
+      title: 'How Your Garden Grows',
+      image: 'images/app-preview-2.png',
+      alt: 'Mustard Seed How Your Garden Grows onboarding screen previewing botanical stages and core principles',
       description:
-        'See your plant stage, current streak, longest streak, and total chapters read at a glance, then jump directly into today\'s assigned chapters.',
+        'Preview the 7 botanical growth stages right in onboarding, built around a bundled one-year plan, grace over guilt, and offline-first privacy.',
+      points: [
+        '364 daily assignments covering 66 books and 1,189 chapters',
+        'Missed days never erase your lifetime growth',
+        'Private and offline-first with no account required'
+      ]
+    },
+    {
+      badge: 'Screen 3 of 8',
+      title: 'Your Bible & Personal Greeting',
+      image: 'images/app-preview-3.png',
+      alt: 'Mustard Seed Bible and Greeting onboarding screen showing translation, language, and optional name settings',
+      description:
+        'Choose your preferred Bible translation and language, and add an optional local name for a warm daily garden greeting.',
+      points: [
+        'Select your preferred Bible version and language',
+        'Optional name stored strictly on your device',
+        'Change reading preferences anytime in Settings'
+      ]
+    },
+    {
+      badge: 'Screen 4 of 8',
+      title: 'Stay Rooted Gently',
+      image: 'images/app-preview-4.png',
+      alt: 'Mustard Seed Gentle Daily Reminder onboarding screen with morning, midday, evening, and custom time options',
+      description:
+        'Set an optional local reminder for morning, midday, evening, or any custom time, or skip reminders altogether with zero cloud setup.',
+      points: [
+        'Quick presets for Morning, Midday, Evening, or Custom times',
+        'Local device notifications with no account or push tracking',
+        'Skip or adjust reminders anytime without friction'
+      ]
+    },
+    {
+      badge: 'Screen 5 of 8',
+      title: 'Daily Garden & Streak',
+      image: 'images/app-preview-5.png',
+      alt: 'Mustard Seed Daily Garden screen showing Stage 4 Young Plant, 12-day streak, 103 chapters read, and active reading reminder',
+      description:
+        'See your plant stage, current streak, best streak, and total chapters read at a glance, with gentle snoozeable reading reminders.',
       points: [
         '7 botanical growth stages tied to reading consistency',
-        'One-tap Read, Listen, and Mark Reading Completed actions',
-        'Lifetime chapters and milestones always preserved'
+        'Live progress bar toward your next plant stage',
+        'Snooze or dismiss active daily reminders with one tap'
       ]
     },
     {
-      badge: 'Screen 3 of 5',
-      title: 'Read or Listen + Local Reflections',
-      image: 'images/reading-day.png',
-      alt: 'Mustard Seed Reading Day screen showing chapter buttons, text size slider, and personal reflection input',
+      badge: 'Screen 6 of 8',
+      title: 'Read, Listen & Local Reflections',
+      image: 'images/app-preview-6.png',
+      alt: 'Mustard Seed Read and Reflect screen showing Leviticus 14-15, chapter checkboxes, and personal reflection box with dictate button',
       description:
-        'Open text or audio for any chapter in your assignment, customize text size comfortably, and record private thoughts stored locally on your device.',
+        'Open each day\'s chapters for text or audio, check off chapters as you read, and write or dictate private reflections auto-saved on your device.',
       points: [
-        'Individual chapter quick-links for every day',
-        'Adjustable text size slider for comfortable reading',
-        'Private reflections saved strictly on-device'
+        'Direct Read and Listen actions for every daily assignment',
+        'Individual chapter check-offs to track partial progress',
+        'Write or dictate private reflections auto-saved locally'
       ]
     },
     {
-      badge: 'Screen 4 of 5',
+      badge: 'Screen 7 of 8',
       title: 'One-Year Reading Plan',
-      image: 'images/reading-plan.png',
-      alt: 'Mustard Seed One-Year Reading Plan screen showing filters, progress bar, and Genesis reading groups',
+      image: 'images/app-preview-7.png',
+      alt: 'Mustard Seed One-Year Reading Plan screen showing filters, overall completion percentage, and color-coded biblical sections',
       description:
-        'Browse 364 daily chapter groups across all 66 books and 1,189 chapters with filters for All, Unfinished, Completed, and Historical markers.',
+        'Browse 364 daily assignments across color-coded biblical sections with filters for All, Unfinished, Completed, and Historical markers plus Jump to Today.',
       points: [
-        '364 daily chapter groups covering 1,189 chapters',
-        'Organized by biblical sections with completion percentages',
-        'Historical and chronological markers built in'
+        'Color-coded sections with per-section completion bars',
+        'Filter by All, Unfinished, Completed, or Historical markers',
+        'Jump straight to today\'s assignment with one tap'
       ]
     },
     {
-      badge: 'Screen 5 of 5',
-      title: 'Growth & Milestones',
-      image: 'images/growth-milestones.png',
-      alt: 'Mustard Seed Growth and Milestones screen showing sessions, chapters, and the 7-stage timeline',
+      badge: 'Screen 8 of 8',
+      title: 'Growth, Milestones & Multiple Goals',
+      image: 'images/app-preview-8.png',
+      alt: 'Mustard Seed Growth and Goals screen showing multiple active reading goals including One-Year Bible, Jesus\' Life and Ministry, and Psalms and Proverbs',
       description:
-        'Review total reading sessions, chapters completed, and upcoming milestones along your full 7-stage botanical timeline.',
+        'Track multiple active reading goals side by side, from the One-Year Bible to Jesus\' Life & Ministry or Psalms & Proverbs, each with its own plant and streak.',
       points: [
-        'Tracks sessions, chapters, current streak, and best streak',
-        'Clear milestone progress toward every growth stage',
-        'Visual timeline from Mustard Seed to Flourishing Tree'
+        'Create, switch, edit, archive, or reset multiple reading goals',
+        'Each goal grows its own plant stage and streak independently',
+        'Switch between Active Goal, Garden, and Goals tabs anytime'
       ]
     }
   ];
@@ -316,7 +355,6 @@
 
   function initScreenShowcase() {
     const tabs = Array.from(document.querySelectorAll('.screen-tab[data-screen-index]'));
-    const cards = Array.from(document.querySelectorAll('.screen-card[data-screen-index]'));
     const spotlightPanel = document.getElementById('screen-spotlight');
     const spotlightImg = document.getElementById('spotlight-image');
     const spotlightBadge = document.getElementById('spotlight-badge');
@@ -341,15 +379,6 @@
       if (spotlightPanel && tabs[index]?.id) {
         spotlightPanel.setAttribute('aria-labelledby', tabs[index].id);
       }
-
-      cards.forEach((card, cardIdx) => {
-        const selected = cardIdx === index;
-        card.classList.toggle('is-selected', selected);
-        const cardBtn = card.querySelector('.screen-card-btn');
-        if (cardBtn) {
-          cardBtn.setAttribute('aria-pressed', String(selected));
-        }
-      });
 
       spotlightImg.src = screen.image;
       spotlightImg.alt = screen.alt;
@@ -380,13 +409,6 @@
           tabs[prev].focus();
         }
       });
-    });
-
-    cards.forEach((card, idx) => {
-      const cardBtn = card.querySelector('.screen-card-btn');
-      if (cardBtn) {
-        cardBtn.addEventListener('click', () => selectScreen(idx));
-      }
     });
 
     selectScreen(0);
