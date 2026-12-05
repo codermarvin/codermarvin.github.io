@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <title>Mustard Seed | Gamified Bible Reading Habit Tracker (Coming Soon)</title>
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Mustard Seed | Gamified Bible Reading Habit Tracker</title>
   <meta name="description"
     content="Start small. Grow steadily. Stay rooted. Mustard Seed turns every completed Bible reading into visible growth across 7 stages. Private, offline-first, and account-free.">
   <meta name="theme-color" content="#2D5A3D">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mustard Seed: Gamified Bible Reading Habit Tracker">
   <meta property="og:description"
-    content="Every completed Bible reading nourishes your mustard seed into a flourishing tree. Join the waitlist for early access.">
+    content="Every completed Bible reading nourishes your mustard seed into a flourishing tree. Available now on Google Play.">
   <meta property="og:image" content="images/app-preview-5.png">
 
   <!-- Icons & Manifest -->
@@ -64,7 +64,7 @@
         <a href="#screens" class="nav-link">Screens</a>
         <a href="#vision" class="nav-link">Vision</a>
         <a href="#faq" class="nav-link">FAQ</a>
-        <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+        <a href="#download" class="nav-cta">Download App</a>
       </nav>
     </div>
   </header>
@@ -76,7 +76,7 @@
         <div class="hero-content">
           <div class="hero-badge">
             <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>Coming Soon &middot; Gamified Bible Reading Habit Tracker</span>
+            <span>Available on Google Play &middot; Gamified Bible Reading Habit Tracker</span>
           </div>
 
           <h1 class="hero-title">Start small. Grow steadily. Stay rooted.</h1>
@@ -86,39 +86,42 @@
             and your lifetime progress is always preserved.
           </p>
 
-          <!-- Hero Waitlist Form -->
-          <div class="waitlist-card">
-            <form id="waitlist-form" class="waitlist-form" method="post" data-waitlist-form="hero" novalidate>
-              <label for="waitlist-email-hero" class="sr-only">Email address for launch notification</label>
-              <div class="waitlist-input-row">
-                <input id="waitlist-email-hero" name="email" type="email" inputmode="email" autocomplete="email"
-                  maxlength="254" placeholder="Enter your email address" required
-                  aria-describedby="waitlist-privacy-hero waitlist-error-hero">
-                <button type="submit" class="btn-primary waitlist-submit">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
-                  </svg>
-                  <span>Plant Your Seed</span>
-                </button>
-              </div>
-              <p id="waitlist-error-hero" class="waitlist-error" role="status" aria-live="polite" hidden></p>
-              <p id="waitlist-privacy-hero" class="waitlist-privacy">
-                We'll only email you when Mustard Seed launches. No spam.
-              </p>
-            </form>
-            <noscript>
-              <p class="waitlist-noscript">Please enable JavaScript to submit the waitlist form.</p>
-            </noscript>
-            <div id="waitlist-success" class="waitlist-success" role="status" aria-live="polite" tabindex="-1" hidden>
-            </div>
-            <div class="waitlist-counter" data-waitlist-counter hidden aria-live="polite">
-              <span class="waitlist-counter-dot" aria-hidden="true"></span>
-              <span class="waitlist-counter-text">
-                <strong class="waitlist-counter-value" data-waitlist-count>0</strong>
-                <span class="waitlist-counter-label" data-waitlist-label>seeds planted on the waitlist</span>
+          <!-- Store Badges -->
+          <div class="store-badges">
+            <a href="https://play.google.com/store/apps/details?id=com.marvinaquino.mustardseed.app" target="_blank"
+              rel="noopener noreferrer" class="store-badge" aria-label="Get Mustard Seed on Google Play">
+              <span class="store-badge-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"
+                    fill="#4285F4" />
+                  <path d="M17.207 8.585L13.792 12l3.415 3.415 3.857-2.203c.723-.413.723-1.011 0-1.424l-3.857-2.203z"
+                    fill="#FBBC05" />
+                  <path d="M3.61 22.186L13.792 12l3.415 3.415-12.502 7.142c-.414.236-.846.178-1.095-.371z"
+                    fill="#EA4335" />
+                  <path d="M3.609 1.814c.25-.548.681-.606 1.096-.37l12.502 7.141L13.792 12 3.609 1.814z"
+                    fill="#34A853" />
+                </svg>
               </span>
-            </div>
+              <span class="store-badge-text">
+                <span class="store-badge-sub">Get it on</span>
+                <span class="store-badge-title">Google Play</span>
+              </span>
+            </a>
+
+            <button type="button" class="store-badge store-badge-disabled" disabled
+              aria-label="App Store coming soon">
+              <span class="store-badge-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.09 2.21-.53 2.88-1.35z" />
+                </svg>
+              </span>
+              <span class="store-badge-text">
+                <span class="store-badge-sub">Download on</span>
+                <span class="store-badge-title">App Store</span>
+              </span>
+              <span class="store-badge-soon">Soon</span>
+            </button>
           </div>
 
           <!-- Quick App Facts -->
@@ -652,13 +655,13 @@
         <div class="faq-list">
           <div class="faq-item">
             <button type="button" class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
-              <span>When does Mustard Seed launch?</span>
+              <span>Where can I download Mustard Seed?</span>
               <span class="faq-chevron" aria-hidden="true"></span>
             </button>
             <div id="faq-panel-1" class="faq-answer" role="region" aria-labelledby="faq-btn-1" hidden>
               <p>
-                We are finishing final polish on iOS and Android right now. Join the waitlist above to receive a single
-                email as soon as early access and the public release open.
+                Mustard Seed is available now on Google Play for Android. The Apple App Store release for iOS is coming
+                soon.
               </p>
             </div>
           </div>
@@ -721,44 +724,52 @@
       </div>
     </section>
 
-    <!-- Bottom Waitlist CTA -->
-    <section class="section bottom-cta-section" id="waitlist" aria-labelledby="bottom-cta-heading">
+    <!-- Bottom Download CTA -->
+    <section class="section bottom-cta-section" id="download" aria-labelledby="bottom-cta-heading">
       <div class="container">
         <div class="bottom-cta-card">
-          <span class="pill-amber">Early Access Waitlist</span>
-          <h2 id="bottom-cta-heading" class="section-title">Plant your seed on day one</h2>
+          <span class="pill-amber">Download Mustard Seed</span>
+          <h2 id="bottom-cta-heading" class="section-title">Plant your seed today</h2>
           <p class="section-subtitle">
-            Leave your email to be notified the moment Mustard Seed opens for download.
+            Download Mustard Seed on Google Play to start growing your daily Bible reading habit. iOS on the App Store
+            is coming soon.
           </p>
 
-          <form id="waitlist-form-bottom" class="waitlist-form waitlist-form-centered" method="post"
-            data-waitlist-form="bottom" novalidate>
-            <label for="waitlist-email-bottom" class="sr-only">Email address for launch notification</label>
-            <div class="waitlist-input-row">
-              <input id="waitlist-email-bottom" name="email" type="email" inputmode="email" autocomplete="email"
-                maxlength="254" placeholder="Enter your email address" required
-                aria-describedby="waitlist-privacy-bottom waitlist-error-bottom">
-              <button type="submit" class="btn-primary waitlist-submit">
-                <span>Join the Waitlist</span>
-              </button>
-            </div>
-            <p id="waitlist-error-bottom" class="waitlist-error" role="status" aria-live="polite" hidden></p>
-            <p id="waitlist-privacy-bottom" class="waitlist-privacy">
-              One launch email. Zero spam. Unsubscribe anytime.
-            </p>
-          </form>
-          <noscript>
-            <p class="waitlist-noscript waitlist-noscript-centered">Please enable JavaScript to submit the waitlist
-              form.</p>
-          </noscript>
-          <div id="waitlist-success-bottom" class="waitlist-success" role="status" aria-live="polite" tabindex="-1"
-            hidden></div>
-          <div class="waitlist-counter waitlist-counter-centered" data-waitlist-counter hidden aria-live="polite">
-            <span class="waitlist-counter-dot" aria-hidden="true"></span>
-            <span class="waitlist-counter-text">
-              <strong class="waitlist-counter-value" data-waitlist-count>0</strong>
-              <span class="waitlist-counter-label" data-waitlist-label>seeds planted on the waitlist</span>
-            </span>
+          <div class="store-badges store-badges-centered">
+            <a href="https://play.google.com/store/apps/details?id=com.marvinaquino.mustardseed.app" target="_blank"
+              rel="noopener noreferrer" class="store-badge" aria-label="Get Mustard Seed on Google Play">
+              <span class="store-badge-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"
+                    fill="#4285F4" />
+                  <path d="M17.207 8.585L13.792 12l3.415 3.415 3.857-2.203c.723-.413.723-1.011 0-1.424l-3.857-2.203z"
+                    fill="#FBBC05" />
+                  <path d="M3.61 22.186L13.792 12l3.415 3.415-12.502 7.142c-.414.236-.846.178-1.095-.371z"
+                    fill="#EA4335" />
+                  <path d="M3.609 1.814c.25-.548.681-.606 1.096-.37l12.502 7.141L13.792 12 3.609 1.814z"
+                    fill="#34A853" />
+                </svg>
+              </span>
+              <span class="store-badge-text">
+                <span class="store-badge-sub">Get it on</span>
+                <span class="store-badge-title">Google Play</span>
+              </span>
+            </a>
+
+            <button type="button" class="store-badge store-badge-disabled" disabled
+              aria-label="App Store coming soon">
+              <span class="store-badge-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.09 2.21-.53 2.88-1.35z" />
+                </svg>
+              </span>
+              <span class="store-badge-text">
+                <span class="store-badge-sub">Download on</span>
+                <span class="store-badge-title">App Store</span>
+              </span>
+              <span class="store-badge-soon">Soon</span>
+            </button>
           </div>
         </div>
       </div>
