@@ -229,6 +229,23 @@ a {
   color: var(--forest);
 }
 
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 10px;
+  transition: color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.social-icon-link:hover {
+  color: var(--forest);
+  background-color: var(--sage-soft);
+  transform: translateY(-1px);
+}
+
 .nav-cta {
   display: inline-flex;
   align-items: center;
@@ -1505,6 +1522,20 @@ a {
     padding: 12px 14px;
     border-radius: 12px;
     font-size: 1.05rem;
+  }
+
+  .social-icon-link {
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .social-icon-link::after {
+    content: "Follow @mustardseedhelp on Instagram";
   }
 
   .nav-cta {
