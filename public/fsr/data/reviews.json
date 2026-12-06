@@ -1,7 +1,7 @@
 {
   "appStoreId": "1567406091",
   "googlePlayId": "com.marvinaquino.service_app",
-  "updatedAt": "2026-12-06T10:46:41.311Z",
+  "updatedAt": "2026-12-06T18:54:23.629Z",
   "stats": {
     "combined": {
       "downloads": 44038,
@@ -119,6 +119,16 @@
       "title": "",
       "text": "superb",
       "date": "2026-05-17T16:12:32.000Z"
+    },
+    {
+      "id": "apple-14062566849",
+      "store": "apple",
+      "storeLabel": "App Store",
+      "author": "Nok Nok Travels",
+      "rating": 5,
+      "title": "I Needed This So Much!!!",
+      "text": "Love The App. Simple and absolutely easy to use. Wish I can record future events with it like upcoming meetings and assemblies also studies so it reminds me where I need to go and when.",
+      "date": "2026-05-14T00:14:40-07:00"
     },
     {
       "id": "google-03a26113-83e0-4139-afec-26233d0fa5a7",
