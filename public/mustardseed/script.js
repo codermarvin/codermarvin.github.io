@@ -367,6 +367,115 @@
     });
   }
 
+  function initStoreStats() {
+    const statsContainer = document.getElementById('cta-stats');
+    const ratingValueEl = document.getElementById('cta-rating-value');
+    const ratingCountEl = document.getElementById('cta-rating-count');
+    const downloadsValueEl = document.getElementById('cta-downloads-value');
+
+    if (!statsContainer || !ratingValueEl || !ratingCountEl || !downloadsValueEl) {
+      return;
+    }
+
+    fetch('data/stats.json', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const combined = data?.stats?.combined;
+        if (!combined || typeof combined !== 'object') return;
+
+        const downloads = Number(combined.downloads);
+        const ratingCount = Number(combined.ratingCount);
+        const averageRating = Number(combined.averageRating);
+
+        if (
+          !Number.isFinite(downloads) || downloads < 0 || downloads > 1000000000 ||
+          !Number.isFinite(ratingCount) || ratingCount < 0 || ratingCount > 100000000 ||
+          !Number.isFinite(averageRating) || averageRating < 0 || averageRating > 5
+        ) {
+          return;
+        }
+
+        const hasRatings = ratingCount > 0 && averageRating >= 1;
+        const ratingLabel = ratingCount === 1 ? 'Rating' : 'Ratings';
+
+        const setFinalValues = () => {
+          ratingValueEl.textContent = hasRatings ? averageRating.toFixed(1) : 'New';
+          ratingCountEl.textContent = `${ratingCount.toLocaleString()} ${ratingLabel}`;
+          downloadsValueEl.textContent = Math.floor(downloads).toLocaleString();
+        };
+
+        const prefersReducedMotion =
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let hasAnimated = false;
+        const startCountUp = () => {
+          if (hasAnimated) return;
+          hasAnimated = true;
+
+          if (
+            prefersReducedMotion ||
+            typeof window.requestAnimationFrame !== 'function' ||
+            (downloads === 0 && !hasRatings)
+          ) {
+            setFinalValues();
+            return;
+          }
+
+          const duration = 1200;
+          let startTime = null;
+
+          const step = (timestamp) => {
+            if (startTime === null) startTime = timestamp;
+            const progress = Math.min((timestamp - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            ratingValueEl.textContent = hasRatings
+              ? (averageRating * eased).toFixed(1)
+              : 'New';
+            ratingCountEl.textContent = `${Math.round(ratingCount * eased).toLocaleString()} ${ratingLabel}`;
+            downloadsValueEl.textContent = Math.round(downloads * eased).toLocaleString();
+
+            if (progress < 1) {
+              window.requestAnimationFrame(step);
+            } else {
+              setFinalValues();
+            }
+          };
+
+          window.requestAnimationFrame(step);
+        };
+
+        if (prefersReducedMotion || (downloads === 0 && !hasRatings)) {
+          setFinalValues();
+        } else {
+          ratingValueEl.textContent = hasRatings ? '0.0' : 'New';
+          ratingCountEl.textContent = `0 ${ratingLabel}`;
+          downloadsValueEl.textContent = '0';
+        }
+
+        statsContainer.removeAttribute('hidden');
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                startCountUp();
+              }
+            },
+            { threshold: 0.25 }
+          );
+          observer.observe(statsContainer);
+        } else {
+          startCountUp();
+        }
+      })
+      .catch(() => {
+        // Keep #cta-stats hidden if stats.json cannot be loaded
+      });
+  }
+
   function initFooterYear() {
     const yearEl = document.getElementById('footer-year');
     if (yearEl) {
@@ -379,6 +488,7 @@
     initGrowthJourney();
     initScreenShowcase();
     initFaqAccordion();
+    initStoreStats();
     initFooterYear();
   });
 })();
