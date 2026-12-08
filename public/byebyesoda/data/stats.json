@@ -1,10 +1,10 @@
 {
   "appStoreId": "6825617340",
   "googlePlayId": "com.marvinaquino.byebyesoda",
-  "updatedAt": "2026-12-06T18:52:38.455Z",
+  "updatedAt": "2026-12-08T20:23:11.601Z",
   "stats": {
     "combined": {
-      "downloads": 96,
+      "downloads": 97,
       "ratingCount": 3,
       "averageRating": 5
     },
@@ -14,7 +14,7 @@
       "averageRating": 5
     },
     "google": {
-      "downloads": 55,
+      "downloads": 56,
       "ratingCount": 0,
       "averageRating": 0
     }
