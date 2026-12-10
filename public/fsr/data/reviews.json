@@ -1,7 +1,7 @@
 {
   "appStoreId": "1567406091",
   "googlePlayId": "com.marvinaquino.service_app",
-  "updatedAt": "2026-12-09T18:47:09.910Z",
+  "updatedAt": "2026-12-10T07:56:02.925Z",
   "stats": {
     "combined": {
       "downloads": 44076,
@@ -351,16 +351,6 @@
       "date": "2025-04-02T17:51:01.000Z"
     },
     {
-      "id": "apple-12485679756",
-      "store": "apple",
-      "storeLabel": "App Store",
-      "author": "eeveesauuuur",
-      "rating": 5,
-      "title": "thank you!!",
-      "text": "tysm for your hardwork!! this helps me to keep my ministry organized 😍 i especially love the goals feature. as an RP i hope there can be a feature where i could track how much hrs there is left i need to reach for the service year. but other than that i love how user friendly this app is. again, thank you!!",
-      "date": "2025-03-31T00:48:57-07:00"
-    },
-    {
       "id": "google-13c4608a-3a06-4be1-abda-f049342a7fb2",
       "store": "google",
       "storeLabel": "Google Play",
@@ -419,16 +409,6 @@
       "title": "",
       "text": "Thank you, Sir Marvin, for assisting me. I had a problem with this app a few days ago; it kept closing. I was bothered because all of my records are there. Hence, I didn't hesitate to email the developer. As expected, in just 24 hours, my app is now working.. Great Job🥰",
       "date": "2025-03-03T01:27:28.000Z"
-    },
-    {
-      "id": "apple-8736370959",
-      "store": "apple",
-      "storeLabel": "App Store",
-      "author": "dominant papi",
-      "rating": 5,
-      "title": "Really good",
-      "text": "I love it so much. All glory to Jehovah! I can report my hours so easily. Well done!",
-      "date": "2022-06-03T03:25:08-07:00"
     }
   ]
 }
