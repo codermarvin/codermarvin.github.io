@@ -167,6 +167,17 @@ export const PROJECTS = [
     imageBg: 'bg-[#1B4D2E]',
   },
   {
+    name: 'Mustard Seed',
+    type: 'Gamified Bible Reading App',
+    description:
+      'Privacy-first, account-free Bible reading habit tracker that turns every completed reading into visible growth across 7 stages on iOS and Android.',
+    tags: ['Flutter', 'Habit Tracker', 'Cross Platform'],
+    link: 'https://codermarvin.github.io/mustardseed/',
+    image: '/projects/mustardseed.png',
+    imageFit: 'cover',
+    imageBg: 'bg-[#F8F6F0]',
+  },
+  {
     name: 'ByeBye Soda',
     type: 'Habit & Health Tracker App',
     description:
@@ -237,7 +248,7 @@ export const EXPERIENCE = [
     company: 'Independent',
     summary:
       'Delivered custom mobile and web solutions for multiple clients, including multilingual Flutter apps, Firebase-backed platforms, and internal business systems.',
-    projects: ['ByeBye Soda', 'Field Service Record', 'Project Monitoring System'],
+    projects: ['Mustard Seed', 'ByeBye Soda', 'Field Service Record'],
   },
   {
     years: '10/2003 – 01/2014',
