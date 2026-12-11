@@ -80,7 +80,11 @@ export default function Hero() {
               <div className="relative overflow-hidden rounded-[2rem] border-4 border-white bg-[#ECEEF1] shadow-float dark:border-slate-800">
                 <img
                   src={PROFILE.heroPortrait}
-                  alt={PROFILE.fullName}
+                  alt={`${PROFILE.fullName}, ${PROFILE.role}`}
+                  width={1024}
+                  height={1500}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>

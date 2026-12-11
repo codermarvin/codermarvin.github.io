@@ -31,8 +31,9 @@ export default function ProjectCard({ project, index }) {
         {showImage ? (
           <img
             src={project.image}
-            alt={`${project.name} preview`}
+            alt={`${project.name} - ${project.type} app preview`}
             loading="lazy"
+            decoding="async"
             onError={() => setImgError(true)}
             className={fitClass}
           />

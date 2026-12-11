@@ -5,10 +5,7 @@ import { resolve } from 'path'
 const productionCspPlugin = {
   name: 'inject-production-csp',
   apply: 'build',
-  transformIndexHtml(html, ctx) {
-    if (ctx?.filename?.includes('sorrento')) {
-      return html
-    }
+  transformIndexHtml(html) {
     const csp = [
       "default-src 'self'",
       "script-src 'self'",
@@ -34,7 +31,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        gallery: resolve(__dirname, 'sorrento/gallery/index.html'),
       },
     },
   },

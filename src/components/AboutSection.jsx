@@ -29,7 +29,11 @@ export default function AboutSection() {
             <div className="portrait-blob relative z-10 overflow-hidden border-4 border-white bg-[#ECEEF1] shadow-float dark:border-slate-800">
               <img
                 src={PROFILE.aboutPortrait}
-                alt={PROFILE.fullName}
+                alt={`Portrait of ${PROFILE.fullName}, ${PROFILE.role}`}
+                width={893}
+                height={1200}
+                loading="lazy"
+                decoding="async"
                 className="aspect-square w-full object-cover object-top"
               />
             </div>
