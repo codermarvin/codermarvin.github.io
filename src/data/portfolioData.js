@@ -133,17 +133,6 @@ export const PROJECTS = [
     imageFit: 'cover',
     imageBg: 'bg-neutral-900',
   },
-  // {
-  //   name: 'Regala Top - CL',
-  //   type: 'Virtual Gift App',
-  //   description:
-  //     'Everyone’s favorite virtual gift list app. A social gifting platform for sharing and tracking gift wishlists.',
-  //   tags: ['Flutter', 'Social', 'E-commerce', 'Mobile'],
-  //   link: 'https://regalatop.cl/',
-  //   image: null,
-  //   imageFit: 'fallback',
-  //   imageBg: 'bg-gradient-to-br from-[#FFF7DB] via-[#FFE89E] to-[#FFC71E]/40',
-  // },
   {
     name: 'bXTRA',
     type: 'Cashback Marketplace App',
@@ -171,7 +160,7 @@ export const PROJECTS = [
     type: 'Gamified Bible Reading App',
     description:
       'Privacy-first, account-free Bible reading habit tracker that turns every completed reading into visible growth across 7 stages on iOS and Android.',
-    tags: ['Flutter', 'Habit Tracker', 'Cross Platform'],
+    tags: ['Flutter', 'Habit Tracker', 'Cross-platform'],
     link: 'https://codermarvin.github.io/mustardseed/',
     image: '/projects/mustardseed.png',
     imageFit: 'cover',

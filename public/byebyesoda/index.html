@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>ByeBye Soda — Quit Soda, Cut Sugar &amp; Save Money</title>
   <meta name="description"
     content="ByeBye Soda is a clean, private mobile app designed to help you quit or cut down on soda and sugary drinks. Track avoided sugar, money saved, and unlock real progress.">
@@ -85,11 +88,12 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="index.html" class="brand" aria-label="ByeBye Soda Home">
-        <img src="images/app-icon.png" alt="ByeBye Soda Icon" class="brand-icon">
+        <img src="images/app-icon.png" alt="ByeBye Soda Icon" class="brand-icon" width="42" height="42">
         <span class="brand-text">ByeBye Soda</span>
       </a>
 
-      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="main-nav-links">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
@@ -106,7 +110,7 @@
         <a href="https://www.instagram.com/byebyesodaapp/" target="_blank" rel="noopener noreferrer"
           class="social-icon-link" aria-label="ByeBye Soda on Instagram" title="Follow @byebyesodaapp on Instagram">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -141,7 +145,7 @@
             <div class="hero-buttons-row">
               <a href="#download" class="btn-primary" id="hero-download-btn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -151,7 +155,7 @@
               <a href="#calculator" class="btn-secondary" id="hero-explore-btn">
                 <span>Calculate Your Savings</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </a>
@@ -162,7 +166,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.marvinaquino.byebyesoda" target="_blank"
                 rel="noopener noreferrer" class="store-badge" title="Get it on Google Play">
                 <span class="store-badge-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"
                       fill="#4285F4" />
                     <path d="M17.207 8.585L13.792 12l3.415 3.415 3.857-2.203c.723-.413.723-1.011 0-1.424l-3.857-2.203z"
@@ -182,7 +186,7 @@
               <a href="https://apps.apple.com/us/app/byebye-soda-cut-sugary-drinks/id6825617340" target="_blank"
                 rel="noopener noreferrer" class="store-badge" title="Download on the App Store">
                 <span class="store-badge-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path
                       d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.09 2.21-.53 2.88-1.35z" />
                   </svg>
@@ -234,7 +238,7 @@
             <div class="phone-device">
               <div class="screen-container">
                 <img src="images/app-preview.png?v=5" alt="ByeBye Soda Mobile App Interface Screenshot"
-                  class="screenshot-img" loading="eager">
+                  class="screenshot-img" width="1320" height="2868" loading="eager">
               </div>
             </div>
           </div>
@@ -255,7 +259,7 @@
             <!-- Slider 1: Cans per day -->
             <div class="slider-group">
               <div class="slider-header">
-                <span class="slider-label">Drinks per day:</span>
+                <label for="calc-cans" class="slider-label">Drinks per day:</label>
                 <span class="slider-value-pill" id="calc-cans-val">2 cans / day</span>
               </div>
               <input type="range" min="1" max="8" value="2" step="1" class="custom-range" id="calc-cans"
@@ -265,7 +269,7 @@
             <!-- Slider 2: Average price -->
             <div class="slider-group">
               <div class="slider-header">
-                <span class="slider-label">Average price per drink:</span>
+                <label for="calc-price" class="slider-label">Average price per drink:</label>
                 <span class="slider-value-pill" id="calc-price-val">$2.50 / drink</span>
               </div>
               <input type="range" min="1" max="7" value="2.5" step="0.5" class="custom-range" id="calc-price"
@@ -273,9 +277,10 @@
             </div>
           </div>
 
-          <div class="calc-results-box">
+          <div class="calc-results-box" aria-live="polite">
             <div class="results-eyebrow">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
                 <polygon
                   points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
                 </polygon>
@@ -360,7 +365,7 @@
                   <span class="wishlist-item-price">$142 / $249</span>
                 </div>
                 <div class="wishlist-progress-bar">
-                  <div class="wishlist-progress-fill" style="width: 57%;"></div>
+                  <div class="wishlist-progress-fill wishlist-progress-57"></div>
                 </div>
                 <div class="wishlist-item-meta">
                   <span>57% funded</span>
@@ -374,7 +379,7 @@
                   <span class="wishlist-item-price">$142 / $400</span>
                 </div>
                 <div class="wishlist-progress-bar">
-                  <div class="wishlist-progress-fill" style="width: 35%;"></div>
+                  <div class="wishlist-progress-fill wishlist-progress-35"></div>
                 </div>
                 <div class="wishlist-item-meta">
                   <span>35% funded</span>
@@ -402,9 +407,11 @@
         </div>
 
         <div class="bottledash-video-wrap">
-          <video class="bottledash-video" autoplay loop muted playsinline preload="metadata"
+          <video class="bottledash-video" autoplay loop muted playsinline controls preload="metadata"
+            poster="images/bottle-dash-poster.jpg" width="1500" height="800"
             aria-label="Bottle Dash endless-runner arcade gameplay inside ByeBye Soda">
             <source src="images/bottle-dash-gameplay.mp4" type="video/mp4">
+            <p>Your browser does not support HTML5 video. Watch Bottle Dash gameplay inside the ByeBye Soda app.</p>
           </video>
         </div>
 
@@ -436,7 +443,7 @@
           <div class="mascots-visual">
             <img src="images/mascot-companions.png"
               alt="All 8 ByeBye Soda mascot companions: Buddy, Lila, Dino, Mona, Doggo, Kat, Raffe, and Peggi"
-              class="mascots-img" loading="lazy">
+              class="mascots-img" width="1448" height="1086" loading="lazy">
           </div>
 
           <div class="mascots-content">
@@ -489,7 +496,7 @@
           <div class="feature-card">
             <div class="feat-icon-box rose">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
               </svg>
             </div>
@@ -501,7 +508,7 @@
           <div class="feature-card">
             <div class="feat-icon-box cyan">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
@@ -513,7 +520,7 @@
           <div class="feature-card">
             <div class="feat-icon-box emerald">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon
                   points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
                 </polygon>
@@ -527,7 +534,7 @@
           <div class="feature-card">
             <div class="feat-icon-box amber">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
               </svg>
             </div>
@@ -539,7 +546,7 @@
           <div class="feature-card">
             <div class="feat-icon-box purple">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
@@ -552,7 +559,7 @@
           <div class="feature-card">
             <div class="feat-icon-box blue">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
@@ -567,7 +574,8 @@
         <div class="privacy-banner-card" id="privacy">
           <div class="privacy-banner-info">
             <div class="privacy-badge">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
               <span>Privacy First Guarantee</span>
@@ -579,7 +587,8 @@
           <div>
             <a href="privacy.html" class="btn-secondary" id="privacy-link-btn">
               <span>Read Full Privacy Policy</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </a>
@@ -592,7 +601,7 @@
     <section class="cta-section" id="download">
       <div class="container">
         <div class="cta-box">
-          <div class="badge-pill" style="margin: 0 auto 16px;">
+          <div class="badge-pill cta-badge-pill">
             <span>✨ Start Your Healthy Journey</span>
           </div>
           <h2>Ready to break free from soda?</h2>
@@ -623,7 +632,7 @@
             <a href="https://play.google.com/store/apps/details?id=com.marvinaquino.byebyesoda" target="_blank"
               rel="noopener noreferrer" class="store-badge" title="Get it on Google Play">
               <span class="store-badge-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"
                     fill="#4285F4" />
                   <path d="M17.207 8.585L13.792 12l3.415 3.415 3.857-2.203c.723-.413.723-1.011 0-1.424l-3.857-2.203z"
@@ -643,7 +652,7 @@
             <a href="https://apps.apple.com/us/app/byebye-soda-cut-sugary-drinks/id6825617340" target="_blank"
               rel="noopener noreferrer" class="store-badge" title="Download on the App Store">
               <span class="store-badge-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.09 2.21-.53 2.88-1.35z" />
                 </svg>
@@ -746,7 +755,7 @@
     <div class="container">
       <div class="footer-top">
         <div class="brand">
-          <img src="images/app-icon.png" alt="ByeBye Soda" class="brand-icon">
+          <img src="images/app-icon.png" alt="ByeBye Soda" class="brand-icon" width="42" height="42">
           <span class="brand-text">ByeBye Soda</span>
         </div>
         <div class="footer-links">
@@ -761,8 +770,8 @@
           <a href="terms.html" class="footer-link">Terms of Service</a>
           <a href="https://www.instagram.com/byebyesodaapp/" target="_blank" rel="noopener noreferrer"
             class="footer-link footer-social-link" title="Instagram @byebyesodaapp">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px;">
+            <svg class="footer-social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>

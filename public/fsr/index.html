@@ -1,9 +1,5 @@
 <!DOCTYPE html>
-<!--[if lt IE 9 ]><html class="no-js oldie" lang="en"> <![endif]-->
-<!--[if IE 9 ]><html class="no-js oldie ie9" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><!-->
-<html class="no-js" lang="en">
-<!--<![endif]-->
+<html lang="en">
 
 <head>
 
@@ -15,6 +11,7 @@
         content="Field Service Record helps record, organize, and track ministry activities for Jehovah's Witnesses. Supports 17 languages on Google Play and the Apple App Store.">
     <meta name="author" content="Marvin Aquino">
     <meta name="robots" content="index, follow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="canonical" href="https://codermarvin.github.io/fsr/">
 
     <!-- Open Graph / Twitter -->
@@ -63,18 +60,15 @@
    ================================================== -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
 
     <!-- CSS
    ================================================== -->
     <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/vendor.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/micons/micons.css">
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/main.css">
-
-    <!-- script
-   ================================================== -->
-    <script src="js/modernizr.js"></script>
-    <script src="js/pace.min.js"></script>
 
     <!-- favicons
 	================================================== -->
@@ -89,32 +83,35 @@
 
 <body id="top">
 
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- header
    ================================================== -->
     <header id="header" class="row">
 
         <div class="header-logo">
-            <a href="index.html">Dazzle</a>
+            <a href="index.html">Field Service Record</a>
         </div>
 
-        <nav id="header-nav-wrap">
+        <button type="button" class="header-menu-toggle" aria-expanded="false" aria-controls="header-nav-wrap"
+            aria-label="Toggle navigation menu"><span>Menu</span></button>
+
+        <nav id="header-nav-wrap" aria-label="Primary">
             <ul class="header-main-nav">
-                <li class="current"><a class="smoothscroll" href="#home" title="home">Home</a></li>
-                <li><a class="smoothscroll" href="#about" title="about">About</a></li>
-                <li><a class="smoothscroll" href="#testimonials" title="testimonials">Testimonials</a></li>
-                <li><a class="smoothscroll" href="#download" title="download">Download</a></li>
+                <li class="current"><a class="smoothscroll" href="#home" aria-current="true">Home</a></li>
+                <li><a class="smoothscroll" href="#about">About</a></li>
+                <li><a class="smoothscroll" href="#testimonials">Testimonials</a></li>
+                <li><a class="smoothscroll" href="#download">Download</a></li>
             </ul>
         </nav>
 
-        <a class="header-menu-toggle" href="#"><span>Menu</span></a>
-
     </header> <!-- /header -->
 
+    <main id="main-content">
 
     <!-- home
    ================================================== -->
-    <section id="home" data-parallax="scroll" data-image-src="images/hero-bg.png" data-natural-width=3000
-        data-natural-height=2000>
+    <section id="home">
 
         <div class="overlay"></div>
         <div class="home-content">
@@ -122,28 +119,26 @@
             <div class="row contents">
                 <div class="home-content-left">
 
-                    <h3 data-aos="fade-up">Welcome to Fsr.</h3>
+                    <p class="home-kicker">Welcome to Field Service Record.</p>
 
-                    <h1 data-aos="fade-up">
+                    <h1>
                         Helps record, organize, and track ministry activities for Jehovah's Witnesses.*
                     </h1>
 
-                    <div class="buttons" data-aos="fade-up">
+                    <div class="buttons">
                         <a href="#download" class="smoothscroll button stroke">
                             <span class="icon-circle-down" aria-hidden="true"></span>
                             Download App
                         </a>
-                        <!-- <a href="https://www.youtube.com/watch?v=mjn7z9fyl4Q?title=0&amp;byline=0&amp;portrait=0&amp;color=39b54a" data-lity class="button stroke">
-                            <span class="icon-play" aria-hidden="true"></span>
-                            Watch Video
-                        </a> -->
                     </div>
 
                 </div>
 
                 <div class="home-image-right">
                     <img src="images/iphone-app-470.png"
-                        srcset="images/iphone-app-470.png 1x, images/iphone-app-940.png 2x" data-aos="fade-up">
+                        srcset="images/iphone-app-470.png 1x, images/iphone-app-940.png 2x"
+                        width="470" height="846"
+                        alt="Field Service Record app home screen on iPhone">
                 </div>
             </div>
 
@@ -166,11 +161,11 @@
         <div class="row about-intro">
 
             <div class="col-four">
-                <h1 class="intro-header" data-aos="fade-up">About Our App</h1>
+                <h2 class="intro-header">About Our App</h2>
             </div>
             <div class="col-eight">
-                <p class="lead" data-aos="fade-up">
-                    Field Service Record., a mobile app to help record, organize, and track ministry activities for
+                <p class="lead">
+                    Field Service Record, a mobile app to help record, organize, and track ministry activities for
                     Jehovah’s Witnesses.*
                 </p>
             </div>
@@ -181,9 +176,9 @@
 
             <div class="features-list block-1-3 block-m-1-2 block-mob-full group">
 
-                <div class="bgrid feature" data-aos="fade-up">
+                <div class="bgrid feature">
 
-                    <span class="icon"><i class="icon-mouse"></i></span>
+                    <span class="icon" aria-hidden="true"><i class="icon-mouse"></i></span>
 
                     <div class="service-content">
 
@@ -196,9 +191,9 @@
 
                 </div> <!-- /bgrid -->
 
-                <div class="bgrid feature" data-aos="fade-up">
+                <div class="bgrid feature">
 
-                    <span class="icon"><i class="icon-calendar"></i></span>
+                    <span class="icon" aria-hidden="true"><i class="icon-calendar"></i></span>
 
                     <div class="service-content">
                         <h3>Accurate and<br>Reliable</h3>
@@ -206,14 +201,13 @@
                         <p>Track your service time<br>for each month.
                         </p>
 
-
                     </div>
 
                 </div> <!-- /bgrid -->
 
-                <div class="bgrid feature" data-aos="fade-up">
+                <div class="bgrid feature">
 
-                    <span class="icon"><i class="icon-edit"></i></span>
+                    <span class="icon" aria-hidden="true"><i class="icon-edit"></i></span>
 
                     <div class="service-content">
                         <h3>No More<br>Guesswork</h3>
@@ -225,93 +219,46 @@
 
                 </div> <!-- /bgrid -->
 
-                <div class="bgrid feature" data-aos="fade-up">
+                <div class="bgrid feature">
 
-                    <span class="icon"><i class="icon-clock"></i></span>
+                    <span class="icon" aria-hidden="true"><i class="icon-clock"></i></span>
 
                     <div class="service-content">
 
                         <h3>Progress<br>At A Glance</h3>
 
                         <p>Set and keep up with<br>your goals.
-
                         </p>
 
                     </div>
 
                 </div> <!-- /bgrid -->
 
-                <div class="bgrid feature" data-aos="fade-up">
+                <div class="bgrid feature">
 
-                    <span class="icon"><i class="icon-settings"></i></span>
+                    <span class="icon" aria-hidden="true"><i class="icon-settings"></i></span>
 
                     <div class="service-content">
                         <h3>Minimal<br>Settings</h3>
 
                         <p>Language, color theme, report setup,<br>and user defined lists.
-
                         </p>
-
 
                     </div>
 
                 </div> <!-- /bgrid -->
 
-                <div class="bgrid feature" data-aos="fade-up">
+                <div class="bgrid feature">
 
-                    <span class="icon"><i class="icon-contrast"></i></span>
+                    <span class="icon" aria-hidden="true"><i class="icon-contrast"></i></span>
 
                     <div class="service-content">
                         <h3>Dark<br>Mode</h3>
 
                         <p>Read easier in low light<br>with less eye strain.
-
                         </p>
 
                     </div>
-
-                </div> <!-- /bgrid -->
-
-                <div class="bgrid feature" data-aos="fade-up">
-
-                    <!-- <span class="icon"><i class="icon-share"></i></span>
-
-                    <div class="service-content">
-                        <h3>Send</h3>
-
-                        <p>Send report via SMS, email or third party app.
-
-                        </p>
-
-                    </div> -->
-
-                </div> <!-- /bgrid -->
-
-                <div class="bgrid feature" data-aos="fade-up">
-
-                    <!-- <span class="icon"><i class="icon-cloud"></i></span>
-
-                    <div class="service-content">
-                        <h3>Backup and Restore</h3>
-
-                        <p>Backup/restore via local/cloud storage.
-
-                        </p>
-                    </div> -->
-
-                </div> <!-- /bgrid -->
-
-                <div class="bgrid feature" data-aos="fade-up">
-
-                    <!-- <span class="icon"><i class="icon-gift"></i></span>
-
-                    <div class="service-content">
-                        <h3>Free of Charge</h3>
-
-                        <p>Free forever.
-                        </p>
-
-                    </div> -->
 
                 </div> <!-- /bgrid -->
 
@@ -321,9 +268,9 @@
 
         <div class="row about-how">
 
-            <h1 class="intro-header" data-aos="fade-up">How The App Works?</h1>
+            <h2 class="intro-header">How The App Works?</h2>
 
-            <div class="about-how-content" data-aos="fade-up">
+            <div class="about-how-content">
                 <div class="about-how-steps block-1-2 block-tab-full group">
 
                     <div class="bgrid step" data-item="1">
@@ -360,7 +307,8 @@
             <img src="images/app-screens-1200.png" srcset="images/app-screens-600.png 600w,
                         images/app-screens-1200.png 1200w,
                         images/app-screens-2800.png 2800w" sizes="(max-width: 2800px) 100vw, 2800px"
-                alt="App Screenshots" data-aos="fade-up">
+                width="1200" height="528" loading="lazy"
+                alt="Field Service Record app screens showing time tracking, visits, and monthly reports">
 
         </div> <!-- end about-bottom-image -->
 
@@ -372,33 +320,46 @@
 
         <div class="row">
             <div class="col-twelve">
-                <h1 class="intro-header" data-aos="fade-up">What They Say About The App.</h1>
+                <h2 class="intro-header">What They Say About The App.</h2>
             </div>
         </div>
 
-        <div class="row owl-wrap">
+        <div class="row testimonial-wrap">
 
-            <div id="testimonial-slider" data-aos="fade-up">
+            <div id="testimonial-slider" role="region" aria-roledescription="carousel" aria-label="User testimonials">
 
-                <div class="slides owl-carousel" aria-live="polite">
-                    <div>
+                <div class="testimonial-viewport">
+                    <div class="testimonial-slide">
                         <p>
                             My first ever mobile app for the worldwide brotherhood of Jehovah's Witnesses.
                         </p>
 
                         <div class="testimonial-author">
-                            <img src="images/avatars/user-01.jpeg" alt="Author image">
+                            <img src="images/avatars/user-01.jpeg" width="750" height="750" loading="lazy"
+                                alt="Marvin Aquino">
                             <div class="author-info">
                                 Marvin Aquino
                                 <span class="position">Developer</span>
                             </div>
                         </div>
                     </div>
-                </div> <!-- end slides -->
+                </div> <!-- end testimonial-viewport -->
+
+                <div class="testimonial-controls" hidden>
+                    <button type="button" class="testimonial-nav-btn testimonial-prev"
+                        aria-label="Previous testimonial">
+                        <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    </button>
+                    <div class="testimonial-dots" role="group" aria-label="Choose a testimonial slide"></div>
+                    <button type="button" class="testimonial-nav-btn testimonial-next"
+                        aria-label="Next testimonial">
+                        <i class="fa fa-angle-right" aria-hidden="true"></i>
+                    </button>
+                </div>
 
             </div> <!-- end testimonial-slider -->
 
-        </div> <!-- end flex-container -->
+        </div> <!-- end testimonial-wrap -->
 
     </section> <!-- end testimonials -->
 
@@ -409,13 +370,13 @@
 
         <div class="row">
             <div class="col-full">
-                <h1 class="intro-header" data-aos="fade-up">Download The App Today!</h1>
+                <h2 class="intro-header">Download The App Today!</h2>
 
-                <p class="lead" data-aos="fade-up">
-                    Install the Field Service Record. app on your devices.
+                <p class="lead">
+                    Install the Field Service Record app on your devices.
                 </p>
 
-                <div id="fsr-download-stats" class="fsr-download-stats" data-aos="fade-up" hidden>
+                <div id="fsr-download-stats" class="fsr-download-stats" hidden>
                     <div class="fsr-download-stat">
                         <div class="fsr-download-stat-value">
                             <i class="fa fa-star" aria-hidden="true"></i>
@@ -433,10 +394,11 @@
 
                 <ul class="download-badges">
                     <li><a href="https://apps.apple.com/app/id1567406091" target="_blank" rel="noopener noreferrer"
-                            title="" class="badge-appstore" data-aos="fade-up">App Store</a></li>
+                            class="badge-appstore"
+                            aria-label="Download Field Service Record on the Apple App Store">App Store</a></li>
                     <li><a href="https://play.google.com/store/apps/details?id=com.marvinaquino.service_app"
-                            target="_blank" rel="noopener noreferrer" title="" class="badge-googleplay"
-                            data-aos="fade-up">Play Store</a></li>
+                            target="_blank" rel="noopener noreferrer" class="badge-googleplay"
+                            aria-label="Get Field Service Record on Google Play">Play Store</a></li>
                 </ul>
 
             </div>
@@ -444,6 +406,7 @@
 
     </section> <!-- end download -->
 
+    </main>
 
     <!-- footer
     ================================================== -->
@@ -454,7 +417,7 @@
 
                 <div class="col-three md-1-3 tab-full footer-info">
 
-                    <div class="footer-logo"></div>
+                    <div class="footer-logo" aria-hidden="true"></div>
 
                     <p>
                         *Not an official app of the organization of Jehovah’s Witnesses.
@@ -482,6 +445,9 @@
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#testimonials">Testimonials</a></li>
                         <li><a href="#download">Download</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="eula.html">Terms of Service</a></li>
+                        <li><a href="community.html">Community Guidelines</a></li>
                     </ul>
 
                 </div> <!-- end footer-site-links -->
@@ -508,13 +474,14 @@
 
                 <div class="col-twelve">
                     <div class="copyright">
-                        <span>© 2023 Marvin Aquino</span>
-                        <span>Design by <a href="https://www.styleshout.com/"
+                        <span>© <span data-current-year>2026</span> Marvin Aquino</span>
+                        <span>Design by <a href="https://www.styleshout.com/" target="_blank"
                                 rel="noopener noreferrer">styleshout</a></span>
                     </div>
 
                     <div id="go-top">
-                        <a class="smoothscroll" title="Back to Top" href="#top"><i class="icon-arrow-up"></i></a>
+                        <a class="smoothscroll" aria-label="Back to top" href="#top"><i class="icon-arrow-up"
+                                aria-hidden="true"></i></a>
                     </div>
                 </div>
 
@@ -524,15 +491,9 @@
 
     </footer>
 
-    <div id="preloader">
-        <div id="loader"></div>
-    </div>
-
     <!-- Java Script
     ================================================== -->
-    <script src="js/jquery-2.1.3.min.js"></script>
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 
 </body>
 

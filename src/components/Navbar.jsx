@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Mail, Menu, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolioData';
 
@@ -25,26 +25,56 @@ export function BrandMark({ compact = false }) {
 export default function Navbar() {
   const [activeId, setActiveId] = useState('top');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     const sections = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(Boolean);
     if (!sections.length) return undefined;
 
+    const visibleSections = new Map();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.set(entry.target.id, entry);
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
+
+        if (visibleSections.size === 0) return;
+
+        const [best] = Array.from(visibleSections.values()).sort(
+          (a, b) =>
+            b.intersectionRect.height - a.intersectionRect.height ||
+            b.intersectionRatio - a.intersectionRatio
+        );
+
+        if (best?.target?.id) {
+          setActiveId(best.target.id);
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.35, 0.6] }
     );
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-surface-dark/90">
@@ -58,6 +88,7 @@ export default function Navbar() {
               <a
                 key={link.id}
                 href={link.href}
+                aria-current={isActive ? 'location' : undefined}
                 className={`relative py-1 text-sm font-semibold transition-colors ${
                   isActive
                     ? 'text-ink-primary dark:text-white'
@@ -86,10 +117,12 @@ export default function Navbar() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMobileOpen((open) => !open)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-ink-primary transition hover:bg-gray-50 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800 md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -97,22 +130,29 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-gray-200 bg-white px-6 py-4 dark:border-slate-800 dark:bg-surface-dark md:hidden">
+        <div
+          id="mobile-navigation"
+          className="border-t border-gray-200 bg-white px-6 py-4 dark:border-slate-800 dark:bg-surface-dark md:hidden"
+        >
           <nav className="flex flex-col gap-3" aria-label="Mobile">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
-                  activeId === link.id
-                    ? 'bg-brand/20 text-ink-primary dark:text-brand'
-                    : 'text-ink-muted hover:bg-gray-50 hover:text-ink-primary dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeId === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
+                    isActive
+                      ? 'bg-brand/20 text-ink-primary dark:text-brand'
+                      : 'text-ink-muted hover:bg-gray-50 hover:text-ink-primary dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <a
               href={`mailto:${PROFILE.email}`}
               onClick={() => setMobileOpen(false)}

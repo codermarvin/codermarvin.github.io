@@ -51,6 +51,8 @@
       badge: 'Screen 1 of 8',
       title: 'Welcome to Mustard Seed',
       image: 'images/app-preview-1.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed Welcome screen showing the sprouting seed icon and flourishing mustard tree',
       description:
         'A calm, inviting entry into your daily scripture habit, inspired by the smallest seed growing into a flourishing tree.',
@@ -64,6 +66,8 @@
       badge: 'Screen 2 of 8',
       title: 'How Your Garden Grows',
       image: 'images/app-preview-2.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed How Your Garden Grows onboarding screen previewing botanical stages and core principles',
       description:
         'Preview the 7 botanical growth stages right in onboarding, built around a bundled one-year plan, grace over guilt, and offline-first privacy.',
@@ -77,6 +81,8 @@
       badge: 'Screen 3 of 8',
       title: 'Your Bible & Personal Greeting',
       image: 'images/app-preview-3.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed Bible and Greeting onboarding screen showing translation, language, and optional name settings',
       description:
         'Choose your preferred Bible translation and language, and add an optional local name for a warm daily garden greeting.',
@@ -90,6 +96,8 @@
       badge: 'Screen 4 of 8',
       title: 'Stay Rooted Gently',
       image: 'images/app-preview-4.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed Gentle Daily Reminder onboarding screen with morning, midday, evening, and custom time options',
       description:
         'Set an optional local reminder for morning, midday, evening, or any custom time, or skip reminders altogether with zero cloud setup.',
@@ -103,6 +111,8 @@
       badge: 'Screen 5 of 8',
       title: 'Daily Garden & Streak',
       image: 'images/app-preview-5.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed Daily Garden screen showing Stage 4 Young Plant, 12-day streak, 103 chapters read, and active reading reminder',
       description:
         'See your plant stage, current streak, best streak, and total chapters read at a glance, with gentle snoozeable reading reminders.',
@@ -116,6 +126,8 @@
       badge: 'Screen 6 of 8',
       title: 'Read, Listen & Local Reflections',
       image: 'images/app-preview-6.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed Read and Reflect screen showing Leviticus 14-15, chapter checkboxes, and personal reflection box with dictate button',
       description:
         'Open each day\'s chapters for text or audio, check off chapters as you read, and write or dictate private reflections auto-saved on your device.',
@@ -129,6 +141,8 @@
       badge: 'Screen 7 of 8',
       title: 'One-Year Reading Plan',
       image: 'images/app-preview-7.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed One-Year Reading Plan screen showing filters, overall completion percentage, and color-coded biblical sections',
       description:
         'Browse 364 daily assignments across color-coded biblical sections with filters for All, Unfinished, Completed, and Historical markers plus Jump to Today.',
@@ -142,6 +156,8 @@
       badge: 'Screen 8 of 8',
       title: 'Growth, Milestones & Multiple Goals',
       image: 'images/app-preview-8.png',
+      width: 1320,
+      height: 2868,
       alt: 'Mustard Seed Growth and Goals screen showing multiple active reading goals including One-Year Bible, Jesus\' Life and Ministry, and Psalms and Proverbs',
       description:
         'Track multiple active reading goals side by side, from the One-Year Bible to Jesus\' Life & Ministry or Psalms & Proverbs, each with its own plant and streak.',
@@ -158,28 +174,39 @@
     const navLinks = document.getElementById('main-nav-links');
     if (!toggleBtn || !navLinks) return;
 
-    const closeMenu = () => {
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.classList.remove('is-active');
-      navLinks.classList.remove('is-open');
-      document.body.classList.remove('nav-open');
+    const mainEl = document.querySelector('main');
+    const footerEl = document.querySelector('footer');
+    const brandLink = document.querySelector('.brand');
+
+    const setMenuOpen = (isOpen) => {
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleBtn.classList.toggle('is-active', isOpen);
+      navLinks.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('nav-open', isOpen);
+      if (mainEl) mainEl.inert = isOpen;
+      if (footerEl) footerEl.inert = isOpen;
     };
 
     toggleBtn.addEventListener('click', () => {
       const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', String(!expanded));
-      toggleBtn.classList.toggle('is-active', !expanded);
-      navLinks.classList.toggle('is-open', !expanded);
-      document.body.classList.toggle('nav-open', !expanded);
+      setMenuOpen(!expanded);
     });
 
+    if (brandLink) {
+      brandLink.addEventListener('click', () => {
+        if (navLinks.classList.contains('is-open')) {
+          setMenuOpen(false);
+        }
+      });
+    }
+
     navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', () => setMenuOpen(false));
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
-        closeMenu();
+        setMenuOpen(false);
         toggleBtn.focus();
       }
     });
@@ -187,7 +214,7 @@
     const mobileMq = window.matchMedia('(max-width: 760px)');
     const handleViewportChange = (event) => {
       if (!event.matches && navLinks.classList.contains('is-open')) {
-        closeMenu();
+        setMenuOpen(false);
       }
     };
     if (typeof mobileMq.addEventListener === 'function') {
@@ -232,6 +259,7 @@
         const active = btnIdx === index;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('tabindex', active ? '0' : '-1');
       });
 
       if (stagePreview && stageButtons[index]?.id) {
@@ -296,6 +324,7 @@
         const active = tabIdx === index;
         tab.classList.toggle('is-active', active);
         tab.setAttribute('aria-selected', String(active));
+        tab.setAttribute('tabindex', active ? '0' : '-1');
       });
 
       if (spotlightPanel && tabs[index]?.id) {
@@ -304,6 +333,8 @@
 
       spotlightImg.src = screen.image;
       spotlightImg.alt = screen.alt;
+      spotlightImg.width = screen.width;
+      spotlightImg.height = screen.height;
       spotlightBadge.textContent = screen.badge;
       spotlightTitle.textContent = screen.title;
       spotlightDesc.textContent = screen.description;
@@ -369,6 +400,7 @@
 
   function initStoreStats() {
     const statsContainer = document.getElementById('cta-stats');
+    const ratingItemEl = document.getElementById('cta-rating-item');
     const ratingValueEl = document.getElementById('cta-rating-value');
     const ratingCountEl = document.getElementById('cta-rating-count');
     const downloadsValueEl = document.getElementById('cta-downloads-value');
@@ -377,7 +409,7 @@
       return;
     }
 
-    fetch('data/stats.json', { cache: 'no-store' })
+    fetch('data/stats.json', { cache: 'no-cache' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         const combined = data?.stats?.combined;
@@ -397,6 +429,14 @@
 
         const hasRatings = ratingCount > 0 && averageRating >= 1;
         const ratingLabel = ratingCount === 1 ? 'Rating' : 'Ratings';
+
+        if (ratingItemEl) {
+          if (hasRatings) {
+            ratingItemEl.removeAttribute('hidden');
+          } else {
+            ratingItemEl.setAttribute('hidden', '');
+          }
+        }
 
         const setFinalValues = () => {
           ratingValueEl.textContent = hasRatings ? averageRating.toFixed(1) : 'New';
@@ -454,7 +494,8 @@
           downloadsValueEl.textContent = '0';
         }
 
-        statsContainer.removeAttribute('hidden');
+        statsContainer.removeAttribute('aria-hidden');
+        statsContainer.classList.add('is-loaded');
 
         if ('IntersectionObserver' in window) {
           const observer = new IntersectionObserver(

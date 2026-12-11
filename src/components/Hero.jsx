@@ -22,9 +22,9 @@ export default function Hero() {
       <div className="section-container relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-6"
           >
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-ink-muted dark:text-slate-400">
@@ -33,7 +33,7 @@ export default function Hero() {
 
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink-primary dark:text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
               {PROFILE.firstName}{' '}
-              <span className="text-brand-deep dark:text-brand">{PROFILE.lastName}</span>
+              <span className="text-brand-text dark:text-brand">{PROFILE.lastName}</span>
             </h1>
 
             <p className="mt-2 text-2xl font-medium tracking-tight text-ink-secondary dark:text-slate-300 sm:text-3xl">
@@ -66,9 +66,9 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 1, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.45 }}
             className="relative flex items-center justify-center lg:col-span-6"
           >
             <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[400px]">
@@ -83,7 +83,7 @@ export default function Hero() {
                   alt={`${PROFILE.fullName}, ${PROFILE.role}`}
                   width={1024}
                   height={1500}
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="async"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />

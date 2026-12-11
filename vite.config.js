@@ -9,18 +9,30 @@ const productionCspPlugin = {
     const csp = [
       "default-src 'self'",
       "script-src 'self'",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "style-src 'self' https://fonts.googleapis.com",
+      "style-src-elem 'self' https://fonts.googleapis.com",
+      "style-src-attr 'unsafe-inline'",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' https://codermarvin.github.io data:",
       "connect-src 'self'",
       "object-src 'none'",
       "base-uri 'self'",
+      "form-action 'none'",
     ].join('; ')
 
-    return html.replace(
-      '<meta name="viewport"',
-      `<meta http-equiv="Content-Security-Policy" content="${csp}" />\n  <meta name="viewport"`
-    )
+    return {
+      html,
+      tags: [
+        {
+          tag: 'meta',
+          attrs: {
+            'http-equiv': 'Content-Security-Policy',
+            content: csp,
+          },
+          injectTo: 'head-prepend',
+        },
+      ],
+    }
   },
 }
 

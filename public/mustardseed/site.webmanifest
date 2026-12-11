@@ -2,6 +2,8 @@
   "name": "Mustard Seed",
   "short_name": "Mustard Seed",
   "description": "Start small. Grow steadily. Stay rooted. A gamified Bible reading habit tracker.",
+  "start_url": "/mustardseed/",
+  "scope": "/mustardseed/",
   "icons": [
     {
       "src": "images/android-chrome-192x192.png",

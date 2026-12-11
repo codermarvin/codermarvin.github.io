@@ -27,11 +27,11 @@ export default function SocialLinks({ size = 'md', className = '' }) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={label}
+            aria-label={`${label} (opens in a new tab)`}
             title={label}
             className={`inline-flex items-center justify-center rounded-full border text-ink-primary transition hover:border-brand hover:bg-brand/20 dark:text-slate-200 dark:hover:border-brand dark:hover:bg-brand/20 dark:hover:text-brand ${sizeClass}`}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-4 w-4" aria-hidden="true" />
           </a>
         );
       })}

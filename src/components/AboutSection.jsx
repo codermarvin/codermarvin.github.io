@@ -73,7 +73,7 @@ export default function AboutSection() {
                   key={item}
                   className="flex items-start gap-2.5 text-sm text-ink-secondary dark:text-slate-300"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-deep dark:text-brand" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-text dark:text-brand" />
                   <span>{item}</span>
                 </div>
               ))}

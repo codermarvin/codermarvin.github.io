@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>Privacy Policy | Mustard Seed</title>
   <meta name="description"
     content="Privacy Policy for the Mustard Seed Bible reading habit tracker app and website. Learn how your data stays private and on-device.">
@@ -18,11 +18,11 @@
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Typography: Fraunces + Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer">
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" referrerpolicy="no-referrer">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -51,15 +51,16 @@
       <div class="legal-header">
         <span class="legal-badge">Legal &amp; Privacy</span>
         <h1 class="legal-title">Privacy Policy</h1>
-        <p class="legal-updated">Effective Date: December 4, 2026 &middot; Last Updated: December 4, 2026</p>
+        <p class="legal-updated">Effective Date: December 4, 2026 &middot; Last Updated: December 11, 2026</p>
       </div>
 
       <div class="legal-summary-card">
         <h2>Privacy in Plain Language</h2>
         <p>
-          The Mustard Seed mobile app is built to be offline-first and account-free. Your Bible reading progress,
-          streaks, growth stage, reminder settings, and personal reflections stay on your device. Neither the mobile app
-          nor this website collects personal data or requires sign-up.
+          The Mustard Seed mobile app is offline-first and account-free: it collects no personal data, and your reading
+          progress, streaks, growth stage, reminder settings, and personal reflections stay on your device. This website
+          uses no analytics, advertising trackers, or cookies, though it is hosted on GitHub Pages (which may record
+          standard server access logs) and loads fonts from Google Fonts.
         </p>
       </div>
 
@@ -108,7 +109,35 @@
       </section>
 
       <section class="legal-section">
-        <h2>4. Optional Local Notifications</h2>
+        <h2>4. Website Hosting &amp; Google Fonts</h2>
+        <p>
+          While the mobile App collects no personal data, visiting the Website involves two standard third-party
+          infrastructure services:
+        </p>
+        <ul>
+          <li>
+            <strong>GitHub Pages Hosting:</strong> The Website is hosted on GitHub Pages (operated by GitHub, Inc.).
+            When you visit the Website, GitHub Pages may record standard server access logs, which can include your IP
+            address, browser user-agent, requested URL, and timestamp, to operate, secure, and maintain the service
+            under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+          </li>
+          <li>
+            <strong>Google Fonts:</strong> The Website loads the <em>Fraunces</em> and <em>Plus Jakarta Sans</em>
+            typefaces from Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>,
+            operated by Google LLC). When your browser fetches these font files, Google receives technical request data
+            such as your IP address and user-agent string under the <a href="https://policies.google.com/privacy"
+              target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. We configure font requests with
+            <code>referrerpolicy="no-referrer"</code> so your referring URL is not sent to Google.
+          </li>
+        </ul>
+        <p>
+          We do not run analytics scripts, ad networks, or tracking cookies on the Website.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. Optional Local Notifications</h2>
         <p>
           If you enable daily reading reminders in the App, notifications are scheduled locally on your device using
           Apple iOS or Android notification APIs. No push notification token or reminder schedule is sent to our
@@ -117,7 +146,7 @@
       </section>
 
       <section class="legal-section">
-        <h2>5. External Reading &amp; Audio Links</h2>
+        <h2>6. External Reading &amp; Audio Links</h2>
         <p>
           The App may provide links to open Bible text or audio chapters on external websites or third-party apps. When
           you follow an external link, that destination's own privacy policy and terms govern your visit.
@@ -125,7 +154,7 @@
       </section>
 
       <section class="legal-section">
-        <h2>6. Future Optional Community Features</h2>
+        <h2>7. Future Optional Community Features</h2>
         <p>
           Planned future features (such as custom plan sharing or the "Filling the Earth" global garden view) will be
           strictly optional and opt-in. Before introducing any feature that transmits data off your device, we will
@@ -134,7 +163,7 @@
       </section>
 
       <section class="legal-section">
-        <h2>7. Data Deletion &amp; Your Control</h2>
+        <h2>8. Data Deletion &amp; Your Control</h2>
         <p>
           You can delete reflections, reset progress inside the App (where supported), or uninstall the App to
           permanently remove all local app data from your device.
@@ -142,7 +171,7 @@
       </section>
 
       <section class="legal-section">
-        <h2>8. Children's Privacy</h2>
+        <h2>9. Children's Privacy</h2>
         <p>
           Mustard Seed is intended for a general audience. We do not knowingly collect personal information from
           children under 13 (or the applicable age of digital consent in your jurisdiction).
@@ -150,7 +179,7 @@
       </section>
 
       <section class="legal-section">
-        <h2>9. Changes to This Privacy Policy</h2>
+        <h2>10. Changes to This Privacy Policy</h2>
         <p>
           We may update this Privacy Policy as Mustard Seed evolves. Any changes will be posted on this page with an
           updated "Last Updated" date.

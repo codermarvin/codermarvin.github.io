@@ -1,5 +1,7 @@
-// Interactive Calculator & Beta Form Logic for ByeBye Soda
+// Interactive Calculator, Navigation, FAQ, and App Stats for ByeBye Soda
 document.addEventListener('DOMContentLoaded', () => {
+  const reducedMotionQuery =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   // Elements for Calculator
   const cansSlider = document.getElementById('calc-cans');
   const priceSlider = document.getElementById('calc-price');
@@ -58,63 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCalculator();
   }
 
-  // Beta Waitlist Form Handling
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwEKalgf80Vu7ag71b5oyu8N7lLPjtb-qVUtyBPSgTRbKhYPrKcoRCzzMSvKWT-nnfAxA/exec';
-  const waitlistForm = document.getElementById('beta-waitlist-form');
-  const waitlistSuccess = document.getElementById('waitlist-success-msg');
-  const waitlistInput = document.getElementById('waitlist-email-input');
-  const waitlistBtn = waitlistForm ? waitlistForm.querySelector('.waitlist-submit') : null;
-
-  if (waitlistForm && waitlistInput) {
-    waitlistForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = waitlistInput.value.trim();
-      if (!email) return;
-
-      const originalBtnText = waitlistBtn ? waitlistBtn.textContent : 'Notify Me';
-      if (waitlistBtn) {
-        waitlistBtn.disabled = true;
-        waitlistBtn.textContent = 'Saving...';
-      }
-
-      // 1. Always back up to localStorage
-      try {
-        const existing = JSON.parse(localStorage.getItem('byebyesoda_subscribers') || '[]');
-        if (!existing.includes(email)) {
-          existing.push(email);
-          localStorage.setItem('byebyesoda_subscribers', JSON.stringify(existing));
-        }
-      } catch (err) {
-        console.error('LocalStorage write error:', err);
-      }
-
-      // 2. Post to Google Sheet via Apps Script Web App
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors', // Apps Script requires no-cors when called from external origin
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
-          body: new URLSearchParams({
-            email: email,
-            source: 'ByeBye Soda Website',
-            submittedAt: new Date().toISOString()
-          })
-        });
-      } catch (fetchErr) {
-        console.warn('Network issue sending to Google Sheet:', fetchErr);
-      }
-
-      // 3. Show confirmed success state
-      waitlistForm.style.display = 'none';
-      if (waitlistSuccess) {
-        waitlistSuccess.style.display = 'block';
-        waitlistSuccess.innerHTML = `🎉 <strong>You're on the list!</strong> We've saved <em>${email}</em> for early beta access. Keep an eye on your inbox for our invite.`;
-      }
-    });
-  }
-
   // FAQ Accordion Interaction
   const faqQuestions = document.querySelectorAll('.faq-question');
   faqQuestions.forEach((btn) => {
@@ -140,25 +85,65 @@ document.addEventListener('DOMContentLoaded', () => {
   // Mobile navigation menu toggle
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
   const mainNavLinks = document.getElementById('main-nav-links');
+  const mobileNavQuery =
+    window.matchMedia && window.matchMedia('(max-width: 820px)');
 
   if (mobileMenuToggle && mainNavLinks) {
+    const setNavState = (open) => {
+      const isMobile = mobileNavQuery ? mobileNavQuery.matches : window.innerWidth <= 820;
+      const shouldOpen = isMobile && open;
+
+      mobileMenuToggle.setAttribute('aria-expanded', String(shouldOpen));
+      mobileMenuToggle.classList.toggle('active', shouldOpen);
+      mainNavLinks.classList.toggle('open', shouldOpen);
+      document.body.classList.toggle('nav-open', shouldOpen);
+
+      if (isMobile && !shouldOpen) {
+        mainNavLinks.inert = true;
+        mainNavLinks.setAttribute('aria-hidden', 'true');
+      } else {
+        mainNavLinks.inert = false;
+        mainNavLinks.removeAttribute('aria-hidden');
+      }
+    };
+
+    setNavState(false);
+
     mobileMenuToggle.addEventListener('click', () => {
       const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
-      mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
-      mobileMenuToggle.classList.toggle('active');
-      mainNavLinks.classList.toggle('open');
-      document.body.classList.toggle('nav-open', !isExpanded);
+      setNavState(!isExpanded);
     });
 
-    // Close menu when clicking outside or clicking any nav link
-    mainNavLinks.querySelectorAll('a').forEach(link => {
+    mainNavLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        mobileMenuToggle.classList.remove('active');
-        mainNavLinks.classList.remove('open');
-        document.body.classList.remove('nav-open');
+        setNavState(false);
       });
     });
+
+    document.addEventListener('click', (e) => {
+      const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      if (!isExpanded) return;
+      if (!mainNavLinks.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+        setNavState(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      if (!isExpanded) return;
+      setNavState(false);
+      mobileMenuToggle.focus();
+    });
+
+    if (mobileNavQuery) {
+      const handleNavViewportChange = () => setNavState(false);
+      if (typeof mobileNavQuery.addEventListener === 'function') {
+        mobileNavQuery.addEventListener('change', handleNavViewportChange);
+      } else if (typeof mobileNavQuery.addListener === 'function') {
+        mobileNavQuery.addListener(handleNavViewportChange);
+      }
+    }
   }
 
   // Smooth Scroll with exact gap below sticky header
@@ -174,16 +159,32 @@ document.addEventListener('DOMContentLoaded', () => {
         const gap = 16;
         const elemPosition = targetElem.getBoundingClientRect().top + window.pageYOffset;
         const targetScrollTop = elemPosition - headerHeight - gap;
+        const prefersReducedMotion = reducedMotionQuery ? reducedMotionQuery.matches : false;
 
         window.scrollTo({
           top: targetScrollTop,
-          behavior: 'smooth'
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
         });
 
         history.pushState(null, '', targetId);
       }
     });
   });
+
+  // Pause autoplaying gameplay preview when reduced motion is preferred
+  const bottleDashVideo = document.querySelector('.bottledash-video');
+  if (bottleDashVideo && reducedMotionQuery) {
+    const syncVideoMotion = (matches) => {
+      if (matches) {
+        bottleDashVideo.pause();
+        bottleDashVideo.removeAttribute('autoplay');
+      }
+    };
+    syncVideoMotion(reducedMotionQuery.matches);
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', (e) => syncVideoMotion(e.matches));
+    }
+  }
 
   // Dynamic App Store + Google Play combined stats
   const statsContainer = document.getElementById('cta-stats');

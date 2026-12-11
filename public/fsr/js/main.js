@@ -1,565 +1,715 @@
-/* ===================================================================
- * Dazzle - Main JS
- *
- * ------------------------------------------------------------------- */
-
-(function ($) {
-
-	"use strict";
-
-	var cfg = {
-		scrollDuration: 800 // smoothscroll duration
-	},
-
-		$WIN = $(window);
-
-	// Add the User Agent to the <html>
-	// will be used for IE10 detection (Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.2; Trident/6.0))
-	var doc = document.documentElement;
-	doc.setAttribute('data-useragent', navigator.userAgent);
-
-
-	/* Preloader 
-	 * -------------------------------------------------- */
-	var ssPreloader = function () {
-
-		$WIN.on('load', function () {
-
-			// force page scroll position to top at page refresh
-			$('html, body').animate({ scrollTop: 0 }, 'normal');
-
-			// will fade out the whole preloader DIV that covers the website.
-			$("#preloader").delay(500).fadeOut('slow');
-
-		});
-	};
-
-
-	/* Mobile Menu
-	 * ---------------------------------------------------- */
-	var ssMobileMenu = function () {
-
-		var toggleButton = $('.header-menu-toggle'),
-			nav = $('#header-nav-wrap');
-
-		toggleButton.on('click', function (event) {
-			event.preventDefault();
-
-			toggleButton.toggleClass('is-clicked');
-			nav.slideToggle();
-		});
-
-		if (toggleButton.is(':visible')) nav.addClass('mobile');
-
-		$(window).resize(function () {
-			if (toggleButton.is(':visible')) nav.addClass('mobile');
-			else nav.removeClass('mobile');
-		});
-
-		$('#header-nav-wrap').find('a').on("click", function () {
-
-			if (nav.hasClass('mobile')) {
-				toggleButton.toggleClass('is-clicked');
-				nav.slideToggle();
-			}
-		});
-
-	};
-
-
-	/* FitVids
-	 * ---------------------------------------------------- */
-	var ssFitVids = function () {
-		$(".fluid-video-wrapper").fitVids();
-	};
-
-
-
-	/* Owl Carousel
-	  * ------------------------------------------------------ */
-	var ssOwlCarousel = function () {
-		var $carousel = $("#testimonial-slider .owl-carousel");
-		if (!$carousel.length) return;
-
-		var escapeHtml = function (str) {
-			return String(str || "")
-				.replace(/&/g, "&amp;")
-				.replace(/</g, "&lt;")
-				.replace(/>/g, "&gt;")
-				.replace(/"/g, "&quot;")
-				.replace(/'/g, "&#39;");
-		};
-
-		var renderSlide = function (review) {
-			var rating = 5;
-			var stars = "";
-			for (var i = 0; i < rating; i++) {
-				stars += '<i class="fa fa-star" aria-hidden="true"></i>';
-			}
-			var isApple = review.store === "apple";
-			var storeClass = isApple ? "store-apple" : "store-google";
-			var storeIcon = isApple ? "fa-apple" : "fa-android";
-			var storeLabel = review.storeLabel || (isApple ? "App Store" : "Google Play");
-
-			return (
-				'<div class="testimonial-slide">' +
-				'<div class="testimonial-rating" aria-label="5 out of 5 stars">' + stars + '</div>' +
-				'<p>' + escapeHtml(review.text) + '</p>' +
-				'<div class="testimonial-author">' +
-				'<div class="author-info">' +
-				'<span class="author-name">' + escapeHtml(review.author) + '</span>' +
-				'<span class="position store-badge ' + storeClass + '">' +
-				'<i class="fa ' + storeIcon + '" aria-hidden="true"></i> ' + escapeHtml(storeLabel) +
-				'</span>' +
-				'</div>' +
-				'</div>' +
-				'</div>'
-			);
-		};
-
-		var shuffleArray = function (arr) {
-			var copy = arr.slice();
-			for (var i = copy.length - 1; i > 0; i--) {
-				var j = Math.floor(Math.random() * (i + 1));
-				var temp = copy[i];
-				copy[i] = copy[j];
-				copy[j] = temp;
-			}
-			return copy;
-		};
-
-		var pickAndAlternate = function (reviews, totalSlides, stats) {
-			var applePool = [];
-			var googlePool = [];
-			for (var i = 0; i < reviews.length; i++) {
-				if (reviews[i].store === "apple") {
-					applePool.push(reviews[i]);
-				} else if (reviews[i].store === "google") {
-					googlePool.push(reviews[i]);
-				}
-			}
-
-			var totalPool = applePool.length + googlePool.length;
-			var targetTotal = Math.min(totalSlides, totalPool);
-			if (targetTotal <= 0) return [];
-
-			var appleRatingCount = stats && stats.apple ? Number(stats.apple.ratingCount) : 0;
-			var googleRatingCount = stats && stats.google ? Number(stats.google.ratingCount) : 0;
-			var appleShare =
-				isFinite(appleRatingCount) && isFinite(googleRatingCount) &&
-					appleRatingCount > 0 && googleRatingCount > 0
-					? appleRatingCount / (appleRatingCount + googleRatingCount)
-					: applePool.length / totalPool;
-
-			var appleCount = 0;
-			var googleCount = 0;
-			if (applePool.length === 0) {
-				googleCount = targetTotal;
-			} else if (googlePool.length === 0) {
-				appleCount = targetTotal;
-			} else {
-				appleCount = Math.min(applePool.length, Math.max(1, Math.round(appleShare * targetTotal)));
-				googleCount = Math.min(googlePool.length, targetTotal - appleCount);
-				if (appleCount + googleCount < targetTotal) {
-					appleCount = Math.min(applePool.length, targetTotal - googleCount);
-				}
-			}
-
-			var pickedApple = shuffleArray(applePool).slice(0, appleCount);
-			var pickedGoogle = shuffleArray(googlePool).slice(0, googleCount);
-			return shuffleArray(pickedApple.concat(pickedGoogle));
-		};
-
-		var formatCount = function (num) {
-			var floored = Math.floor(num);
-			try {
-				return new Intl.NumberFormat("en-US").format(floored);
-			} catch (e) {
-				return String(floored).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-			}
-		};
-
-		var renderCombinedStats = function (stats) {
-			var combined = stats && stats.combined;
-			if (!combined || typeof combined !== "object") return;
-
-			var downloads = Number(combined.downloads);
-			var ratingCount = Number(combined.ratingCount);
-			var averageRating = Number(combined.averageRating);
-
-			if (
-				!isFinite(downloads) || downloads <= 0 || downloads > 1000000000 ||
-				!isFinite(ratingCount) || ratingCount <= 0 || ratingCount > 100000000 ||
-				!isFinite(averageRating) || averageRating < 1 || averageRating > 5
-			) {
-				return;
-			}
-
-			var $container = $("#fsr-download-stats");
-			if (!$container.length) return;
-
-			var $avgEl = $container.find('[data-stat="avg-rating"]');
-			var $ratingCountEl = $container.find('[data-stat="rating-count"]');
-			var $downloadCountEl = $container.find('[data-stat="download-count"]');
-
-			var setFinalValues = function () {
-				$avgEl.text(averageRating.toFixed(1));
-				$ratingCountEl.text(formatCount(ratingCount));
-				$downloadCountEl.text(formatCount(downloads));
-			};
-
-			var prefersReducedMotion =
-				window.matchMedia &&
-				window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-			var hasAnimated = false;
-			var startCountUp = function () {
-				if (hasAnimated) return;
-				hasAnimated = true;
-
-				if (prefersReducedMotion || typeof window.requestAnimationFrame !== "function") {
-					setFinalValues();
-					return;
-				}
-
-				var duration = 1200;
-				var startTime = null;
-
-				var step = function (timestamp) {
-					if (startTime === null) startTime = timestamp;
-					var elapsed = timestamp - startTime;
-					var progress = Math.min(elapsed / duration, 1);
-					var eased = 1 - Math.pow(1 - progress, 3);
-
-					$avgEl.text((averageRating * eased).toFixed(1));
-					$ratingCountEl.text(formatCount(Math.round(ratingCount * eased)));
-					$downloadCountEl.text(formatCount(Math.round(downloads * eased)));
-
-					if (progress < 1) {
-						window.requestAnimationFrame(step);
-					} else {
-						setFinalValues();
-					}
-				};
-
-				window.requestAnimationFrame(step);
-			};
-
-			if (prefersReducedMotion) {
-				setFinalValues();
-			} else {
-				$avgEl.text("0.0");
-				$ratingCountEl.text("0");
-				$downloadCountEl.text("0");
-			}
-
-			$container.removeAttr("hidden");
-			$container.removeClass("aos-animate");
-
-			if (window.AOS) {
-				if (typeof window.AOS.refreshHard === "function") {
-					window.AOS.refreshHard();
-				} else if (typeof window.AOS.refresh === "function") {
-					window.AOS.refresh();
-				}
-			}
-
-			if (prefersReducedMotion) return;
-
-			var watchVisibilityFallback = function () {
-				if ("IntersectionObserver" in window) {
-					var observer = new IntersectionObserver(
-						function (entries) {
-							for (var i = 0; i < entries.length; i++) {
-								if (entries[i].isIntersecting) {
-									observer.disconnect();
-									startCountUp();
-									break;
-								}
-							}
-						},
-						{ threshold: 0.25 }
-					);
-					observer.observe($container[0]);
-				} else {
-					$container.waypoint({
-						handler: function () {
-							startCountUp();
-							this.destroy();
-						},
-						offset: "85%"
-					});
-				}
-			};
-
-			if ($container.hasClass("aos-init") && !$container.hasClass("aos-animate") && "MutationObserver" in window) {
-				var classObserver = new MutationObserver(function () {
-					if ($container.hasClass("aos-animate")) {
-						classObserver.disconnect();
-						window.setTimeout(startCountUp, 300);
-					}
-				});
-				classObserver.observe($container[0], {
-					attributes: true,
-					attributeFilter: ["class"]
-				});
-			} else {
-				watchVisibilityFallback();
-			}
-		};
-
-		var initCarousel = function () {
-			$carousel.owlCarousel({
-				loop: true,
-				nav: false,
-				autoHeight: true,
-				items: 1,
-				autoplay: true,
-				autoplayTimeout: 6000,
-				autoplayHoverPause: true
-			});
-		};
-
-		var parseLiveAppleReviews = function (rssData) {
-			var rawEntries = rssData && rssData.feed && rssData.feed.entry;
-			if (!rawEntries) return [];
-			var entries = $.isArray(rawEntries) ? rawEntries : [rawEntries];
-			var excludePattern = /\b(delete|archive|refund|bug|crash|not working)\b/i;
-			var placeholderAuthor = /^(app store user|google play user|a google user|anonymous)$/i;
-			var live = [];
-
-			for (var i = 0; i < entries.length; i++) {
-				var entry = entries[i];
-				var ratingLabel = entry && entry["im:rating"] && entry["im:rating"].label;
-				if (Number(ratingLabel) !== 5) continue;
-
-				var author = $.trim((entry.author && entry.author.name && entry.author.name.label) || "").replace(/\s+/g, " ");
-				var text = $.trim((entry.content && entry.content.label) || "").replace(/\s+/g, " ");
-				if (!author || placeholderAuthor.test(author) || text.length < 5 || text.length > 500 || excludePattern.test(text)) {
-					continue;
-				}
-
-				live.push({
-					id: "apple-" + ((entry.id && entry.id.label) || ("live-" + i)),
-					store: "apple",
-					storeLabel: "App Store",
-					author: author,
-					rating: 5,
-					text: text,
-					date: (entry.updated && entry.updated.label) || new Date().toISOString()
-				});
-			}
-			return live;
-		};
-
-		var mergeReviews = function (baseReviews, liveAppleReviews) {
-			var seen = {};
-			var merged = [];
-			var all = (liveAppleReviews || []).concat(baseReviews || []);
-
-			for (var i = 0; i < all.length; i++) {
-				var item = all[i];
-				if (!item || !item.text) continue;
-				var key = String(item.text).replace(/\s+/g, " ").trim().toLowerCase();
-				if (seen[key]) continue;
-				seen[key] = true;
-				merged.push(item);
-			}
-			return merged;
-		};
-
-		initCarousel();
-
-		var latestStats = null;
-		var baseReviews = [];
-		var liveAppleReviews = [];
-
-		var applyReviews = function (reviews, stats) {
-			if (!reviews || reviews.length === 0) return;
-			var selected = pickAndAlternate(reviews, 8, stats);
-			if ($carousel.hasClass("owl-loaded")) {
-				$carousel.trigger("destroy.owl.carousel");
-			}
-			var slidesHtml = $.map(selected, renderSlide).join("");
-			$carousel.html(slidesHtml);
-			initCarousel();
-		};
-
-		var reviewsReq = $.ajax({
-			url: "data/reviews.json",
-			dataType: "json",
-			cache: false,
-			timeout: 5000
-		}).then(
-			function (data) { return data; },
-			function () { return null; }
-		);
-
-		var liveAppleReq = $.ajax({
-			url: "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1567406091/sortby=mostrecent/json",
-			dataType: "json",
-			cache: false,
-			timeout: 4000
-		}).then(
-			function (rssData) { return parseLiveAppleReviews(rssData); },
-			function () { return []; }
-		);
-
-		reviewsReq.done(function (data) {
-			latestStats = data && data.stats ? data.stats : null;
-			if (latestStats) {
-				renderCombinedStats(latestStats);
-			}
-			baseReviews = data && Array.isArray(data.reviews) ? data.reviews : [];
-			var merged = mergeReviews(baseReviews, liveAppleReviews);
-			if (merged.length > 0) {
-				applyReviews(merged, latestStats);
-			}
-		});
-
-		liveAppleReq.done(function (liveItems) {
-			if (!liveItems || liveItems.length === 0) return;
-			liveAppleReviews = liveItems;
-			var beforeCount = baseReviews.length;
-			var merged = mergeReviews(baseReviews, liveAppleReviews);
-			if (merged.length > beforeCount) {
-				applyReviews(merged, latestStats);
-			}
-		});
-	};
-
-
-	/* Highlight the current section in the navigation bar
-	  * ------------------------------------------------------ */
-	var ssWaypoints = function () {
-
-		var sections = $("section"),
-			navigation_links = $(".header-main-nav li a");
-
-		sections.waypoint({
-
-			handler: function (direction) {
-
-				var active_section;
-
-				active_section = $('section#' + this.element.id);
-
-				if (direction === "up") active_section = active_section.prev();
-
-				var active_link = $('.header-main-nav li a[href="#' + active_section.attr("id") + '"]');
-
-				navigation_links.parent().removeClass("current");
-				active_link.parent().addClass("current");
-
-			},
-
-			offset: '25%'
-
-		});
-	};
-
-
-	/* Smooth Scrolling
-	  * ------------------------------------------------------ */
-	var ssSmoothScroll = function () {
-
-		$('.smoothscroll').on('click', function (e) {
-			var target = this.hash;
-			if (!/^#[A-Za-z][A-Za-z0-9_-]*$/.test(target)) return;
-
-			var targetEl = document.getElementById(target.slice(1));
-			if (!targetEl) return;
-
-			var $target = $(targetEl);
-
-			e.preventDefault();
-			e.stopPropagation();
-
-			$('html, body').stop().animate({
-				'scrollTop': $target.offset().top
-			}, cfg.scrollDuration, 'swing', function () {
-				window.location.hash = target;
-			});
-
-		});
-
-	};
-
-
-
-	/* Placeholder Plugin Settings
-	  * ------------------------------------------------------ */
-	var ssPlaceholder = function () {
-		$('input, textarea, select').placeholder();
-	};
-
-
-
-	/* Alert Boxes
-	------------------------------------------------------- */
-	var ssAlertBoxes = function () {
-
-		$('.alert-box').on('click', '.close', function () {
-			$(this).parent().fadeOut(500);
-		});
-
-	};
-
-
-
-	/* Animate On Scroll
-		  * ------------------------------------------------------ */
-	var ssAOS = function () {
-
-		AOS.init({
-			offset: 200,
-			duration: 600,
-			easing: 'ease-in-sine',
-			delay: 300,
-			once: true,
-			disable: 'mobile'
-		});
-
-	};
-
-
-	/* Back to Top
-	  * ------------------------------------------------------ */
-	var ssBackToTop = function () {
-
-		var pxShow = 500,         // height on which the button will show
-			fadeInTime = 400,         // how slow/fast you want the button to show
-			fadeOutTime = 400,         // how slow/fast you want the button to hide
-			scrollSpeed = 300,         // how slow/fast you want the button to scroll to top. can be a value, 'slow', 'normal' or 'fast'
-			goTopButton = $("#go-top")
-
-		// Show or hide the sticky footer button
-		$(window).on('scroll', function () {
-			if ($(window).scrollTop() >= pxShow) {
-				goTopButton.fadeIn(fadeInTime);
-			} else {
-				goTopButton.fadeOut(fadeOutTime);
-			}
-		});
-	};
-
-
-	/* Initialize
-	 * ------------------------------------------------------ */
-	(function ssInit() {
-
-		ssPreloader();
-		ssMobileMenu();
-		ssFitVids();
-		ssOwlCarousel();
-		ssWaypoints();
-		ssSmoothScroll();
-		ssPlaceholder();
-		ssAlertBoxes();
-		ssAOS();
-		ssBackToTop();
-
-	})();
-
-
-})(jQuery);
+(function () {
+  "use strict";
+
+  const MOBILE_BREAKPOINT_QUERY = "(max-width: 768px)";
+  const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+  const MAX_TESTIMONIAL_SLIDES = 8;
+  const AUTOPLAY_INTERVAL_MS = 6000;
+  const FETCH_TIMEOUT_MS = 5000;
+
+  function prefersReducedMotion() {
+    return (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(REDUCED_MOTION_QUERY).matches
+    );
+  }
+
+  function logStructuredError(message, error, context) {
+    const payload = {
+      timestamp: new Date().toISOString(),
+      level: "error",
+      message: message,
+      errorType: error instanceof Error ? error.name : typeof error,
+      errorMessage: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      context: context
+    };
+    console.error(JSON.stringify(payload));
+  }
+
+  function updateCopyrightYear() {
+    const year = String(new Date().getFullYear());
+    const targets = document.querySelectorAll("[data-current-year]");
+    for (let i = 0; i < targets.length; i++) {
+      targets[i].textContent = year;
+    }
+  }
+
+  function initMobileMenu() {
+    const header = document.getElementById("header");
+    const toggleButton = document.querySelector(".header-menu-toggle");
+    const nav = document.getElementById("header-nav-wrap");
+    if (!header || !toggleButton || !nav) return;
+
+    const mobileQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia(MOBILE_BREAKPOINT_QUERY)
+        : null;
+
+    function isMobileViewport() {
+      return mobileQuery ? mobileQuery.matches : window.innerWidth <= 768;
+    }
+
+    function setMenuOpen(open, restoreFocus) {
+      toggleButton.classList.toggle("is-clicked", open);
+      nav.classList.toggle("is-open", open);
+      toggleButton.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open && restoreFocus) {
+        toggleButton.focus();
+      }
+    }
+
+    toggleButton.addEventListener("click", function () {
+      const isOpen = toggleButton.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!isOpen, false);
+    });
+
+    const navLinks = nav.querySelectorAll("a");
+    for (let i = 0; i < navLinks.length; i++) {
+      navLinks[i].addEventListener("click", function () {
+        if (isMobileViewport()) {
+          setMenuOpen(false, false);
+        }
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (
+        event.key === "Escape" &&
+        toggleButton.getAttribute("aria-expanded") === "true"
+      ) {
+        setMenuOpen(false, true);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        toggleButton.getAttribute("aria-expanded") === "true" &&
+        !header.contains(event.target)
+      ) {
+        setMenuOpen(false, false);
+      }
+    });
+
+    if (mobileQuery && typeof mobileQuery.addEventListener === "function") {
+      mobileQuery.addEventListener("change", function (event) {
+        if (!event.matches) {
+          setMenuOpen(false, false);
+        }
+      });
+    }
+  }
+
+  function initSmoothScroll() {
+    const links = document.querySelectorAll("a.smoothscroll");
+    for (let i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", function (event) {
+        const targetHash = this.hash;
+        if (!/^#[A-Za-z][A-Za-z0-9_-]*$/.test(targetHash)) return;
+
+        const targetEl = document.getElementById(targetHash.slice(1));
+        if (!targetEl) return;
+
+        event.preventDefault();
+        const behavior = prefersReducedMotion() ? "auto" : "smooth";
+        if (targetHash === "#top") {
+          window.scrollTo({ top: 0, behavior: behavior });
+        } else {
+          targetEl.scrollIntoView({ behavior: behavior, block: "start" });
+        }
+
+        if (window.history && typeof window.history.pushState === "function") {
+          window.history.pushState(null, "", targetHash);
+        } else {
+          window.location.hash = targetHash;
+        }
+      });
+    }
+  }
+
+  function initSectionObserver() {
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll(".header-main-nav li a[href^='#']");
+    if (!sections.length || !navLinks.length || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const linkById = Object.create(null);
+    for (let i = 0; i < navLinks.length; i++) {
+      const href = navLinks[i].getAttribute("href");
+      if (href && href.length > 1) {
+        linkById[href.slice(1)] = navLinks[i];
+      }
+    }
+
+    function setActiveSection(activeId) {
+      for (let i = 0; i < navLinks.length; i++) {
+        const link = navLinks[i];
+        const li = link.parentElement;
+        const isCurrent = linkById[activeId] === link;
+        if (li) {
+          li.classList.toggle("current", isCurrent);
+        }
+        if (isCurrent) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    }
+
+    const visibleSections = Object.create(null);
+    const observer = new IntersectionObserver(
+      function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          const id = entry.target.id;
+          if (!id) continue;
+          if (entry.isIntersecting) {
+            visibleSections[id] = entry.intersectionRatio;
+          } else {
+            delete visibleSections[id];
+          }
+        }
+
+        // Pick the earliest visible section in document order so upward scrolls into #home stay accurate.
+        for (let i = 0; i < sections.length; i++) {
+          const id = sections[i].id;
+          if (Object.prototype.hasOwnProperty.call(visibleSections, id)) {
+            setActiveSection(id);
+            break;
+          }
+        }
+      },
+      {
+        rootMargin: "-25% 0px -60% 0px",
+        threshold: [0, 0.1, 0.25]
+      }
+    );
+
+    for (let i = 0; i < sections.length; i++) {
+      observer.observe(sections[i]);
+    }
+  }
+
+  function initBackToTop() {
+    const goTopButton = document.getElementById("go-top");
+    const heroSection = document.getElementById("home");
+    if (!goTopButton) return;
+
+    if ("IntersectionObserver" in window && heroSection) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          for (let i = 0; i < entries.length; i++) {
+            goTopButton.classList.toggle("is-visible", !entries[i].isIntersecting);
+          }
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(heroSection);
+      return;
+    }
+
+    const pxShow = 500;
+    const onScroll = function () {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      goTopButton.classList.toggle("is-visible", scrollTop >= pxShow);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function formatCount(num) {
+    const floored = Math.floor(num);
+    try {
+      return new Intl.NumberFormat("en-US").format(floored);
+    } catch (error) {
+      logStructuredError("Failed to format stat number with Intl.NumberFormat", error, {
+        value: floored
+      });
+      return String(floored).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+  }
+
+  function renderCombinedStats(stats) {
+    const combined = stats && stats.combined;
+    if (!combined || typeof combined !== "object") return;
+
+    const downloads = Number(combined.downloads);
+    const ratingCount = Number(combined.ratingCount);
+    const averageRating = Number(combined.averageRating);
+
+    if (
+      !Number.isFinite(downloads) || downloads <= 0 || downloads > 1000000000 ||
+      !Number.isFinite(ratingCount) || ratingCount <= 0 || ratingCount > 100000000 ||
+      !Number.isFinite(averageRating) || averageRating < 1 || averageRating > 5
+    ) {
+      return;
+    }
+
+    const container = document.getElementById("fsr-download-stats");
+    if (!container) return;
+
+    const avgEl = container.querySelector('[data-stat="avg-rating"]');
+    const ratingCountEl = container.querySelector('[data-stat="rating-count"]');
+    const downloadCountEl = container.querySelector('[data-stat="download-count"]');
+    if (!avgEl || !ratingCountEl || !downloadCountEl) return;
+
+    function setFinalValues() {
+      avgEl.textContent = averageRating.toFixed(1);
+      ratingCountEl.textContent = formatCount(ratingCount);
+      downloadCountEl.textContent = formatCount(downloads);
+    }
+
+    let hasAnimated = false;
+    function startCountUp() {
+      if (hasAnimated) return;
+      hasAnimated = true;
+
+      if (prefersReducedMotion() || typeof window.requestAnimationFrame !== "function") {
+        setFinalValues();
+        return;
+      }
+
+      const duration = 1200;
+      let startTime = null;
+
+      function step(timestamp) {
+        if (startTime === null) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        avgEl.textContent = (averageRating * eased).toFixed(1);
+        ratingCountEl.textContent = formatCount(Math.round(ratingCount * eased));
+        downloadCountEl.textContent = formatCount(Math.round(downloads * eased));
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          setFinalValues();
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    }
+
+    if (prefersReducedMotion()) {
+      setFinalValues();
+      container.removeAttribute("hidden");
+      return;
+    }
+
+    avgEl.textContent = "0.0";
+    ratingCountEl.textContent = "0";
+    downloadCountEl.textContent = "0";
+    container.removeAttribute("hidden");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              observer.disconnect();
+              startCountUp();
+              break;
+            }
+          }
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(container);
+    } else {
+      startCountUp();
+    }
+  }
+
+  function shuffleArray(items) {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = temp;
+    }
+    return copy;
+  }
+
+  function deduplicateReviewsById(reviews) {
+    if (!Array.isArray(reviews)) return [];
+    const seenIds = Object.create(null);
+    const unique = [];
+
+    for (let i = 0; i < reviews.length; i++) {
+      const item = reviews[i];
+      if (!item || typeof item !== "object") continue;
+      if (typeof item.id !== "string" || !item.id.trim()) continue;
+      if (typeof item.text !== "string" || !item.text.trim()) continue;
+      if (typeof item.author !== "string" || !item.author.trim()) continue;
+      if (item.store !== "apple" && item.store !== "google") continue;
+
+      if (seenIds[item.id]) continue;
+      seenIds[item.id] = true;
+      unique.push(item);
+    }
+
+    return unique;
+  }
+
+  function selectWeightedReviews(reviews, totalSlides, stats) {
+    const applePool = [];
+    const googlePool = [];
+    for (let i = 0; i < reviews.length; i++) {
+      if (reviews[i].store === "apple") {
+        applePool.push(reviews[i]);
+      } else if (reviews[i].store === "google") {
+        googlePool.push(reviews[i]);
+      }
+    }
+
+    const totalPool = applePool.length + googlePool.length;
+    const targetTotal = Math.min(totalSlides, totalPool);
+    if (targetTotal <= 0) return [];
+
+    const appleRatingCount = stats && stats.apple ? Number(stats.apple.ratingCount) : 0;
+    const googleRatingCount = stats && stats.google ? Number(stats.google.ratingCount) : 0;
+    const appleShare =
+      Number.isFinite(appleRatingCount) &&
+      Number.isFinite(googleRatingCount) &&
+      appleRatingCount > 0 &&
+      googleRatingCount > 0
+        ? appleRatingCount / (appleRatingCount + googleRatingCount)
+        : applePool.length / totalPool;
+
+    let appleCount = 0;
+    let googleCount = 0;
+    if (applePool.length === 0) {
+      googleCount = targetTotal;
+    } else if (googlePool.length === 0) {
+      appleCount = targetTotal;
+    } else {
+      appleCount = Math.min(
+        applePool.length,
+        Math.max(1, Math.round(appleShare * targetTotal))
+      );
+      googleCount = Math.min(googlePool.length, targetTotal - appleCount);
+      if (appleCount + googleCount < targetTotal) {
+        appleCount = Math.min(applePool.length, targetTotal - googleCount);
+      }
+    }
+
+    const pickedApple = shuffleArray(applePool).slice(0, appleCount);
+    const pickedGoogle = shuffleArray(googlePool).slice(0, googleCount);
+    return shuffleArray(pickedApple.concat(pickedGoogle));
+  }
+
+  function createSlideElement(review) {
+    const slide = document.createElement("div");
+    slide.className = "testimonial-slide";
+
+    const rating = document.createElement("div");
+    rating.className = "testimonial-rating";
+    rating.setAttribute("aria-label", "5 out of 5 stars");
+    for (let i = 0; i < 5; i++) {
+      const star = document.createElement("i");
+      star.className = "fa fa-star";
+      star.setAttribute("aria-hidden", "true");
+      rating.appendChild(star);
+    }
+
+    const quote = document.createElement("p");
+    quote.textContent = review.text;
+
+    const authorWrap = document.createElement("div");
+    authorWrap.className = "testimonial-author";
+
+    const authorInfo = document.createElement("div");
+    authorInfo.className = "author-info";
+
+    const authorName = document.createElement("span");
+    authorName.className = "author-name";
+    authorName.textContent = review.author;
+
+    const isApple = review.store === "apple";
+    const storeBadge = document.createElement("span");
+    storeBadge.className = "position store-badge " + (isApple ? "store-apple" : "store-google");
+
+    const storeIcon = document.createElement("i");
+    storeIcon.className = "fa " + (isApple ? "fa-apple" : "fa-android");
+    storeIcon.setAttribute("aria-hidden", "true");
+
+    const storeLabel = review.storeLabel || (isApple ? "App Store" : "Google Play");
+    storeBadge.appendChild(storeIcon);
+    storeBadge.appendChild(document.createTextNode(" " + storeLabel));
+
+    authorInfo.appendChild(authorName);
+    authorInfo.appendChild(storeBadge);
+    authorWrap.appendChild(authorInfo);
+
+    slide.appendChild(rating);
+    slide.appendChild(quote);
+    slide.appendChild(authorWrap);
+    return slide;
+  }
+
+  function initCarousel(reviews) {
+    const slider = document.getElementById("testimonial-slider");
+    if (!slider) return;
+
+    const viewport = slider.querySelector(".testimonial-viewport");
+    const controls = slider.querySelector(".testimonial-controls");
+    const dotsContainer = slider.querySelector(".testimonial-dots");
+    const prevButton = slider.querySelector(".testimonial-prev");
+    const nextButton = slider.querySelector(".testimonial-next");
+    if (!viewport || !controls || !dotsContainer || !prevButton || !nextButton) return;
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < reviews.length; i++) {
+      fragment.appendChild(createSlideElement(reviews[i]));
+    }
+    viewport.replaceChildren(fragment);
+
+    const slideCount = reviews.length;
+    if (slideCount <= 1) {
+      controls.setAttribute("hidden", "");
+      return;
+    }
+
+    let currentIndex = 0;
+    const dotButtons = [];
+    const dotsFragment = document.createDocumentFragment();
+
+    for (let i = 0; i < slideCount; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "testimonial-dot";
+      dot.setAttribute("aria-label", "Show testimonial " + (i + 1) + " of " + slideCount);
+      dot.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      dot.addEventListener("click", function () {
+        goToSlide(i, true);
+      });
+      dotButtons.push(dot);
+      dotsFragment.appendChild(dot);
+    }
+
+    dotsContainer.replaceChildren(dotsFragment);
+    controls.removeAttribute("hidden");
+
+    function updateDots(activeIndex) {
+      for (let i = 0; i < dotButtons.length; i++) {
+        dotButtons[i].setAttribute("aria-pressed", i === activeIndex ? "true" : "false");
+      }
+    }
+
+    let isProgrammaticScroll = false;
+    let programmaticScrollTimer = null;
+    let scrollFrame = 0;
+
+    function clearProgrammaticScroll() {
+      isProgrammaticScroll = false;
+      if (programmaticScrollTimer !== null) {
+        window.clearTimeout(programmaticScrollTimer);
+        programmaticScrollTimer = null;
+      }
+    }
+
+    function scheduleProgrammaticScrollClear(delayMs) {
+      if (programmaticScrollTimer !== null) {
+        window.clearTimeout(programmaticScrollTimer);
+      }
+      programmaticScrollTimer = window.setTimeout(clearProgrammaticScroll, delayMs);
+    }
+
+    function goToSlide(targetIndex, smooth) {
+      const normalized = ((targetIndex % slideCount) + slideCount) % slideCount;
+      currentIndex = normalized;
+      updateDots(normalized);
+
+      if (scrollFrame) {
+        window.cancelAnimationFrame(scrollFrame);
+        scrollFrame = 0;
+      }
+
+      const width = viewport.clientWidth;
+      if (width > 0) {
+        const targetLeft = normalized * width;
+        const useSmooth = smooth && !prefersReducedMotion();
+        if (Math.abs(viewport.scrollLeft - targetLeft) > 1) {
+          isProgrammaticScroll = true;
+          scheduleProgrammaticScrollClear(useSmooth ? 700 : 150);
+        }
+        viewport.scrollTo({
+          left: targetLeft,
+          behavior: useSmooth ? "smooth" : "auto"
+        });
+      }
+    }
+
+    prevButton.addEventListener("click", function () {
+      goToSlide(currentIndex - 1, true);
+    });
+
+    nextButton.addEventListener("click", function () {
+      goToSlide(currentIndex + 1, true);
+    });
+
+    viewport.addEventListener(
+      "scroll",
+      function () {
+        if (isProgrammaticScroll) {
+          scheduleProgrammaticScrollClear(150);
+          return;
+        }
+        if (scrollFrame) return;
+        scrollFrame = window.requestAnimationFrame(function () {
+          scrollFrame = 0;
+          if (isProgrammaticScroll) return;
+          const width = viewport.clientWidth;
+          if (width <= 0) return;
+          const nextIndex = Math.round(viewport.scrollLeft / width);
+          if (nextIndex >= 0 && nextIndex < slideCount && nextIndex !== currentIndex) {
+            currentIndex = nextIndex;
+            updateDots(nextIndex);
+          }
+        });
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      "scrollend",
+      function () {
+        if (isProgrammaticScroll) {
+          clearProgrammaticScroll();
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", function () {
+      goToSlide(currentIndex, false);
+    });
+
+    let autoplayTimer = null;
+    let isHovered = false;
+    let isFocused = false;
+
+    function stopAutoplay() {
+      if (autoplayTimer !== null) {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (prefersReducedMotion() || isHovered || isFocused || document.hidden) {
+        return;
+      }
+      autoplayTimer = window.setInterval(function () {
+        goToSlide(currentIndex + 1, true);
+      }, AUTOPLAY_INTERVAL_MS);
+    }
+
+    slider.addEventListener("mouseenter", function () {
+      isHovered = true;
+      stopAutoplay();
+    });
+
+    slider.addEventListener("mouseleave", function () {
+      isHovered = false;
+      startAutoplay();
+    });
+
+    slider.addEventListener("focusin", function () {
+      isFocused = true;
+      stopAutoplay();
+    });
+
+    slider.addEventListener("focusout", function (event) {
+      if (!slider.contains(event.relatedTarget)) {
+        isFocused = false;
+        startAutoplay();
+      }
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stopAutoplay();
+      } else {
+        startAutoplay();
+      }
+    });
+
+    const motionQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia(REDUCED_MOTION_QUERY)
+        : null;
+    if (motionQuery && typeof motionQuery.addEventListener === "function") {
+      motionQuery.addEventListener("change", function () {
+        if (prefersReducedMotion()) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+    }
+
+    startAutoplay();
+  }
+
+  async function initReviewsAndStats() {
+    if (typeof window.fetch !== "function") return;
+
+    const controller =
+      typeof window.AbortController === "function" ? new window.AbortController() : null;
+    const timeoutId = controller
+      ? window.setTimeout(function () {
+          controller.abort();
+        }, FETCH_TIMEOUT_MS)
+      : null;
+
+    let data = null;
+    try {
+      const response = await window.fetch("data/reviews.json", {
+        cache: "no-cache",
+        signal: controller ? controller.signal : undefined
+      });
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status + " fetching data/reviews.json");
+      }
+      data = await response.json();
+    } catch (error) {
+      logStructuredError("Failed to load reviews data", error, {
+        endpoint: "data/reviews.json"
+      });
+      return;
+    } finally {
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
+    }
+
+    if (!data || typeof data !== "object") return;
+
+    const stats = data.stats && typeof data.stats === "object" ? data.stats : null;
+    if (stats) {
+      renderCombinedStats(stats);
+    }
+
+    const uniqueReviews = deduplicateReviewsById(data.reviews);
+    if (uniqueReviews.length > 0) {
+      const selected = selectWeightedReviews(uniqueReviews, MAX_TESTIMONIAL_SLIDES, stats);
+      if (selected.length > 0) {
+        initCarousel(selected);
+      }
+    }
+  }
+
+  updateCopyrightYear();
+  initMobileMenu();
+  initSmoothScroll();
+  initSectionObserver();
+  initBackToTop();
+  initReviewsAndStats();
+})();
