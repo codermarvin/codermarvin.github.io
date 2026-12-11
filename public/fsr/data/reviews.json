@@ -1,20 +1,20 @@
 {
   "appStoreId": "1567406091",
   "googlePlayId": "com.marvinaquino.service_app",
-  "updatedAt": "2026-12-09T05:00:10.520Z",
+  "updatedAt": "2026-12-11T01:23:27.376Z",
   "stats": {
     "combined": {
-      "downloads": 44069,
-      "ratingCount": 1722,
+      "downloads": 44076,
+      "ratingCount": 1742,
       "averageRating": 4.8
     },
     "apple": {
       "downloads": 4914,
-      "ratingCount": 261,
+      "ratingCount": 281,
       "averageRating": 4.78
     },
     "google": {
-      "downloads": 39155,
+      "downloads": 39162,
       "ratingCount": 1461,
       "averageRating": 4.82
     }
@@ -119,6 +119,16 @@
       "title": "",
       "text": "superb",
       "date": "2026-05-17T16:12:32.000Z"
+    },
+    {
+      "id": "apple-14062566849",
+      "store": "apple",
+      "storeLabel": "App Store",
+      "author": "Nok Nok Travels",
+      "rating": 5,
+      "title": "I Needed This So Much!!!",
+      "text": "Love The App. Simple and absolutely easy to use. Wish I can record future events with it like upcoming meetings and assemblies also studies so it reminds me where I need to go and when.",
+      "date": "2026-05-14T00:14:40-07:00"
     },
     {
       "id": "google-03a26113-83e0-4139-afec-26233d0fa5a7",
@@ -341,6 +351,16 @@
       "date": "2025-04-02T17:51:01.000Z"
     },
     {
+      "id": "apple-12485679756",
+      "store": "apple",
+      "storeLabel": "App Store",
+      "author": "eeveesauuuur",
+      "rating": 5,
+      "title": "thank you!!",
+      "text": "tysm for your hardwork!! this helps me to keep my ministry organized 😍 i especially love the goals feature. as an RP i hope there can be a feature where i could track how much hrs there is left i need to reach for the service year. but other than that i love how user friendly this app is. again, thank you!!",
+      "date": "2025-03-31T00:48:57-07:00"
+    },
+    {
       "id": "google-13c4608a-3a06-4be1-abda-f049342a7fb2",
       "store": "google",
       "storeLabel": "Google Play",
@@ -399,6 +419,16 @@
       "title": "",
       "text": "Thank you, Sir Marvin, for assisting me. I had a problem with this app a few days ago; it kept closing. I was bothered because all of my records are there. Hence, I didn't hesitate to email the developer. As expected, in just 24 hours, my app is now working.. Great Job🥰",
       "date": "2025-03-03T01:27:28.000Z"
+    },
+    {
+      "id": "apple-8736370959",
+      "store": "apple",
+      "storeLabel": "App Store",
+      "author": "dominant papi",
+      "rating": 5,
+      "title": "Really good",
+      "text": "I love it so much. All glory to Jehovah! I can report my hours so easily. Well done!",
+      "date": "2022-06-03T03:25:08-07:00"
     }
   ]
 }
