@@ -1,10 +1,10 @@
 {
   "appStoreId": "1567406091",
   "googlePlayId": "com.marvinaquino.service_app",
-  "updatedAt": "2026-12-12T08:41:04.787Z",
+  "updatedAt": "2026-12-13T00:36:27.550Z",
   "stats": {
     "combined": {
-      "downloads": 44088,
+      "downloads": 44111,
       "ratingCount": 1742,
       "averageRating": 4.8
     },
@@ -14,7 +14,7 @@
       "averageRating": 4.78
     },
     "google": {
-      "downloads": 39174,
+      "downloads": 39197,
       "ratingCount": 1461,
       "averageRating": 4.82
     }
@@ -339,6 +339,16 @@
       "title": "",
       "text": "Great way to trace your time",
       "date": "2025-04-02T17:51:01.000Z"
+    },
+    {
+      "id": "apple-12485679756",
+      "store": "apple",
+      "storeLabel": "App Store",
+      "author": "eeveesauuuur",
+      "rating": 5,
+      "title": "thank you!!",
+      "text": "tysm for your hardwork!! this helps me to keep my ministry organized 😍 i especially love the goals feature. as an RP i hope there can be a feature where i could track how much hrs there is left i need to reach for the service year. but other than that i love how user friendly this app is. again, thank you!!",
+      "date": "2025-03-31T00:48:57-07:00"
     },
     {
       "id": "google-13c4608a-3a06-4be1-abda-f049342a7fb2",
