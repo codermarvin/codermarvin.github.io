@@ -1,10 +1,10 @@
 {
   "appStoreId": "",
   "googlePlayId": "com.marvinaquino.mustardseed.app",
-  "updatedAt": "2026-12-20T14:46:15.697Z",
+  "updatedAt": "2026-12-21T17:49:39.144Z",
   "stats": {
     "combined": {
-      "downloads": 66,
+      "downloads": 68,
       "ratingCount": 0,
       "averageRating": 0
     },
@@ -14,7 +14,7 @@
       "averageRating": 0
     },
     "google": {
-      "downloads": 66,
+      "downloads": 68,
       "ratingCount": 0,
       "averageRating": 0
     }
