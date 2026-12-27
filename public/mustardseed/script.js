@@ -109,62 +109,62 @@
     },
     {
       badge: 'Screen 5 of 8',
-      title: 'Daily Garden & Streak',
+      title: 'Today',
       image: 'images/app-preview-5.png',
       width: 1320,
       height: 2868,
-      alt: 'Mustard Seed Daily Garden screen showing Stage 4 Young Plant, 12-day streak, 103 chapters read, and active reading reminder',
+      alt: 'Mustard Seed Today screen showing a personal greeting, 5-day streak, snoozeable reading reminder, Today\'s Reading for Mark 1-3, and Young Plant growth stage',
       description:
-        'See your plant stage, current streak, best streak, and total chapters read at a glance, with gentle snoozeable reading reminders.',
+        'Start each day with a personal greeting, your current streak, gentle snoozeable reminders, and one-tap access to read, listen, or complete today\'s assignment.',
       points: [
-        '7 botanical growth stages tied to reading consistency',
-        'Live progress bar toward your next plant stage',
-        'Snooze or dismiss active daily reminders with one tap'
+        'Direct Read now, Listen, and Mark Reading Completed actions',
+        'Snooze or dismiss active daily reminders with one tap',
+        'Glanceable plant growth card showing progress to your next stage'
       ]
     },
     {
       badge: 'Screen 6 of 8',
-      title: 'Read, Listen & Local Reflections',
+      title: 'Reading Plan',
       image: 'images/app-preview-6.png',
       width: 1320,
       height: 2868,
-      alt: 'Mustard Seed Read and Reflect screen showing Leviticus 14-15, chapter checkboxes, and personal reflection box with dictate button',
+      alt: 'Mustard Seed Reading Plan screen showing Jesus\' Life and Ministry progress, goal switcher pills, filters, and checked-off daily assignments',
       description:
-        'Open each day\'s chapters for text or audio, check off chapters as you read, and write or dictate private reflections auto-saved on your device.',
+        'Track your active reading plan, switch between goals like One-Year Bible or Psalms & Proverbs, and browse assignments with filters and Jump to Today.',
       points: [
-        'Direct Read and Listen actions for every daily assignment',
-        'Individual chapter check-offs to track partial progress',
-        'Write or dictate private reflections auto-saved locally'
+        'Switch between active plans or start a new reading goal anytime',
+        'Filter assignments by All, Unfinished, Completed, or Historical markers',
+        'Check off daily passages and jump straight to today with one tap'
       ]
     },
     {
       badge: 'Screen 7 of 8',
-      title: 'One-Year Reading Plan',
+      title: 'Garden',
       image: 'images/app-preview-7.png',
       width: 1320,
       height: 2868,
-      alt: 'Mustard Seed One-Year Reading Plan screen showing filters, overall completion percentage, and color-coded biblical sections',
+      alt: 'Mustard Seed Garden screen showing the Whole Garden Overview plot with 3 of 9 planted, Arrange Garden and Explore Globe actions, lifetime stats, and Garden Health and Care',
       description:
-        'Browse 364 daily assignments across color-coded biblical sections with filters for All, Unfinished, Completed, and Historical markers plus Jump to Today.',
+        'Watch every active goal take root in your Whole Garden Overview, arrange your plot or explore the globe, and tend plants that need watering today.',
       points: [
-        'Color-coded sections with per-section completion bars',
-        'Filter by All, Unfinished, Completed, or Historical markers',
-        'Jump straight to today\'s assignment with one tap'
+        'Visual garden plot with Arrange Garden and Explore Globe views',
+        'Lifetime stats for chapters read, sessions, best streak, and planted goals',
+        'Garden Health & Care status to tend nourished and thirsty plants'
       ]
     },
     {
       badge: 'Screen 8 of 8',
-      title: 'Growth, Milestones & Multiple Goals',
+      title: 'Journal',
       image: 'images/app-preview-8.png',
       width: 1320,
       height: 2868,
-      alt: 'Mustard Seed Growth and Goals screen showing multiple active reading goals including One-Year Bible, Jesus\' Life and Ministry, and Psalms and Proverbs',
+      alt: 'Mustard Seed Journal screen showing a private reflection prompt for Mark 1-3, saved Bookmarks, filters, and past passage reflections',
       description:
-        'Track multiple active reading goals side by side, from the One-Year Bible to Jesus\' Life & Ministry or Psalms & Proverbs, each with its own plant and streak.',
+        'Capture private reflections tied to each day\'s reading and revisit saved bookmarks and notes, stored strictly on your device.',
       points: [
-        'Create, switch, edit, archive, or reset multiple reading goals',
-        'Each goal grows its own plant stage and streak independently',
-        'Switch between Active Goal, Garden, and Goals tabs anytime'
+        'Prompted reflection card linked to today\'s passage',
+        'Filter your journal across All, Reflections, and Bookmarks',
+        'Edit saved notes or jump back to any passage in one tap'
       ]
     }
   ];
