@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://codermarvin-store-stats.codermarvin.workers.dev http://127.0.0.1:8787 http://localhost:8787; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Store Redirect Stats</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">#store Analytics</p>
+        <h1 class="page-title">Store Redirect Stats</h1>
+      </div>
+      <a id="back-link" class="back-link" href="../">&larr; Back</a>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="app-tabs" role="tablist" aria-label="Filter by app">
+      <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="mustardseed">
+        Mustard Seed
+      </button>
+      <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="byebyesoda">
+        ByeBye Soda
+      </button>
+      <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="fsr">
+        Field Service Record
+      </button>
+      <button type="button" class="app-tab" role="tab" aria-selected="false" data-app="all">
+        All Apps
+      </button>
+    </nav>
+
+    <section class="summary-card" aria-label="Summary">
+      <div class="summary-metric">
+        <span class="summary-label">Total <code>#store</code> Opens</span>
+        <span id="total-count" class="summary-value">&mdash;</span>
+      </div>
+      <div class="summary-actions">
+        <span id="updated-at" class="updated-at">Not loaded yet</span>
+        <button type="button" id="refresh-btn" class="refresh-btn">Refresh</button>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <span id="status-message"></span>
+      <button type="button" id="retry-btn" class="retry-btn" hidden>Retry</button>
+    </div>
+
+    <section class="breakdown-grid" aria-label="Breakdown by country, OS, and device">
+      <article class="breakdown-card">
+        <div class="card-header">
+          <h2>By Country</h2>
+          <span id="country-count-badge" class="card-badge">0</span>
+        </div>
+        <ul id="country-list" class="stat-list"></ul>
+      </article>
+
+      <article class="breakdown-card">
+        <div class="card-header">
+          <h2>By OS</h2>
+          <span id="os-count-badge" class="card-badge">0</span>
+        </div>
+        <ul id="os-list" class="stat-list"></ul>
+      </article>
+
+      <article class="breakdown-card">
+        <div class="card-header">
+          <h2>By Device</h2>
+          <span id="device-count-badge" class="card-badge">0</span>
+        </div>
+        <ul id="device-list" class="stat-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Anonymous, cookieless aggregate counts. No IP addresses or personal identifiers are stored.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

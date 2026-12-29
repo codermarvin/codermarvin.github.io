@@ -6,6 +6,9 @@
   const MAX_TESTIMONIAL_SLIDES = 8;
   const AUTOPLAY_INTERVAL_MS = 6000;
   const FETCH_TIMEOUT_MS = 5000;
+  const STORE_APP_ID = "fsr";
+  const STORE_STATS_PROD_ORIGIN = "https://codermarvin-store-stats.codermarvin.workers.dev";
+  const STORE_STATS_LOCAL_ORIGIN = "http://127.0.0.1:8787";
   const STORE_URLS = {
     ios: "https://apps.apple.com/app/id1567406091",
     android: "https://play.google.com/store/apps/details?id=com.marvinaquino.service_app"
@@ -16,6 +19,75 @@
       typeof window.matchMedia === "function" &&
       window.matchMedia(REDUCED_MOTION_QUERY).matches
     );
+  }
+
+  function resolveStoreStatsOrigin() {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      return STORE_STATS_LOCAL_ORIGIN;
+    }
+    return STORE_STATS_PROD_ORIGIN;
+  }
+
+  function detectClientMeta() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+    const touchPoints = Number(navigator.maxTouchPoints) || 0;
+    const isAndroid = /Android/i.test(ua);
+    const isIPad =
+      (/iPad/i.test(ua) && !window.MSStream) ||
+      (/Macintosh/i.test(ua) && touchPoints > 1);
+    const isIPhoneOrIPod = /iPhone|iPod/i.test(ua) && !window.MSStream;
+
+    let os = "Other";
+    if (isAndroid) os = "Android";
+    else if (isIPad) os = "iPadOS";
+    else if (isIPhoneOrIPod) os = "iOS";
+    else if (/Macintosh|Mac OS X/i.test(ua)) os = "macOS";
+    else if (/Windows/i.test(ua)) os = "Windows";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let device = "Other";
+    if (isIPad || (isAndroid && !/Mobile/i.test(ua)) || /Tablet/i.test(ua)) {
+      device = "Tablet";
+    } else if (isIPhoneOrIPod || isAndroid || /Mobile/i.test(ua)) {
+      device = "Mobile";
+    } else if (os === "macOS" || os === "Windows" || os === "Linux") {
+      device = "Desktop";
+    }
+
+    return { os: os, device: device };
+  }
+
+  function recordStoreHit() {
+    const apiOrigin = resolveStoreStatsOrigin();
+    if (!apiOrigin) return;
+
+    const endpoint = apiOrigin + "/api/store-hit";
+    const meta = detectClientMeta();
+    const payload = JSON.stringify({
+      app: STORE_APP_ID,
+      os: meta.os,
+      device: meta.device
+    });
+
+    try {
+      if (typeof navigator.sendBeacon === "function") {
+        const blob = new Blob([payload], { type: "text/plain" });
+        if (navigator.sendBeacon(endpoint, blob)) {
+          return;
+        }
+      }
+      if (typeof fetch === "function") {
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: payload,
+          keepalive: true
+        }).catch(function () {});
+      }
+    } catch {
+      // Never block app store redirect if telemetry fails
+    }
   }
 
   function detectDeviceStoreUrl() {
@@ -35,9 +107,30 @@
   }
 
   function handleStoreHash(isInitialLoad) {
-    if (window.location.hash.toLowerCase() !== "#store") {
+    const hash = window.location.hash.toLowerCase();
+
+    if (hash === "#store-stats") {
+      const statsUrl = "../store-stats/?app=" + STORE_APP_ID;
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search
+        );
+      }
+      if (isInitialLoad) {
+        window.location.replace(statsUrl);
+      } else {
+        window.location.assign(statsUrl);
+      }
       return;
     }
+
+    if (hash !== "#store") {
+      return;
+    }
+
+    recordStoreHit();
 
     const storeUrl = detectDeviceStoreUrl();
     if (storeUrl) {

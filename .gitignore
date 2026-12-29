@@ -8,3 +8,7 @@ dist
 *.p8
 temp/
 .agent/
+.wrangler/
+.dev.vars
+.dev.vars.*
+workers/store-stats/wrangler.jsonc
