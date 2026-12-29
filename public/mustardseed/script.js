@@ -1,6 +1,72 @@
 (() => {
   'use strict';
 
+  const STORE_URLS = {
+    ios: 'https://apps.apple.com/us/app/mustard-seed-bible-habit/id6842354386',
+    android: 'https://play.google.com/store/apps/details?id=com.marvinaquino.mustardseed.app'
+  };
+
+  function detectDeviceStoreUrl() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera || '';
+    const isAndroid = /Android/i.test(ua);
+    if (isAndroid) {
+      return STORE_URLS.android;
+    }
+
+    const isIOS =
+      (/iPad|iPhone|iPod/i.test(ua) && !window.MSStream) ||
+      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      return STORE_URLS.ios;
+    }
+
+    return null;
+  }
+
+  function handleStoreHash(isInitialLoad) {
+    if (window.location.hash.toLowerCase() !== '#store') {
+      return;
+    }
+
+    const storeUrl = detectDeviceStoreUrl();
+    if (storeUrl) {
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(
+          null,
+          '',
+          `${window.location.pathname}${window.location.search}`
+        );
+      }
+      if (isInitialLoad) {
+        window.location.replace(storeUrl);
+      } else {
+        window.location.assign(storeUrl);
+      }
+      return;
+    }
+
+    const scrollToDownload = () => {
+      const downloadEl = document.getElementById('download');
+      if (downloadEl) {
+        const prefersReducedMotion =
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        downloadEl.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scrollToDownload, { once: true });
+    } else {
+      scrollToDownload();
+    }
+  }
+
+  handleStoreHash(true);
+  window.addEventListener('hashchange', () => handleStoreHash(false));
+
   const GROWTH_STAGES = [
     {
       stage: 1,

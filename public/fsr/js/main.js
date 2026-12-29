@@ -6,6 +6,10 @@
   const MAX_TESTIMONIAL_SLIDES = 8;
   const AUTOPLAY_INTERVAL_MS = 6000;
   const FETCH_TIMEOUT_MS = 5000;
+  const STORE_URLS = {
+    ios: "https://apps.apple.com/app/id1567406091",
+    android: "https://play.google.com/store/apps/details?id=com.marvinaquino.service_app"
+  };
 
   function prefersReducedMotion() {
     return (
@@ -13,6 +17,65 @@
       window.matchMedia(REDUCED_MOTION_QUERY).matches
     );
   }
+
+  function detectDeviceStoreUrl() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+    if (/Android/i.test(ua)) {
+      return STORE_URLS.android;
+    }
+
+    const isIOS =
+      (/iPad|iPhone|iPod/i.test(ua) && !window.MSStream) ||
+      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      return STORE_URLS.ios;
+    }
+
+    return null;
+  }
+
+  function handleStoreHash(isInitialLoad) {
+    if (window.location.hash.toLowerCase() !== "#store") {
+      return;
+    }
+
+    const storeUrl = detectDeviceStoreUrl();
+    if (storeUrl) {
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search
+        );
+      }
+      if (isInitialLoad) {
+        window.location.replace(storeUrl);
+      } else {
+        window.location.assign(storeUrl);
+      }
+      return;
+    }
+
+    function scrollToDownload() {
+      const downloadEl = document.getElementById("download");
+      if (downloadEl) {
+        downloadEl.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", scrollToDownload, { once: true });
+    } else {
+      scrollToDownload();
+    }
+  }
+
+  handleStoreHash(true);
+  window.addEventListener("hashchange", function () {
+    handleStoreHash(false);
+  });
 
   function logStructuredError(message, error, context) {
     const payload = {
@@ -375,9 +438,9 @@
     const googleRatingCount = stats && stats.google ? Number(stats.google.ratingCount) : 0;
     const appleShare =
       Number.isFinite(appleRatingCount) &&
-      Number.isFinite(googleRatingCount) &&
-      appleRatingCount > 0 &&
-      googleRatingCount > 0
+        Number.isFinite(googleRatingCount) &&
+        appleRatingCount > 0 &&
+        googleRatingCount > 0
         ? appleRatingCount / (appleRatingCount + googleRatingCount)
         : applePool.length / totalPool;
 
@@ -665,8 +728,8 @@
       typeof window.AbortController === "function" ? new window.AbortController() : null;
     const timeoutId = controller
       ? window.setTimeout(function () {
-          controller.abort();
-        }, FETCH_TIMEOUT_MS)
+        controller.abort();
+      }, FETCH_TIMEOUT_MS)
       : null;
 
     let data = null;
