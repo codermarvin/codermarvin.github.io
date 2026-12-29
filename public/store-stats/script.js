@@ -6,10 +6,10 @@
   const LOCAL_API_ORIGIN = 'http://127.0.0.1:8787';
 
   const APP_CONFIG = {
-    mustardseed: { label: 'Mustard Seed', backHref: '../mustardseed/' },
-    byebyesoda: { label: 'ByeBye Soda', backHref: '../byebyesoda/' },
+    all: { label: 'All Apps', backHref: '../' },
     fsr: { label: 'Field Service Record', backHref: '../fsr/' },
-    all: { label: 'All Apps', backHref: '../' }
+    mustardseed: { label: 'Mustard Seed', backHref: '../mustardseed/' },
+    byebyesoda: { label: 'ByeBye Soda', backHref: '../byebyesoda/' }
   };
 
   const regionNames =
