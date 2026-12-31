@@ -1,0 +1,50 @@
+# Marvin Aquino — Mobile Apps & Portfolio
+
+> Independent iOS and Android apps built by Marvin Aquino, Senior Flutter Developer. All apps prioritize simplicity, reliability, and user privacy.
+
+## Field Service Record (FSR)
+- Landing Page: https://codermarvin.github.io/fsr/
+- Category: Productivity / Ministry Tracker App
+- Platforms: iOS, Android, Apple Watch, Wear OS, Home Screen Widgets
+- Pricing: Free (optional Premium features such as Cloud Sync)
+- Languages: 17 languages
+- Store Links:
+  - Apple App Store: https://apps.apple.com/app/id1567406091
+  - Google Play: https://play.google.com/store/apps/details?id=com.marvinaquino.service_app
+- Summary: Independent mobile app that helps Jehovah's Witnesses record, organize, and track field service hours, placements, return visits, Bible studies, pioneer goals, and monthly ministry reports. Works offline on-device by default with optional Cloud Sync, dark mode, customizable report settings, and Privacy mode (analytics and crash reporting off by default). Not an official app of the organization of Jehovah's Witnesses.
+- Policies & Links:
+  - Privacy Policy: https://codermarvin.github.io/fsr/privacy.html
+  - Terms of Service: https://codermarvin.github.io/fsr/eula.html
+  - Community Guidelines: https://codermarvin.github.io/fsr/community.html
+  - Contact: fsrhelp@yahoo.com
+
+## Mustard Seed
+- Landing Page: https://codermarvin.github.io/mustardseed/
+- Category: Lifestyle / Gamified Bible Reading Habit Tracker
+- Platforms: iOS, Android
+- Pricing: Free
+- Store Links:
+  - Apple App Store: https://apps.apple.com/us/app/mustard-seed-bible-habit/id6842354386
+  - Google Play: https://play.google.com/store/apps/details?id=com.marvinaquino.mustardseed.app
+- Summary: Offline-first, account-free Bible reading habit tracker that turns every completed daily reading into visible botanical growth across 7 stages: Mustard Seed (0+ days), Germinating Seed (3+ days), Sprout (7+ days), Young Plant (30+ days), Growing Plant (90+ days), Thriving Shrub (180+ days), and Flourishing Tree (364+ days). Includes an offline 364-day one-year plan covering all 66 Bible books and 1,189 chapters, read and audio listening support, private on-device reflections, and optional local reminders.
+- Policies & Links:
+  - Privacy Policy: https://codermarvin.github.io/mustardseed/privacy.html
+  - Terms of Service: https://codermarvin.github.io/mustardseed/terms.html
+
+## ByeBye Soda
+- Landing Page: https://codermarvin.github.io/byebyesoda/
+- Category: Health / Quit Soda & Sugary Drinks Habit Tracker
+- Platforms: iOS, Android
+- Pricing: Free
+- Store Links:
+  - Apple App Store: https://apps.apple.com/us/app/byebye-soda-cut-sugary-drinks/id6825617340
+  - Google Play: https://play.google.com/store/apps/details?id=com.marvinaquino.byebyesoda
+- Summary: 100% offline, ad-free, account-free mobile app for quitting or cutting down on soda, diet soda, energy drinks, iced tea, sweetened juices, and sweet coffees. Tracks soda-free streaks, sugar avoided (grams and teaspoons), and money saved across customizable currencies (USD, EUR, GBP, PHP, and more). Features a Piggy Bank that links skipped drinks to real wishlist reward goals, 8 mascot companions (Buddy, Lila, Dino, Mona, Doggo, Kat, Raffe, Peggi), and the built-in Bottle Dash endless-runner arcade mini-game across 16 procedural biomes.
+- Policies & Links:
+  - Privacy Policy: https://codermarvin.github.io/byebyesoda/privacy.html
+  - Terms of Service: https://codermarvin.github.io/byebyesoda/terms.html
+  - Contact: https://codermarvin.github.io/byebyesoda/contact.html
+
+## Developer
+- Portfolio: https://codermarvin.github.io/
+- Sitemap: https://codermarvin.github.io/sitemap.xml

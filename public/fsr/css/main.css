@@ -2568,6 +2568,85 @@ html[data-useragent*='MSIE 10.0'] .home-scrolldown,
 
 
 /* ===================================================================
+ *  11b. faq styles
+ *
+ * ------------------------------------------------------------------- */
+
+#faq {
+  background: #f5f5f5;
+  padding: 12rem 0 11rem;
+  color: #444444;
+}
+
+#faq .intro-header {
+  text-align: center;
+  margin-bottom: 4.8rem;
+}
+
+#faq .intro-header::before {
+  left: 50%;
+  margin-left: -40px;
+}
+
+#faq .fsr-faq-list {
+  max-width: 820px;
+}
+
+#faq .fsr-faq-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(21, 21, 21, 0.08);
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  padding: 2rem 2.4rem;
+}
+
+#faq .fsr-faq-item summary {
+  font-family: "montserrat-semibold", sans-serif;
+  font-size: 1.7rem;
+  line-height: 1.5;
+  color: #151515;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+#faq .fsr-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#faq .fsr-faq-item summary::after {
+  content: "+";
+  font-size: 2.2rem;
+  line-height: 1;
+  color: #FC9702;
+  flex-shrink: 0;
+}
+
+#faq .fsr-faq-item[open] summary::after {
+  content: "−";
+}
+
+#faq .fsr-faq-item p {
+  margin: 1.4rem 0 0;
+  font-size: 1.55rem;
+  line-height: 1.75;
+  color: #555555;
+}
+
+@media only screen and (max-width: 768px) {
+  #faq {
+    padding: 9rem 0 8rem;
+  }
+
+  #faq .fsr-faq-item {
+    padding: 1.8rem 2rem;
+  }
+}
+
+/* ===================================================================
  *  12. footer styles - (_site-layout.scss)
  *
  * ------------------------------------------------------------------- */
