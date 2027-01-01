@@ -26,7 +26,7 @@
 - Store Links:
   - Apple App Store: https://apps.apple.com/us/app/mustard-seed-bible-habit/id6842354386
   - Google Play: https://play.google.com/store/apps/details?id=com.marvinaquino.mustardseed.app
-- Summary: Offline-first, account-free Bible reading habit tracker that turns every completed daily reading into visible botanical growth across 7 stages: Mustard Seed (0+ days), Germinating Seed (3+ days), Sprout (7+ days), Young Plant (30+ days), Growing Plant (90+ days), Thriving Shrub (180+ days), and Flourishing Tree (364+ days). Includes an offline 364-day one-year plan covering all 66 Bible books and 1,189 chapters, read and audio listening support, private on-device reflections, and optional local reminders.
+- Summary: Offline-first, account-free Bible reading habit tracker that turns every completed daily reading into visible botanical growth across 7 stages: Mustard Seed (0+ days), Germinating Seed (3+ days), Sprout (7+ days), Young Plant (30+ days), Growing Plant (90+ days), Thriving Shrub (180+ days), and Flourishing Tree (364+ days). Includes flexible and custom reading plans alongside an offline 364-day one-year plan covering all 66 Bible books and 1,189 chapters, friend invites, local and worldwide plan discovery, the Filling the Earth living global garden, read and audio listening support, private on-device reflections, and optional local reminders.
 - Policies & Links:
   - Privacy Policy: https://codermarvin.github.io/mustardseed/privacy.html
   - Terms of Service: https://codermarvin.github.io/mustardseed/terms.html
