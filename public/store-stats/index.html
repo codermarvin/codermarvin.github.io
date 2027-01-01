@@ -56,7 +56,15 @@
       <button type="button" id="retry-btn" class="retry-btn" hidden>Retry</button>
     </div>
 
-    <section class="breakdown-grid" aria-label="Breakdown by country, OS, and device">
+    <section class="breakdown-grid" aria-label="Breakdown by source, country, OS, and device">
+      <article class="breakdown-card">
+        <div class="card-header">
+          <h2>By Source</h2>
+          <span id="source-count-badge" class="card-badge">0</span>
+        </div>
+        <ul id="source-list" class="stat-list"></ul>
+      </article>
+
       <article class="breakdown-card">
         <div class="card-header">
           <h2>By Country</h2>

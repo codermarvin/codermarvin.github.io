@@ -114,6 +114,8 @@
     const statusMessage = document.getElementById('status-message');
     const retryBtn = document.getElementById('retry-btn');
 
+    const sourceList = document.getElementById('source-list');
+    const sourceBadge = document.getElementById('source-count-badge');
     const countryList = document.getElementById('country-list');
     const countryBadge = document.getElementById('country-count-badge');
     const osList = document.getElementById('os-list');
@@ -155,6 +157,7 @@
       if (!apiOrigin) {
         totalCountEl.textContent = '0';
         updatedAtEl.textContent = 'Endpoint not configured';
+        renderBreakdown(sourceList, sourceBadge, [], 0, () => '');
         renderBreakdown(countryList, countryBadge, [], 0, () => '');
         renderBreakdown(osList, osBadge, [], 0, () => '');
         renderBreakdown(deviceList, deviceBadge, [], 0, () => '');
@@ -180,6 +183,13 @@
         totalCountEl.textContent = total.toLocaleString();
         updatedAtEl.textContent = formatUpdatedAt(data?.updatedAt);
 
+        renderBreakdown(
+          sourceList,
+          sourceBadge,
+          Array.isArray(data?.bySource) ? data.bySource : [],
+          total,
+          (row) => String(row.label || 'Unknown')
+        );
         renderBreakdown(
           countryList,
           countryBadge,

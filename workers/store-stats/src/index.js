@@ -1,6 +1,25 @@
 const ALLOWED_APPS = new Set(['mustardseed', 'byebyesoda', 'fsr']);
 const ALLOWED_OS = new Set(['iOS', 'iPadOS', 'Android', 'macOS', 'Windows', 'Linux', 'Other']);
 const ALLOWED_DEVICES = new Set(['Mobile', 'Tablet', 'Desktop', 'Other']);
+const ALLOWED_SOURCES = new Set([
+  'Facebook',
+  'Instagram',
+  'Reddit',
+  'TikTok',
+  'X',
+  'YouTube',
+  'Threads',
+  'LinkedIn',
+  'Google',
+  'Discord',
+  'WhatsApp',
+  'Telegram',
+  'Pinterest',
+  'Website',
+  'Direct',
+  'Other',
+  'Unknown'
+]);
 
 const PROD_ORIGIN = 'https://codermarvin.github.io';
 const DEV_ORIGINS = new Set(['http://localhost:5173', 'http://127.0.0.1:5173']);
@@ -185,8 +204,23 @@ async function handleStoreHit(request, env, allowedOrigin) {
   const app = typeof payload?.app === 'string' ? payload.app.trim().toLowerCase() : '';
   const os = typeof payload?.os === 'string' ? payload.os.trim() : '';
   const device = typeof payload?.device === 'string' ? payload.device.trim() : '';
+  const hasSource =
+    payload &&
+    Object.prototype.hasOwnProperty.call(payload, 'source') &&
+    payload.source !== undefined &&
+    payload.source !== null;
+  const source = hasSource
+    ? typeof payload.source === 'string'
+      ? payload.source.trim()
+      : ''
+    : 'Unknown';
 
-  if (!ALLOWED_APPS.has(app) || !ALLOWED_OS.has(os) || !ALLOWED_DEVICES.has(device)) {
+  if (
+    !ALLOWED_APPS.has(app) ||
+    !ALLOWED_OS.has(os) ||
+    !ALLOWED_DEVICES.has(device) ||
+    !ALLOWED_SOURCES.has(source)
+  ) {
     return jsonResponse({ error: 'Invalid event fields' }, 400, allowedOrigin, {
       'Cache-Control': 'no-store'
     });
@@ -200,12 +234,12 @@ async function handleStoreHit(request, env, allowedOrigin) {
   const updatedAt = new Date().toISOString();
 
   await env.DB.prepare(
-    `INSERT INTO store_hits (app, country, os, device, count, updated_at)
-     VALUES (?1, ?2, ?3, ?4, 1, ?5)
-     ON CONFLICT (app, country, os, device)
+    `INSERT INTO store_hits (app, country, os, device, source, count, updated_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, 1, ?6)
+     ON CONFLICT (app, country, os, device, source)
      DO UPDATE SET count = count + 1, updated_at = excluded.updated_at`
   )
-    .bind(app, country, os, device, updatedAt)
+    .bind(app, country, os, device, source, updatedAt)
     .run();
 
   return new Response(null, {
@@ -228,10 +262,16 @@ async function handleStoreStats(request, env, allowedOrigin) {
 
   const makeStmt = (sql) => (isAll ? env.DB.prepare(sql) : env.DB.prepare(sql).bind(rawApp));
 
-  const [summaryRes, countryRes, osRes, deviceRes] = await env.DB.batch([
+  const [summaryRes, sourceRes, countryRes, osRes, deviceRes] = await env.DB.batch([
     makeStmt(
       `SELECT COALESCE(SUM(count), 0) AS total, MAX(updated_at) AS updated_at
        FROM store_hits ${whereClause}`
+    ),
+    makeStmt(
+      `SELECT source AS label, SUM(count) AS count
+       FROM store_hits ${whereClause}
+       GROUP BY source
+       ORDER BY count DESC, source ASC`
     ),
     makeStmt(
       `SELECT country AS code, SUM(count) AS count
@@ -260,6 +300,10 @@ async function handleStoreStats(request, env, allowedOrigin) {
       app: rawApp,
       total: Number(summary.total) || 0,
       updatedAt: summary.updated_at || null,
+      bySource: (sourceRes.results || []).map((row) => ({
+        label: String(row.label),
+        count: Number(row.count) || 0
+      })),
       byCountry: (countryRes.results || []).map((row) => ({
         code: String(row.code),
         count: Number(row.count) || 0

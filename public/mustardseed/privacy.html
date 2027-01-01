@@ -133,8 +133,9 @@
           <li>
             <strong>Store Redirect Counts (<code>#store</code>):</strong> When you open a <code>#store</code> redirect
             link on the Website, a lightweight Cloudflare Worker records an anonymous, cookieless aggregate count by
-            country code (derived at the edge without storing your IP address), operating system, and device category
-            (mobile, tablet, or desktop).
+            country code (derived at the edge without storing your IP address), operating system, device category
+            (mobile, tablet, or desktop), and coarse referral source (platform category only, without storing full
+            referring URLs or query strings).
           </li>
         </ul>
         <p>

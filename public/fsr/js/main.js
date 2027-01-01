@@ -58,6 +58,157 @@
     return { os: os, device: device };
   }
 
+  const SOURCE_ALIASES = {
+    fb: "Facebook",
+    facebook: "Facebook",
+    fb_ads: "Facebook",
+    meta: "Facebook",
+    ig: "Instagram",
+    insta: "Instagram",
+    instagram: "Instagram",
+    reddit: "Reddit",
+    rdt: "Reddit",
+    tt: "TikTok",
+    tiktok: "TikTok",
+    x: "X",
+    twitter: "X",
+    tw: "X",
+    yt: "YouTube",
+    youtube: "YouTube",
+    threads: "Threads",
+    li: "LinkedIn",
+    linkedin: "LinkedIn",
+    google: "Google",
+    ggl: "Google",
+    discord: "Discord",
+    dc: "Discord",
+    wa: "WhatsApp",
+    whatsapp: "WhatsApp",
+    tg: "Telegram",
+    telegram: "Telegram",
+    pin: "Pinterest",
+    pinterest: "Pinterest",
+    website: "Website",
+    site: "Website",
+    web: "Website",
+    direct: "Direct",
+    other: "Other"
+  };
+
+  function detectTrafficSource() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const explicitRaw =
+        params.get("utm_source") || params.get("src") || params.get("ref") || "";
+      const explicit = explicitRaw.trim().toLowerCase();
+      if (explicit) {
+        return Object.prototype.hasOwnProperty.call(SOURCE_ALIASES, explicit)
+          ? SOURCE_ALIASES[explicit]
+          : "Other";
+      }
+
+      if (params.has("igshid")) return "Instagram";
+      if (params.has("fbclid")) {
+        return /Instagram/i.test(ua) ? "Instagram" : "Facebook";
+      }
+      if (params.has("ttclid")) return "TikTok";
+      if (params.has("rdt_cid")) return "Reddit";
+      if (params.has("twclid")) return "X";
+      if (params.has("gclid") || params.has("gbraid") || params.has("wbraid")) {
+        return "Google";
+      }
+      if (params.has("li_fat_id")) return "LinkedIn";
+    } catch {
+      // Fall through to UA and referrer detection
+    }
+
+    if (/Instagram/i.test(ua)) return "Instagram";
+    if (/Barcelona|Threads/i.test(ua)) return "Threads";
+    if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(ua)) return "Facebook";
+    if (/Reddit/i.test(ua)) return "Reddit";
+    if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return "TikTok";
+    if (/LinkedInApp/i.test(ua)) return "LinkedIn";
+    if (/Twitter/i.test(ua)) return "X";
+    if (/Pinterest/i.test(ua)) return "Pinterest";
+    if (/Discord/i.test(ua)) return "Discord";
+    if (/Telegram/i.test(ua)) return "Telegram";
+    if (/WhatsApp/i.test(ua)) return "WhatsApp";
+
+    const ref = document.referrer || "";
+    if (!ref) return "Direct";
+
+    try {
+      const refHost = new URL(ref).hostname.toLowerCase();
+      const currentHost = (window.location.hostname || "").toLowerCase();
+      if (refHost === currentHost || refHost === "codermarvin.github.io") {
+        return "Website";
+      }
+
+      const host = refHost.replace(/^(www\.|m\.|l\.|lm\.|mobile\.|old\.|out\.)+/, "");
+      if (
+        host === "facebook.com" ||
+        host.endsWith(".facebook.com") ||
+        host === "fb.com" ||
+        host === "fb.me" ||
+        host === "messenger.com" ||
+        host.endsWith(".messenger.com")
+      ) {
+        return "Facebook";
+      }
+      if (host === "instagram.com" || host.endsWith(".instagram.com")) return "Instagram";
+      if (host === "reddit.com" || host.endsWith(".reddit.com") || host === "redd.it") {
+        return "Reddit";
+      }
+      if (host === "tiktok.com" || host.endsWith(".tiktok.com")) return "TikTok";
+      if (
+        host === "x.com" ||
+        host.endsWith(".x.com") ||
+        host === "twitter.com" ||
+        host.endsWith(".twitter.com") ||
+        host === "t.co"
+      ) {
+        return "X";
+      }
+      if (host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be") {
+        return "YouTube";
+      }
+      if (
+        host === "threads.net" ||
+        host.endsWith(".threads.net") ||
+        host === "threads.com" ||
+        host.endsWith(".threads.com")
+      ) {
+        return "Threads";
+      }
+      if (host === "linkedin.com" || host.endsWith(".linkedin.com") || host === "lnkd.in") {
+        return "LinkedIn";
+      }
+      if (/^(?:[a-z0-9-]+\.)*google\.[a-z.]+$/.test(host)) return "Google";
+      if (host === "discord.com" || host.endsWith(".discord.com") || host === "discord.gg") {
+        return "Discord";
+      }
+      if (host === "whatsapp.com" || host.endsWith(".whatsapp.com") || host === "wa.me") {
+        return "WhatsApp";
+      }
+      if (
+        host === "t.me" ||
+        host === "telegram.org" ||
+        host.endsWith(".telegram.org") ||
+        host === "telegram.me"
+      ) {
+        return "Telegram";
+      }
+      if (host === "pinterest.com" || host.endsWith(".pinterest.com") || host === "pin.it") {
+        return "Pinterest";
+      }
+      return "Other";
+    } catch {
+      return "Other";
+    }
+  }
+
   function recordStoreHit() {
     const apiOrigin = resolveStoreStatsOrigin();
     if (!apiOrigin) return;
@@ -67,7 +218,8 @@
     const payload = JSON.stringify({
       app: STORE_APP_ID,
       os: meta.os,
-      device: meta.device
+      device: meta.device,
+      source: detectTrafficSource()
     });
 
     try {
